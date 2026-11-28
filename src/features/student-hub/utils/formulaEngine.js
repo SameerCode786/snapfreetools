@@ -171,39 +171,62 @@ export function calculateFinalGradeNeeded(currentGrade, targetGrade, finalExamWe
   return Math.round((needed + 1e-9) * 100) / 100;
 }
 
-// Calculate merit aggregate scores based on inputs with custom weights
-export function calculateMeritAggregate(fields) {
+// Validate and calculate merit aggregate scores based on inputs with custom weights
+export function evaluateMeritAggregate(fields) {
+  const keys = Object.keys(fields || {});
+  if (keys.length === 0) {
+    return { aggregate: null, isComplete: false, missingFields: [], outOfRangeFields: [] };
+  }
+
+  const missingFields = [];
+  const outOfRangeFields = [];
   let totalAggregate = 0;
   let totalWeight = 0;
 
-  for (const key in fields) {
+  for (const key of keys) {
     const field = fields[key];
-    let val = parseFloat(field.value);
-    if (!isNaN(val)) {
-      // Clamp inputs between min and max limits
-      const minVal = field.min !== undefined && field.min !== null ? parseFloat(field.min) : 0;
-      const maxVal = field.max !== undefined && field.max !== null ? parseFloat(field.max) : (field.outOf ? parseFloat(field.outOf) : 100);
-      
-      val = Math.max(minVal, Math.min(maxVal, val));
+    const raw = field.value === undefined || field.value === null ? "" : String(field.value).trim();
+    const val = parseFloat(raw);
+    const minVal = field.min !== undefined && field.min !== null ? parseFloat(field.min) : 0;
+    const maxVal = field.max !== undefined && field.max !== null ? parseFloat(field.max) : (field.outOf ? parseFloat(field.outOf) : 100);
 
-      let percentVal = val;
-      if (field.isScore && field.outOf) {
-        const outOfVal = parseFloat(field.outOf) || 100;
-        percentVal = (val / outOfVal) * 100;
-      }
-
-      // Normalize component percentage to max 100%
-      percentVal = Math.max(0, Math.min(100, percentVal));
-
-      totalAggregate += percentVal * field.weight;
-      totalWeight += field.weight;
+    if (raw === "" || isNaN(val)) {
+      missingFields.push(field.label || key);
+      continue;
     }
+
+    if (val < minVal || val > maxVal) {
+      outOfRangeFields.push(`${field.label || key} (${minVal}–${maxVal})`);
+      continue;
+    }
+
+    let percentVal = val;
+    if (field.isScore && field.outOf) {
+      const outOfVal = parseFloat(field.outOf) || 100;
+      percentVal = (val / outOfVal) * 100;
+    }
+
+    percentVal = Math.max(0, Math.min(100, percentVal));
+    totalAggregate += percentVal * field.weight;
+    totalWeight += field.weight;
   }
 
-  if (totalWeight === 0) return "0.00";
+  if (missingFields.length > 0 || outOfRangeFields.length > 0 || totalWeight === 0) {
+    return { aggregate: null, isComplete: false, missingFields, outOfRangeFields };
+  }
+
   const finalAggregate = totalAggregate / totalWeight;
   const rounded = Math.round((finalAggregate + 1e-9) * 100) / 100;
-  return rounded.toFixed(2);
+  return {
+    aggregate: rounded.toFixed(2),
+    isComplete: true,
+    missingFields: [],
+    outOfRangeFields: []
+  };
+}
+
+export function calculateMeritAggregate(fields) {
+  return evaluateMeritAggregate(fields).aggregate;
 }
 
 export { calculateGPA as calculateSGPA };

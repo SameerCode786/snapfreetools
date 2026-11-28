@@ -1,56 +1,103 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import CalculatorLayout from "../../shared/components/CalculatorLayout";
 import ResultCard from "../../shared/components/ResultCard";
-import GeoAnswerCard from "../../shared/components/GeoAnswerCard";
-import FormulaCard from "../../shared/components/FormulaCard";
-import ExampleGrid from "../../shared/components/ExampleGrid";
-import FAQSection from "../../shared/components/FAQSection";
 import { MERIT_SCALES, DEFAULT_MERIT_FIELDS } from "../../shared/constants/meritScales";
-import { calculateMeritAggregate } from "../../utils/formulaEngine";
+import { evaluateMeritAggregate } from "../../utils/formulaEngine";
 
-export default function MeritCalculatorFeature({ faqs, initialPreset = null }) {
-  const [preset, setPreset] = useState(initialPreset || "general");
-  const [fields, setFields] = useState({});
+function buildFieldsMap(scaleFields) {
+  const initialFields = {};
+  scaleFields.forEach((f) => {
+    initialFields[f.id] = {
+      id: f.id,
+      label: f.label,
+      weight: f.weight,
+      value: "",
+      min: f.min,
+      max: f.max,
+      isScore: f.isScore || false,
+      outOf: f.outOf || null,
+      placeholder: f.placeholder || ""
+    };
+  });
+  return initialFields;
+}
 
-  // Initialize fields based on preset selection
-  useEffect(() => {
-    let scaleFields = [];
-    if (preset === "general" || !MERIT_SCALES[preset]) {
-      scaleFields = DEFAULT_MERIT_FIELDS;
-    } else {
-      scaleFields = MERIT_SCALES[preset].fields;
+export default function MeritCalculatorFeature({
+  faqs = [],
+  initialPreset = null,
+  h1Title = null,
+  subheading = null,
+  seoContent = null,
+  topSlot = null,
+  disableSchema = false
+}) {
+  const router = useRouter();
+  const preset = initialPreset || "general";
+  const scaleConfig = preset !== "general" ? MERIT_SCALES[preset] : null;
+  const programKeys = scaleConfig?.programs ? Object.keys(scaleConfig.programs) : [];
+
+  const [programKey, setProgramKey] = useState(
+    scaleConfig?.defaultProgram || (programKeys.length > 0 ? programKeys[0] : null)
+  );
+
+  const [fields, setFields] = useState(() => {
+    if (scaleConfig?.programs && (scaleConfig.defaultProgram || programKeys[0])) {
+      const pk = scaleConfig.defaultProgram || programKeys[0];
+      return buildFieldsMap(scaleConfig.programs[pk].fields);
     }
+    if (scaleConfig?.fields) {
+      return buildFieldsMap(scaleConfig.fields);
+    }
+    return buildFieldsMap(DEFAULT_MERIT_FIELDS);
+  });
 
-    const initialFields = {};
-    scaleFields.forEach(f => {
-      initialFields[f.id] = {
-        id: f.id,
-        label: f.label,
-        weight: f.weight,
-        value: "",
-        min: f.min,
-        max: f.max,
-        isScore: f.isScore || false,
-        outOf: f.outOf || null
-      };
-    });
-    setFields(initialFields);
-  }, [preset]);
+  useEffect(() => {
+    if (scaleConfig?.programs && programKey && scaleConfig.programs[programKey]) {
+      setFields((prev) => {
+        const next = buildFieldsMap(scaleConfig.programs[programKey].fields);
+        for (const k of Object.keys(next)) {
+          if (prev[k] && prev[k].value !== "") {
+            next[k].value = prev[k].value;
+          }
+        }
+        return next;
+      });
+    } else if (scaleConfig?.fields) {
+      setFields(buildFieldsMap(scaleConfig.fields));
+    } else {
+      setFields(buildFieldsMap(DEFAULT_MERIT_FIELDS));
+    }
+  }, [preset, programKey]);
 
   const updateFieldValue = (id, val) => {
-    setFields(prev => ({
+    setFields((prev) => ({
       ...prev,
       [id]: { ...prev[id], value: val }
     }));
   };
 
-  const aggregate = calculateMeritAggregate(fields);
-  const formattedAggregate = `${parseFloat(aggregate).toFixed(2)}%`;
+  const evalResult = evaluateMeritAggregate(fields);
+  const formattedAggregate = evalResult.isComplete ? `${evalResult.aggregate}%` : "—";
+
+  const hasAnyInput = Object.values(fields).some((f) => f.value !== "");
+  let validationMessage = null;
+  if (!evalResult.isComplete && hasAnyInput) {
+    const parts = [];
+    if (evalResult.outOfRangeFields.length > 0) {
+      parts.push(`Out of allowed range: ${evalResult.outOfRangeFields.join(", ")}`);
+    }
+    if (evalResult.missingFields.length > 0) {
+      parts.push(`Enter all required fields: ${evalResult.missingFields.join(", ")}`);
+    }
+    validationMessage = parts.join(" · ");
+  }
 
   const resetCalculator = () => {
-    setFields(prev => {
+    setFields((prev) => {
       const reset = {};
       for (const k in prev) {
         reset[k] = { ...prev[k], value: "" };
@@ -59,76 +106,128 @@ export default function MeritCalculatorFeature({ faqs, initialPreset = null }) {
     });
   };
 
-  const activePreset = preset === "general" ? { name: "General Aggregate Weightings", university: "Generic Calculator", description: "Standard aggregate weighting calculation model." } : MERIT_SCALES[preset];
+  const activeProgram =
+    scaleConfig?.programs && programKey ? scaleConfig.programs[programKey] : null;
+  const activePreset =
+    preset === "general"
+      ? {
+          name: "Merit Calculator",
+          university: "Pakistani University Admission Aggregate",
+          description:
+            "Select a Pakistani university merit calculator below, or use the sample 20% Matric / 30% FSc / 50% Entry Test model."
+        }
+      : scaleConfig;
 
-  const examples = [
-    {
-      scenario: "Calculate FAST aggregate merit with Matric score of 85%, FSc score of 80%, and Entry Test score of 72%.",
-      solution: `FAST weights: 10% Matric, 40% FSc, 50% Test. Aggregation math: (85 * 0.10) + (80 * 0.40) + (72 * 0.50) = 8.5 + 32.0 + 36.0 = 76.50%.`,
-      steps: [
-        "Multiply Matric percentage by its weight (0.10).",
-        "Multiply FSc percentage by its weight (0.40).",
-        "Multiply Entry Test percentage by its weight (0.50).",
-        "Sum the results together to compute the aggregate."
-      ]
-    },
-    {
-      scenario: "Calculate NUST aggregate merit with Matric score of 88%, FSc score of 82%, and NET Test marks of 145/200.",
-      solution: `NUST weights: 10% Matric, 15% FSc, 75% NET. NET conversion to % = (145/200) * 100 = 72.5%. Aggregation: (88 * 0.10) + (82 * 0.15) + (72.5 * 0.75) = 8.8 + 12.3 + 54.375 = 75.475%.`,
-      steps: [
-        "Convert score-based tests to percentages.",
-        "Apply weights and sum to find aggregate percentage."
-      ]
-    }
-  ];
+  const displayH1 = h1Title || activePreset.name;
+  const displaySubheading =
+    subheading ||
+    (activeProgram ? activeProgram.description : `${activePreset.university} — ${activePreset.description}`);
 
-  const activeResult = (aggregate && parseFloat(aggregate) > 0) ? {
-    summary: `Admissions Aggregate Merit: ${formattedAggregate} (${activePreset.name})`
-  } : null;
+  const activeResult = evalResult.isComplete
+    ? {
+        summary: `Admissions Aggregate Merit: ${formattedAggregate} (${displayH1})`
+      }
+    : null;
 
   return (
-    <CalculatorLayout 
-      title={initialPreset ? `${activePreset.name}` : "Merit Calculator"} 
-      description={`Calculate university admissions aggregate merit scores with custom weights or selected university templates.`}
+    <CalculatorLayout
+      title={displayH1}
+      description={activePreset.description}
       currentSlug={initialPreset ? `merit-calculator/${preset}` : "merit-calculator"}
       activeResult={activeResult}
+      seoContent={seoContent}
+      faqs={faqs}
+      disableSchema={disableSchema}
     >
       <div className="space-y-8">
-        {/* Preset Selector Card (Hide on dedicated preset route) */}
+        {topSlot}
+
+        {/* University Navigation Selector (on Hub Page) */}
         {!initialPreset && (
-          <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-            <div>
-              <h2 className="font-bold text-slate-800 text-base">Select Admission System</h2>
-              <p className="text-slate-500 text-xs font-semibold">Select a predefined university template or use custom weights.</p>
+          <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div>
+                <h2 className="font-bold text-slate-800 text-base">Select University Merit Calculator</h2>
+                <p className="text-slate-500 text-xs font-semibold">
+                  Jump directly to a university-specific merit calculator or{" "}
+                  <Link href="/admission-calculator" className="text-amber-600 hover:underline">
+                    use the Custom Weight Planner
+                  </Link>
+                  .
+                </p>
+              </div>
+              <select
+                aria-label="Select university merit calculator"
+                value="general"
+                onChange={(e) => {
+                  const val = e.target.value;
+                  if (val && val !== "general") {
+                    router.push(`/merit-calculator/${val}`);
+                  }
+                }}
+                className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none transition-all cursor-pointer"
+              >
+                <option value="general">Sample Model (20% Matric, 30% FSc, 50% Test)</option>
+                {Object.keys(MERIT_SCALES).map((key) => (
+                  <option key={key} value={key}>
+                    {MERIT_SCALES[key].name}
+                  </option>
+                ))}
+              </select>
             </div>
-            <select
-              value={preset}
-              onChange={(e) => setPreset(e.target.value)}
-              className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none transition-all cursor-pointer"
-            >
-              <option value="general">General (Matric 20%, FSc 30%, Entry Test 50%)</option>
-              {Object.keys(MERIT_SCALES).map(key => (
-                <option key={key} value={key}>{MERIT_SCALES[key].name}</option>
+            <div className="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+              {Object.keys(MERIT_SCALES).map((key) => (
+                <Link
+                  key={key}
+                  href={`/merit-calculator/${key}`}
+                  className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition-all"
+                >
+                  {MERIT_SCALES[key].name} &rarr;
+                </Link>
               ))}
-            </select>
+            </div>
           </div>
         )}
 
         {/* Input Card */}
         <div className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
           <div>
-            <h1 className="text-2xl font-black text-slate-900">{activePreset.name}</h1>
-            <p className="text-slate-500 text-sm font-semibold leading-relaxed">
-              {activePreset.university} — {activePreset.description}
+            <h1 className="text-2xl font-black text-slate-900">{displayH1}</h1>
+            <p className="text-slate-500 text-sm font-semibold leading-relaxed mt-1">
+              {displaySubheading}
             </p>
           </div>
+
+          {/* Program / Stream Toggle (when university defines multiple formulas) */}
+          {programKeys.length > 0 && (
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Program or admission stream">
+              {programKeys.map((pk) => {
+                const isSelected = programKey === pk;
+                return (
+                  <button
+                    key={pk}
+                    type="button"
+                    onClick={() => setProgramKey(pk)}
+                    aria-pressed={isSelected}
+                    className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                      isSelected
+                        ? "bg-amber-500 text-white border-amber-500 shadow-xs"
+                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200"
+                    }`}
+                  >
+                    {scaleConfig.programs[pk].label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             {Object.keys(fields).map((k) => {
               const field = fields[k];
               return (
                 <div key={field.id} className="flex flex-col gap-1.5">
-                  <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">
+                  <label className="text-xs font-bold text-slate-500 uppercase tracking-wider">
                     {field.label}
                   </label>
                   <input
@@ -145,14 +244,27 @@ export default function MeritCalculatorFeature({ faqs, initialPreset = null }) {
               );
             })}
           </div>
+
+          {validationMessage && (
+            <div
+              role="alert"
+              className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-semibold"
+            >
+              {validationMessage}
+            </div>
+          )}
         </div>
 
         {/* Result Card */}
-        <ResultCard 
-          value={formattedAggregate} 
+        <ResultCard
+          value={formattedAggregate}
           label="Admission Aggregate Merit"
-          subtext={`Calculated from matching university aggregate standards.`}
-          onReset={resetCalculator} 
+          subtext={
+            evalResult.isComplete
+              ? `Calculated from ${activeProgram ? activeProgram.label : activePreset.name}.`
+              : "Fill all required fields within valid ranges to view your aggregate."
+          }
+          onReset={resetCalculator}
         />
       </div>
     </CalculatorLayout>

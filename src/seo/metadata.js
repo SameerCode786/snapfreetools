@@ -146,9 +146,9 @@ export const METADATA_CONFIG = {
     path: "/final-grade-calculator"
   },
   "merit-calculator": {
-    title: "Merit Calculator - Calculate University Admission Merit",
-    description: "Calculate your admission merit score online. Supports major universities and entry tests with customizable weights (matric, FSc, entry test).",
-    keywords: "merit calculator, aggregate calculator, admission merit formula, engineering merit calculator",
+    title: "Merit Calculator - Pakistani University Admission Aggregate Hub",
+    description: "Calculate your university admission merit aggregate for NUST, FAST, UET, and COMSATS using preset university weights.",
+    keywords: "merit calculator, pakistan university merit calculator, nust merit, fast merit, uet aggregate, comsats merit",
     path: "/merit-calculator"
   },
   "word-counter": {
@@ -332,9 +332,9 @@ export const METADATA_CONFIG = {
     path: "/credit-hour-calculator"
   },
   "admission-calculator": {
-    title: "Admission Calculator | Predict Merit & Aggregate Percentage",
-    description: "Calculate your university admission aggregate and merit percentage instantly. Plan target scores with our what-if simulator for entry tests.",
-    keywords: "admission calculator, university admission calculator, merit calculator, admission aggregate calculator, aggregate calculator, merit percentage calculator, entry test required marks calculator",
+    title: "Custom Admission Aggregate & Target Score Planner | SnapFreeTools",
+    description: "Calculate your custom weighted admission aggregate, run what-if score simulations, and plan target entry test marks.",
+    keywords: "admission calculator, custom admission weights, target score planner, entry test required marks calculator, what-if admission simulator",
     path: "/admission-calculator"
   },
   "loan-calculator": {
