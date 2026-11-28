@@ -33,7 +33,7 @@ const UNIVERSITY_MERIT_CONTENT = {
       {
         question: "What are the minimum SSC and HSSC marks required at FAST-NUCES?",
         answer:
-          "Under the FAST-NUCES Eligibility Criteria (Prospectus 2026), all BS Engineering, BS Computing, and BBA/Business programs require 60% minimum marks in SSC (Matric) or an equivalent examination. HSSC (FSc) or an equivalent examination requires 60% minimum marks for BS (Engineering Programs) and 50% minimum marks for BS (Computing Programs) and BBA / BS Business programs."
+          "Under the FAST-NUCES Eligibility Criteria (Prospectus 2026), BS (Engineering Programs) state: \"1 SSC (Matric) or an equivalent examination 60% minimum marks 2 HSSC (FSc) or an equivalent examination 60% minimum marks.\" BS (Computing Programs) and BBA / BS (Accounting and Finance / Business Analytics / Financial Technology) state: \"1 SSC (Matric) or an equivalent examination 60% minimum marks 2 HSSC (FSc) or an equivalent examination 50% minimum marks.\""
       },
       {
         question: "How are HSSC marks calculated if Part-II results are not available?",
@@ -66,6 +66,11 @@ const UNIVERSITY_MERIT_CONTENT = {
           "According to Determination of Merit (Section 1, Page 19) of the UET Lahore Undergraduate Prospectus Spring 2027, in case of \"O\" and \"A\" Level qualification or equivalent for ECAT-based programs: ET Percentage Marks carry 33% weight and Marks earned in 11th Class (\"O\" level or equivalent) carry 67% weight."
       },
       {
+        question: "What is the UET Lahore Non-ECAT merit formula?",
+        answer:
+          "Under Determination of Merit (Section 1, Page 19) of the UET Lahore Undergraduate Prospectus Spring 2027, for non-ECAT programs: \"The merit will be determined by the results in the matric and first-year intermediate (or equivalent) examinations with 25% and 75% weights, respectively. For the cases in which the applicant has not appeared in the matric examination, the weight of the intermediate or equivalent examination, defined above in (b), will be 100%.\""
+      },
+      {
         question: "What is the minimum aggregate score required for UET undergraduate admission?",
         answer:
           "Under Page 15 and Notes (e) on Page 19 of the UET Lahore Undergraduate Prospectus Spring 2027: \"In all the cases minimum aggregate / merit score must be 50% for eligibility to admission in Undergraduate Programs.\" Confirm with the official UET admission notice."
@@ -96,19 +101,19 @@ const UNIVERSITY_MERIT_CONTENT = {
     title: "NUST Merit Calculator - Aggregate Admission Merit Planner",
     h1: "NUST Merit Calculator",
     subheading:
-      "Calculate an aggregate using 75% NET (out of 200), 15% FSc/A-Level, and 10% Matric/O-Level. Confirm current criteria directly with NUST.",
+      "Illustrative aggregate planner using preset weights (75% NET out of 200, 15% FSc/A-Level, 10% Matric/O-Level) — not yet verified against NUST's current official policy.",
     description:
-      "Calculate your NUST aggregate using 75% NET (out of 200), 15% FSc/A-Level, and 10% Matric/O-Level weights. Confirm current rules with NUST.",
+      "Illustrative NUST aggregate planner using preset 75% NET (out of 200), 15% FSc/A-Level, and 10% Matric/O-Level weights. Confirm current rules with NUST.",
     faqs: [
       {
         question: "What weights does this NUST Merit Calculator use?",
         answer:
-          "This calculator uses 75% NUST Entry Test (NET out of 200), 15% FSc/A-Level, and 10% Matric/O-Level. These weights have not been verified against NUST's current official merit criteria. Confirm with NUST."
+          "This calculator uses illustrative preset weights: 75% NUST Entry Test (NET out of 200), 15% FSc/A-Level, and 10% Matric/O-Level. These weights and the 200-mark NET scale have not been verified against NUST's current official merit criteria. Confirm with NUST."
       },
       {
         question: "How do I enter my NET marks in this calculator?",
         answer:
-          "Enter your Matric/O-Level percentage (0–100), FSc/A-Level percentage (0–100), and NET score out of 200. The calculator converts your NET score to a percentage and applies the preset weights."
+          "Enter your Matric/O-Level percentage (0–100), FSc/A-Level percentage (0–100), and NET score out of 200. These preset weights and the 200-mark scale are illustrative and have not been verified against NUST's current official merit criteria; confirm with NUST."
       }
     ]
   }
@@ -238,13 +243,13 @@ function buildFastMeritSeoContent(scale) {
 
         <ul className="space-y-2 list-disc list-inside text-slate-600 text-xs md:text-sm">
           <li>
-            <strong>BS (Engineering Programs):</strong> Bachelor of Science (Civil Engineering), Bachelor of Science (Electrical Engineering), Bachelor of Science (Computer Engineering).
+            <strong>BS (Engineering Programs):</strong> Bachelor of Science (Civil Engineering), Bachelor of Science (Electrical Engineering), Bachelor of Science (Computer Engineering). Eligibility quote: <em>&ldquo;1 SSC (Matric) or an equivalent examination 60% minimum marks 2 HSSC (FSc) or an equivalent examination 60% minimum marks.&rdquo;</em>
           </li>
           <li>
-            <strong>BS (Computing Programs):</strong> Bachelor of Science (Artificial Intelligence), Bachelor of Science (Computer Science), Bachelor of Science (Cyber Security), Bachelor of Science (Data Science), Bachelor of Science (Software Engineering).
+            <strong>BS (Computing Programs):</strong> Bachelor of Science (Artificial Intelligence), Bachelor of Science (Computer Science), Bachelor of Science (Cyber Security), Bachelor of Science (Data Science), Bachelor of Science (Software Engineering). Eligibility quote: <em>&ldquo;1 SSC (Matric) or an equivalent examination 60% minimum marks 2 HSSC (FSc) or an equivalent examination 50% minimum marks.&rdquo;</em>
           </li>
           <li>
-            <strong>BBA / Business Programs:</strong> Bachelor of Business Administration, Bachelor of Science (Accounting and Finance), Bachelor of Science (Business Analytics), Bachelor of Science (Financial Technology).
+            <strong>BBA / Business Programs:</strong> Bachelor of Business Administration, Bachelor of Science (Accounting and Finance), Bachelor of Science (Business Analytics), Bachelor of Science (Financial Technology). Eligibility quote: <em>&ldquo;1 SSC (Matric) or an equivalent examination 60% minimum marks 2 HSSC (FSc) or an equivalent examination 50% minimum marks.&rdquo;</em>
           </li>
           <li>
             <strong>HSSC Weightage Rule (Prospectus 2026):</strong>{" "}
@@ -325,11 +330,21 @@ function buildUetMeritSeoContent(scale) {
                 <td className="p-3 font-mono">67% (11th Class / O-Level)</td>
                 <td className="p-3 text-xs text-slate-500">—</td>
               </tr>
+              <tr>
+                <td className="p-3 font-bold text-slate-800">Non-ECAT Programs</td>
+                <td className="p-3 text-xs text-slate-500">—</td>
+                <td className="p-3 font-mono">75% (First Year / 100% if no Matric)</td>
+                <td className="p-3 font-mono">25%</td>
+              </tr>
             </tbody>
           </table>
         </div>
 
         <ul className="space-y-2 list-disc list-inside text-slate-600 text-xs md:text-sm">
+          <li>
+            <strong>Non-ECAT Programs (Page 19, Section 1):</strong>{" "}
+            <em>&ldquo;The merit will be determined by the results in the matric and first-year intermediate (or equivalent) examinations with 25% and 75% weights, respectively. For the cases in which the applicant has not appeared in the matric examination, the weight of the intermediate or equivalent examination, defined above in (b), will be 100%.&rdquo;</em>
+          </li>
           <li>
             <strong>Part-I Rule (Page 19, Notes a):</strong>{" "}
             <em>&ldquo;In case the candidate has already completed his/her intermediate or equivalent qualification, their Part-I result would be used in computation of Aggregate / merit score.&rdquo;</em>

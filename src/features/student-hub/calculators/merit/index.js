@@ -43,6 +43,7 @@ export default function MeritCalculatorFeature({
   const [programKey, setProgramKey] = useState(
     scaleConfig?.defaultProgram || (programKeys.length > 0 ? programKeys[0] : null)
   );
+  const [noMatric, setNoMatric] = useState(false);
 
   const [fields, setFields] = useState(() => {
     if (scaleConfig?.programs && (scaleConfig.defaultProgram || programKeys[0])) {
@@ -57,8 +58,11 @@ export default function MeritCalculatorFeature({
 
   useEffect(() => {
     if (scaleConfig?.programs && programKey && scaleConfig.programs[programKey]) {
+      const prog = scaleConfig.programs[programKey];
+      const useNoMatric = Boolean(prog.supportsNoMatric && noMatric && prog.noMatricFields);
+      const targetFields = useNoMatric ? prog.noMatricFields : prog.fields;
       setFields((prev) => {
-        const next = buildFieldsMap(scaleConfig.programs[programKey].fields);
+        const next = buildFieldsMap(targetFields);
         for (const k of Object.keys(next)) {
           if (prev[k] && prev[k].value !== "") {
             next[k].value = prev[k].value;
@@ -71,7 +75,7 @@ export default function MeritCalculatorFeature({
     } else {
       setFields(buildFieldsMap(DEFAULT_MERIT_FIELDS));
     }
-  }, [preset, programKey]);
+  }, [preset, programKey, noMatric]);
 
   const updateFieldValue = (id, val) => {
     setFields((prev) => ({
@@ -207,7 +211,10 @@ export default function MeritCalculatorFeature({
                   <button
                     key={pk}
                     type="button"
-                    onClick={() => setProgramKey(pk)}
+                    onClick={() => {
+                      setProgramKey(pk);
+                      if (!scaleConfig.programs[pk]?.supportsNoMatric) setNoMatric(false);
+                    }}
                     aria-pressed={isSelected}
                     className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
                       isSelected
@@ -220,6 +227,18 @@ export default function MeritCalculatorFeature({
                 );
               })}
             </div>
+          )}
+
+          {activeProgram?.supportsNoMatric && (
+            <label className="inline-flex items-center gap-2.5 text-xs font-semibold text-slate-700 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={noMatric}
+                onChange={(e) => setNoMatric(e.target.checked)}
+                className="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-400"
+              />
+              <span>I did not appear in the Matric exam (100% First-Year Intermediate)</span>
+            </label>
           )}
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">

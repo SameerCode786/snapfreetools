@@ -7,7 +7,7 @@ export const MERIT_SCALES = {
   "nust": {
     name: "NUST Merit Calculator",
     university: "National University of Sciences and Technology (NUST)",
-    description: "NET engineering / computing aggregate (75% NET, 15% HSSC/FSc, 10% SSC/Matric)",
+    description: "Preset (unverified): 75% NET (out of 200), 15% HSSC/FSc, 10% SSC/Matric — confirm with NUST",
     lastReviewed: "2026-11-28",
     lastReviewedDisplay: "28 November 2026",
     fields: [
@@ -64,7 +64,7 @@ export const MERIT_SCALES = {
   "uet": {
     name: "UET Merit Calculator",
     university: "University of Engineering and Technology (UET) Lahore",
-    description: "UET Lahore UG Prospectus Spring 2027 ECAT aggregate: Intermediate (50% First Year, 33% ET, 17% Matric) and O/A-Level (67% 11th Class / O-Level, 33% ET)",
+    description: "UET Lahore UG Prospectus Spring 2027 merit weights: ECAT Intermediate (50% First Year, 33% ET, 17% Matric), ECAT O/A-Level (67% 11th Class / O-Level, 33% ET), and Non-ECAT (75% First Year, 25% Matric)",
     lastReviewed: "2026-11-28",
     lastReviewedDisplay: "28 November 2026",
     defaultProgram: "ecat_inter",
@@ -84,6 +84,18 @@ export const MERIT_SCALES = {
         fields: [
           { id: "fsc", label: "11th Class (O-Level or Equivalent) (%)", weight: 0.67, min: 0, max: 100, placeholder: "e.g. 70" },
           { id: "test", label: "Entrance Test (ECAT) (%)", weight: 0.33, min: 0, max: 100, placeholder: "e.g. 60" }
+        ]
+      },
+      non_ecat: {
+        label: "Non-ECAT (25% Matric / 75% First Year)",
+        description: "Non-ECAT programs (UG Prospectus Spring 2027, Page 19): 25% Matric and 75% First-Year Intermediate (or 100% Intermediate if no Matric)",
+        supportsNoMatric: true,
+        fields: [
+          { id: "matric", label: "Matric (%)", weight: 0.25, min: 0, max: 100, placeholder: "e.g. 80" },
+          { id: "fsc", label: "First Year / Part-I (%)", weight: 0.75, min: 0, max: 100, placeholder: "e.g. 70" }
+        ],
+        noMatricFields: [
+          { id: "fsc", label: "First Year / Part-I (%)", weight: 1.00, min: 0, max: 100, placeholder: "e.g. 70" }
         ]
       }
     },
