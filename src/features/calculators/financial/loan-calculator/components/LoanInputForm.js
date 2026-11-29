@@ -77,6 +77,9 @@ export default function LoanInputForm({ currentMode, data, updateData, validatio
               { value: "biweekly", label: "Biweekly" },
               { value: "weekly", label: "Weekly" }
             ])}
+            <p className="md:col-span-2 -mt-1 mb-2 text-xs text-slate-500">
+              Biweekly and weekly use annual rate divided by 26 or 52 over years &times; 26 or 52 periods. Some lenders&apos; biweekly programs (for example 13 monthly payments a year) work differently.
+            </p>
           </>
         )}
 

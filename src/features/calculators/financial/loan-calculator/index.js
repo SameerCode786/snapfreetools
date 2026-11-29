@@ -16,7 +16,8 @@ import {
   calculateAffordability, 
   calculateReverseLoan, 
   generateYearlySchedule,
-  getFrequencyDetails
+  getFrequencyDetails,
+  computeTotalPeriods
 } from "./utils/calculations";
 import { 
   validateLoanInput, 
@@ -94,19 +95,24 @@ export default function LoanCalculatorFeature({ faqs }) {
 
     let p, rAnnual, n, freq;
 
-    if (mode === 'standard' || mode === 'extra' || mode === 'comparison') {
+    if (mode === 'standard' || mode === 'comparison') {
       p = Number(data.amount);
       rAnnual = Number(data.interest);
-      n = Number(data.term);
-      if (data.termUnit === 'years') n = n * 12;
       freq = getFrequencyDetails(data.frequency);
+      n = computeTotalPeriods(data.term, data.termUnit, freq.periodsPerYear);
+    } else if (mode === 'extra') {
+      // Extra Pay mode input is explicitly "Remaining Term (Months)" with monthly frequency
+      p = Number(data.amount);
+      rAnnual = Number(data.interest);
+      freq = getFrequencyDetails('monthly');
+      n = Math.max(1, Math.round(Number(data.term)));
     }
 
     if (mode === 'standard' || mode === 'comparison') {
       const res = calculateStandardAmortization(p, rAnnual, n, freq.periodsPerYear, 0);
       setResult(res);
       if (!res.isEmpty) {
-        setYearlySchedule(generateYearlySchedule(res.schedule));
+        setYearlySchedule(generateYearlySchedule(res.schedule, freq.periodsPerYear));
         setRecommendations(generateStandardRecommendations(res, data.currencyCode));
       } else {
         setYearlySchedule([]);
@@ -116,22 +122,25 @@ export default function LoanCalculatorFeature({ faqs }) {
     
     if (mode === 'extra') {
       const extraPmt = Number(data.extraPayment) || 0;
-      const res = calculateStandardAmortization(p, rAnnual, n, freq.periodsPerYear, extraPmt);
+      const baseline = calculateStandardAmortization(p, rAnnual, n, 12, 0);
+      const res = calculateStandardAmortization(p, rAnnual, n, 12, extraPmt);
+      if (!res.isEmpty && !baseline.isEmpty) {
+        res.baselineInterest = baseline.totalInterest;
+        res.interestSaved = Math.max(0, baseline.totalInterest - res.totalInterest);
+        res.paymentsSaved = Math.max(0, baseline.totalPeriodsActual - res.totalPeriodsActual);
+      }
       setResult(res);
       if (!res.isEmpty) {
-        setYearlySchedule(generateYearlySchedule(res.schedule));
+        setYearlySchedule(generateYearlySchedule(res.schedule, 12));
         setRecommendations(generateStandardRecommendations(res, data.currencyCode));
       }
     }
 
     if (mode === 'affordability') {
-      let termMonths = Number(data.term);
-      if (data.termUnit === 'years') termMonths *= 12; // if we added years to affordability, but right now it's months in input
-      
       const res = calculateAffordability(
         Number(data.income), 
         Number(data.expenses), 
-        0, 
+        Number(data.expenses), 
         Number(data.desiredDti), 
         Number(data.interest), 
         Number(data.term)
@@ -150,9 +159,8 @@ export default function LoanCalculatorFeature({ faqs }) {
     if (mode === 'comparison' && validationB.isValid) {
       const pB = Number(dataB.amount);
       const rAnnualB = Number(dataB.interest);
-      let nB = Number(dataB.term);
-      if (dataB.termUnit === 'years') nB = nB * 12;
       const freqB = getFrequencyDetails(dataB.frequency);
+      const nB = computeTotalPeriods(dataB.term, dataB.termUnit, freqB.periodsPerYear);
       
       const resB = calculateStandardAmortization(pB, rAnnualB, nB, freqB.periodsPerYear, 0);
       setResultB(resB);
@@ -199,7 +207,7 @@ export default function LoanCalculatorFeature({ faqs }) {
               <>
                 <LoanResultDashboard result={result} mode={mode} currencyCode={data.currencyCode} />
                 {(mode === 'standard' || mode === 'extra') && (
-                  <WhatIfSimulator originalData={data} originalResult={result} currencyCode={data.currencyCode} />
+                  <WhatIfSimulator originalData={data} originalResult={result} currencyCode={data.currencyCode} mode={mode} />
                 )}
                 {(mode === 'standard' || mode === 'extra') && (
                   <AmortizationSchedule yearlySchedule={yearlySchedule} currencyCode={data.currencyCode} />

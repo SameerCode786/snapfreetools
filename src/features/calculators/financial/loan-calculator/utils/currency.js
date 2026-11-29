@@ -10,22 +10,27 @@ export const CURRENCIES = [
   { code: "SAR", symbol: "SAR", locale: "ar-SA", name: "Saudi Riyal" }
 ];
 
-export const formatCurrency = (amount, currencyCode = "USD") => {
+export const formatCurrency = (amount, currencyCode = "USD", minFractionDigits = 0) => {
   if (amount === undefined || amount === null || isNaN(amount) || amount === Infinity) {
     return "-";
   }
 
+  const normalized = Math.abs(Number(amount)) < 1e-9 ? 0 : Number(amount);
   const currency = CURRENCIES.find(c => c.code === currencyCode) || CURRENCIES[0];
 
   try {
     return new Intl.NumberFormat(currency.locale, {
       style: "currency",
       currency: currency.code,
-      minimumFractionDigits: 0,
+      minimumFractionDigits: minFractionDigits,
       maximumFractionDigits: 2,
-    }).format(amount);
+    }).format(normalized);
   } catch (e) {
     // Fallback if locale/currency fails
-    return `${currency.symbol}${Number(amount).toFixed(2)}`;
+    return `${currency.symbol}${normalized.toFixed(2)}`;
   }
+};
+
+export const formatLoanCurrency = (amount, currencyCode = "USD") => {
+  return formatCurrency(amount, currencyCode, 2);
 };

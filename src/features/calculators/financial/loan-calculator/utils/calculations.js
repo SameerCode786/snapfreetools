@@ -9,12 +9,20 @@ export const getFrequencyDetails = (frequency) => {
   }
 };
 
+export const computeTotalPeriods = (term, termUnit, periodsPerYear = 12) => {
+  const t = safeParseNumber(term);
+  const ppy = safeParseNumber(periodsPerYear, 12);
+  if (t <= 0 || ppy <= 0) return 0;
+  const years = termUnit === 'months' ? t / 12 : t;
+  return Math.max(1, Math.round(years * ppy));
+};
+
 export const calculateStandardAmortization = (principal, annualInterestRate, totalPeriods, periodsPerYear, extraPayment = 0) => {
   const p = safeParseNumber(principal);
   const rAnnual = safeParseNumber(annualInterestRate);
   const n = safeParseNumber(totalPeriods);
   const ppy = safeParseNumber(periodsPerYear, 12);
-  const extra = safeParseNumber(extraPayment);
+  const extra = Math.max(0, safeParseNumber(extraPayment));
   
   if (p <= 0 || n <= 0) return { isEmpty: true };
   
@@ -36,9 +44,9 @@ export const calculateStandardAmortization = (principal, annualInterestRate, tot
   let totalPaid = 0;
   let schedule = [];
   let periodCount = 0;
+  const maxPeriods = Math.max(n * 2, 5200);
   
-  // Safety limit for while loop (max 1200 periods = 100 years monthly)
-  while (balance > 0.001 && periodCount < 1200) {
+  while (balance > 1e-6 && periodCount < maxPeriods) {
     periodCount++;
     
     let interestPayment = balance * rPeriodic;
@@ -46,13 +54,14 @@ export const calculateStandardAmortization = (principal, annualInterestRate, tot
     
     // Final payment might be less than regular actualPayment
     let actualPeriodPayment = actualPayment;
-    if (balance + interestPayment < actualPayment) {
+    if (balance + interestPayment <= actualPayment + 1e-6) {
       actualPeriodPayment = balance + interestPayment;
       principalPayment = balance;
+      balance = 0;
+    } else {
+      balance = balance - principalPayment;
+      if (Math.abs(balance) < 1e-6 || balance < 0) balance = 0;
     }
-    
-    balance = balance - principalPayment;
-    if (balance < 0) balance = 0; // handle floating point issues
     
     totalInterest += interestPayment;
     totalPaid += actualPeriodPayment;
@@ -62,7 +71,7 @@ export const calculateStandardAmortization = (principal, annualInterestRate, tot
       payment: actualPeriodPayment,
       principal: principalPayment,
       interest: interestPayment,
-      balance: balance
+      balance: balance === 0 ? 0 : balance
     });
     
     if (balance <= 0) break;
@@ -160,8 +169,9 @@ export const calculateReverseLoan = (payment, interestRate, termMonths) => {
   };
 };
 
-export const generateYearlySchedule = (monthlySchedule) => {
+export const generateYearlySchedule = (monthlySchedule, periodsPerYear = 12) => {
   if (!monthlySchedule || monthlySchedule.length === 0) return [];
+  const ppy = safeParseNumber(periodsPerYear, 12);
   
   const yearlySchedule = [];
   let currentYear = 1;
@@ -176,7 +186,7 @@ export const generateYearlySchedule = (monthlySchedule) => {
     yearPayment += month.payment;
     yearMonths.push(month);
     
-    if ((index + 1) % 12 === 0 || index === monthlySchedule.length - 1) {
+    if ((index + 1) % ppy === 0 || index === monthlySchedule.length - 1) {
       yearlySchedule.push({
         year: currentYear,
         principal: yearPrincipal,

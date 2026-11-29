@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronRight } from 'lucide-react';
-import { formatCurrency } from '../utils/currency';
+import { formatLoanCurrency as formatCurrency } from '../utils/currency';
 
 export default function AmortizationSchedule({ yearlySchedule, currencyCode }) {
   const [expandedYears, setExpandedYears] = useState({});

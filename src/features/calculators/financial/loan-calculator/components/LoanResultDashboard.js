@@ -1,5 +1,5 @@
 import CircularProgressRing from "@/features/calculators/student-admission/attendance-calculator/components/CircularProgressRing";
-import { formatCurrency } from "../utils/currency";
+import { formatLoanCurrency } from "../utils/currency";
 import { safeFormatNumber } from "../utils/validation";
 
 export default function LoanResultDashboard({ result, mode, currencyCode }) {
@@ -35,11 +35,11 @@ export default function LoanResultDashboard({ result, mode, currencyCode }) {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <StatCard 
               label="Max Monthly Payment" 
-              value={formatCurrency(result.maxMonthlyPayment, currencyCode)} 
+              value={formatLoanCurrency(result.maxMonthlyPayment, currencyCode)} 
             />
             <StatCard 
               label="Est. Max Loan Amount" 
-              value={formatCurrency(result.maxLoanAmount, currencyCode)} 
+              value={formatLoanCurrency(result.maxLoanAmount, currencyCode)} 
             />
             <StatCard 
               label="Current DTI" 
@@ -66,15 +66,15 @@ export default function LoanResultDashboard({ result, mode, currencyCode }) {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <StatCard 
               label="Est. Loan Amount" 
-              value={formatCurrency(result.maxLoanAmount, currencyCode)} 
+              value={formatLoanCurrency(result.maxLoanAmount, currencyCode)} 
             />
             <StatCard 
               label="Total Interest" 
-              value={formatCurrency(result.totalInterest, currencyCode)} 
+              value={formatLoanCurrency(result.totalInterest, currencyCode)} 
             />
             <StatCard 
               label="Total Paid" 
-              value={formatCurrency(result.totalRepayment, currencyCode)} 
+              value={formatLoanCurrency(result.totalRepayment, currencyCode)} 
             />
           </div>
         </div>
@@ -115,21 +115,24 @@ export default function LoanResultDashboard({ result, mode, currencyCode }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <StatCard 
                 label={mode === 'extra' ? "New Regular Payment" : "Regular Payment"}
-                value={formatCurrency(result.actualPayment || result.regularPayment, currencyCode)} 
+                value={formatLoanCurrency(result.actualPayment || result.regularPayment, currencyCode)} 
               />
               <StatCard 
                 label="Total Interest" 
-                value={formatCurrency(result.totalInterest, currencyCode)} 
+                value={formatLoanCurrency(result.totalInterest, currencyCode)}
+                subtext={mode === 'extra' && result.interestSaved > 0
+                  ? `Interest saved: ${formatLoanCurrency(result.interestSaved, currencyCode)}`
+                  : undefined}
               />
               <StatCard 
                 label="Total Amount Paid" 
-                value={formatCurrency(result.totalAmountPaid, currencyCode)} 
+                value={formatLoanCurrency(result.totalAmountPaid, currencyCode)} 
               />
               <StatCard 
                 label="Total Payments" 
                 value={result.totalPeriodsActual} 
-                subtext={mode === 'extra' && result.totalPeriodsActual < result.originalPeriods 
-                  ? `Saved ${result.originalPeriods - result.totalPeriodsActual} payments` 
+                subtext={mode === 'extra' && result.paymentsSaved > 0
+                  ? `Saved ${result.paymentsSaved} payments` 
                   : undefined}
               />
             </div>
@@ -139,11 +142,11 @@ export default function LoanResultDashboard({ result, mode, currencyCode }) {
               <div className="space-y-2 text-sm text-slate-700 font-medium">
                 <div className="flex justify-between">
                   <span>Principal ({safeFormatNumber(result.principalPercentage, 1)}%)</span>
-                  <span>{formatCurrency(result.principal, currencyCode)}</span>
+                  <span>{formatLoanCurrency(result.principal, currencyCode)}</span>
                 </div>
                 <div className="flex justify-between font-semibold border-t border-slate-200 pt-2">
                   <span>Interest ({safeFormatNumber(result.interestPercentage, 1)}%)</span>
-                  <span>{formatCurrency(result.totalInterest, currencyCode)}</span>
+                  <span>{formatLoanCurrency(result.totalInterest, currencyCode)}</span>
                 </div>
               </div>
             </div>

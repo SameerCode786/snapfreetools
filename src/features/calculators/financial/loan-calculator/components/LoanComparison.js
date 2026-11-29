@@ -1,4 +1,4 @@
-import { formatCurrency } from "../utils/currency";
+import { formatLoanCurrency as formatCurrency } from "../utils/currency";
 
 export default function LoanComparison({ resultA, resultB, currencyCode }) {
   if (!resultA || !resultB || resultA.isEmpty || resultB.isEmpty) {
