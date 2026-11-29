@@ -23,7 +23,7 @@ export default function HomeFeature() {
 
   // Filter tools by popular/featured
   const featuredTools = ALL_TOOLS.filter(t => 
-    t.status === "live" && ["pdf-to-word", "gpa-calculator", "word-counter", "image-compressor"].includes(t.id)
+    t.status === "live" && ["pdf-to-word", "gpa-calculator", "word-counter", "image-compressor", "zakat-calculator"].includes(t.id)
   );
 
   const popularCalculators = ALL_TOOLS.filter(t => 

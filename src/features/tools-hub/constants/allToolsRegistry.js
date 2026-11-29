@@ -170,6 +170,21 @@ export const ALL_TOOLS = [
     future: false
   },
   {
+    id: "zakat-calculator",
+    name: "Zakat Calculator Pakistan",
+    slug: "zakat-calculator",
+    group: "Calculators",
+    category: "Financial Calculators",
+    description: "Calculate zakat on gold, silver, cash and savings in PKR with tola input and nisab check.",
+    icon: "Coins",
+    featured: true,
+    popular: true,
+    status: "live",
+    future: false,
+    keywords: "zakat calculator pakistan, zakat calculator on gold, zakat calculator tola, zakat calculator on silver, zakat calculator pkr, zakat calculator ramadan",
+    tags: ["zakat", "zakat calculator pakistan", "gold zakat", "silver zakat", "tola", "nisab", "finance", "pkr"]
+  },
+  {
     id: "loan-calculator",
     name: "Loan Calculator",
     slug: "loan-calculator",
