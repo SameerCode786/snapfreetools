@@ -45,7 +45,7 @@ export default function ZakatCalculatorFeature() {
     <div className="space-y-10">
       <div className="relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 no-print">
             <ZakatInputForm form={form} onChange={setForm} errors={result.errors} />
           </div>
           <div className="lg:col-span-5 lg:sticky lg:top-6">
@@ -93,12 +93,11 @@ export default function ZakatCalculatorFeature() {
         </div>
       </div>
 
-      {/* Share This Tool (matches other calculator pages) */}
+      {/* Share This Tool (shares only the page link) */}
       <div className="no-print">
         <ShareSystem
           toolName="Zakat Calculator Pakistan"
           toolSlug="zakat-calculator"
-          result={result.hasResult && result.hasAssets ? result : null}
           customHeading="Share this Zakat calculator"
           hideFeedback={true}
         />

@@ -184,7 +184,7 @@ test("12. Gold-only with debts reduces effective tola below 7.5", () => {
   assert.equal(Math.round(res.zakatPayable), 0);
 });
 
-test("13. 22K gold valuation and Auto gold-only nisab", () => {
+test("13. 22K gold-only valuation, nisab label/value, and Auto gold-only eligibility", () => {
   const res = calculateZakat({
     ...DEFAULT_RATES,
     goldAmount: "8",
@@ -195,7 +195,19 @@ test("13. 22K gold valuation and Auto gold-only nisab", () => {
   // 8 * 387836 * (22/24) = 2,844,130.67 -> 8 tola >= 7.5 tola -> eligible
   assert.equal(res.hasResult, true);
   assert.equal(res.eligible, true);
+  assert.equal(res.nisabBasis, "Gold, 7.5 tola by weight");
+  assert.equal(Math.round(res.nisabThreshold), Math.round(7.5 * 387836 * (22 / 24)));
   assert.equal(Math.round(res.zakatPayable), Math.round(8 * 387836 * (22 / 24) * 0.025));
+
+  const res7 = calculateZakat({
+    ...DEFAULT_RATES,
+    goldAmount: "7",
+    goldUnit: "tola",
+    goldKarat: 22,
+    nisabMode: "auto"
+  });
+  assert.equal(res7.eligible, false);
+  assert.equal(res7.nisabBasis, "Gold, 7.5 tola by weight");
 });
 
 test("14. Comma-formatted inputs (1,000,000 and 10,00,000)", () => {
@@ -216,14 +228,14 @@ test("14. Comma-formatted inputs (1,000,000 and 10,00,000)", () => {
   assert.equal(Math.round(resSouthAsian.zakatPayable), 25000);
 });
 
-test("15. Negative input returns field error and no result", () => {
+test("15. Negative input returns readable field error and no result", () => {
   const res = calculateZakat({
     ...DEFAULT_RATES,
-    cash: "-500",
+    foreignCurrency: "-500",
     nisabMode: "auto"
   });
   assert.equal(res.hasResult, false);
-  assert.ok(res.errors.cash);
+  assert.equal(res.errors.foreignCurrency, "Foreign currency cannot be negative.");
   assert.equal(res.zakatPayable, null);
   assert.equal(res.eligible, null);
 });

@@ -41,6 +41,25 @@ export function formatPKR(amount, decimals = 0) {
   })}`;
 }
 
+export const FIELD_LABELS = {
+  cash: "Cash in hand",
+  bank: "Bank balances",
+  wallet: "Mobile wallets",
+  foreignCurrency: "Foreign currency",
+  recoverableLoans: "Recoverable loans",
+  committeeDeposits: "Committee deposits",
+  shares: "Shares / stocks",
+  mutualFunds: "Mutual funds",
+  prizeBonds: "Prize bonds",
+  resalePlot: "Property / plot for resale",
+  businessStock: "Business trade stock",
+  debtsDue: "Debts & loans due",
+  bills: "Utility & tax bills due",
+  rent: "Rent due",
+  wages: "Staff wages due",
+  instalments12Months: "Instalments due within 12 months"
+};
+
 export const ASSET_FIELDS = [
   "cash",
   "bank",
@@ -93,7 +112,7 @@ export function calculateZakat(input = {}) {
 
   let otherAssetsTotal = 0;
   for (const key of ASSET_FIELDS) {
-    const res = parseNumericInput(input[key], key);
+    const res = parseNumericInput(input[key], FIELD_LABELS[key] || key);
     if (res.error) {
       errors[key] = res.error;
     } else {
@@ -103,7 +122,7 @@ export function calculateZakat(input = {}) {
 
   let totalDeductions = 0;
   for (const key of DEDUCTION_FIELDS) {
-    const res = parseNumericInput(input[key], key);
+    const res = parseNumericInput(input[key], FIELD_LABELS[key] || key);
     if (res.error) {
       errors[key] = res.error;
     } else {
@@ -173,8 +192,8 @@ export function calculateZakat(input = {}) {
     nisabThreshold = ZAKAT_CONFIG.silverNisabTola * silverRate;
     eligible = netWealth >= nisabThreshold;
   } else if (isGoldOnlyAsset) {
-    nisabBasis = "Gold, 7.5 tola";
-    nisabThreshold = ZAKAT_CONFIG.goldNisabTola * gold24kRate;
+    nisabBasis = "Gold, 7.5 tola by weight";
+    nisabThreshold = ZAKAT_CONFIG.goldNisabTola * gold24kRate * (karat / 24);
     const effectiveGoldTola = goldValue > 0 ? goldTola * (netWealth / goldValue) : 0;
     eligible = effectiveGoldTola >= ZAKAT_CONFIG.goldNisabTola;
   } else {
