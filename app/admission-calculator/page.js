@@ -23,7 +23,7 @@ export default function Page() {
         name: title,
         description,
         inLanguage: "en-US",
-        dateModified: "2026-11-28",
+        dateModified: "2026-11-29",
         isPartOf: {
           "@type": "WebSite",
           "@id": "https://www.snapfreetools.com/#website",

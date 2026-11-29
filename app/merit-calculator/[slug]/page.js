@@ -81,14 +81,14 @@ const UNIVERSITY_MERIT_CONTENT = {
     title: "COMSATS Merit Calculator (Estimate) | SnapFreeTools",
     h1: "COMSATS Merit Calculator (Estimate)",
     subheading:
-      "Illustrative aggregate estimate (50% NTS NAT, 40% HSSC, 10% SSC). Confirm actual merit rules directly with COMSATS.",
+      "Illustrative aggregate estimate (50% NTS NAT, 40% HSSC, 10% SSC — not verified). Confirm actual merit rules directly with COMSATS.",
     description:
-      "Estimate your COMSATS aggregate using 50% entry test, 40% HSSC, and 10% SSC weights. Illustrative estimate only — not an official COMSATS formula.",
+      "Illustrative COMSATS aggregate estimate using 50% entry test, 40% HSSC, and 10% SSC weights (not verified). Confirm actual merit rules with COMSATS.",
     faqs: [
       {
         question: "Is 50% NAT, 40% HSSC, and 10% SSC an official COMSATS merit formula?",
         answer:
-          "No. On its 2026 Admission Portal (admissions.comsats.edu.pk/merit-calculator), COMSATS states that this breakdown is \"An unofficial estimate to get a feel for where you stand -- not COMSATS' actual merit formula, which the admissions office computes once entry test results are in.\" Confirm with COMSATS."
+          "No. On its 2026 Admission Portal (admissions.comsats.edu.pk/merit-calculator), COMSATS describes its own calculator as \"An unofficial estimate to get a feel for where you stand\" and states it is not COMSATS' actual merit formula. The 50% entry test, 40% HSSC, and 10% SSC weights used here are an illustrative estimate and are not verified. Confirm with COMSATS."
       },
       {
         question: "How do I enter my NTS-NAT marks in this estimator?",
@@ -393,13 +393,13 @@ function buildComsatsMeritSeoContent(scale) {
           <a href={COMSATS_MERIT_URL} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
             Admission Portal Merit Calculator
           </a>
-          , COMSATS states: <em>&ldquo;Not an official COMSATS formula.&rdquo;</em> The 50% entry test / 40% HSSC / 10% SSC weights shown here are an illustrative estimate only. Confirm actual merit rules with COMSATS.
+          , COMSATS describes its own estimate as <em>&ldquo;An unofficial estimate to get a feel for where you stand&rdquo;</em> and notes it is not COMSATS&apos; actual merit formula. The 50% entry test / 40% HSSC / 10% SSC weights used here are an illustrative estimate and are not verified. Confirm with COMSATS.
         </div>
       </div>
 
       <GeoAnswerCard
-        question="What does COMSATS say about the 50% NAT / 40% HSSC / 10% SSC estimate?"
-        answer="On its 2026 Admission Portal (admissions.comsats.edu.pk/merit-calculator), COMSATS states that this formula is an unofficial estimate and not COMSATS' actual merit formula, which the admissions office computes once entry test results are in. Confirm with COMSATS."
+        question="What does COMSATS say about merit estimation on its Admission Portal?"
+        answer={'On its 2026 Admission Portal (admissions.comsats.edu.pk/merit-calculator), COMSATS describes its own calculator as "An unofficial estimate to get a feel for where you stand" and states it is not COMSATS\' actual merit formula. The 50% entry test, 40% HSSC, and 10% SSC weights used here are an illustrative estimate and are not verified. Confirm with COMSATS.'}
       />
 
       <article className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4 text-slate-700 leading-relaxed text-sm md:text-base">

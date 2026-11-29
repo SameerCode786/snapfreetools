@@ -90,9 +90,14 @@ export default function AdmissionCalculatorFeature({ faqs, disableSchema = false
       disableSchema={disableSchema}
     >
       <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-3 mb-8">
-        <h1 className="text-2xl md:text-3xl font-black text-slate-900">
-          Custom Admission Aggregate &amp; Target Score Planner
-        </h1>
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h1 className="text-2xl md:text-3xl font-black text-slate-900">
+            Custom Admission Aggregate &amp; Target Score Planner
+          </h1>
+          <span className="text-xs text-slate-400 font-medium shrink-0">
+            Last reviewed: 29 November 2026
+          </span>
+        </div>
         <p className="text-slate-600 text-sm md:text-base font-medium leading-relaxed">
           Set your own SSC, HSSC, and entry test weights, test what-if entry test scores, and calculate the exact marks needed to reach a target aggregate. Looking for Pakistani university presets (NUST, FAST, UET, COMSATS)? Visit the{" "}
           <a href="/merit-calculator" className="text-amber-600 font-semibold hover:underline">

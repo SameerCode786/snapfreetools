@@ -1,6 +1,6 @@
 export const MERIT_HUB_META = {
-  lastReviewed: "2026-11-28",
-  lastReviewedDisplay: "28 November 2026"
+  lastReviewed: "2026-11-29",
+  lastReviewedDisplay: "29 November 2026"
 };
 
 export const MERIT_SCALES = {
@@ -8,8 +8,8 @@ export const MERIT_SCALES = {
     name: "NUST Merit Calculator",
     university: "National University of Sciences and Technology (NUST)",
     description: "Preset (unverified): 75% NET (out of 200), 15% HSSC/FSc, 10% SSC/Matric — confirm with NUST",
-    lastReviewed: "2026-11-28",
-    lastReviewedDisplay: "28 November 2026",
+    lastReviewed: "2026-11-29",
+    lastReviewedDisplay: "29 November 2026",
     fields: [
       { id: "matric", label: "Matric / O-Level (%)", weight: 0.10, min: 0, max: 100, placeholder: "e.g. 85" },
       { id: "fsc", label: "FSc / A-Level (%)", weight: 0.15, min: 0, max: 100, placeholder: "e.g. 80" },
@@ -20,8 +20,8 @@ export const MERIT_SCALES = {
     name: "FAST Merit Calculator",
     university: "FAST National University of Computer and Emerging Sciences",
     description: "FAST-NUCES 2026 selection criteria: Computing & Business (50% Test, 40% HSSC, 10% SSC) and Engineering (33% Test, 50% HSSC, 17% SSC)",
-    lastReviewed: "2026-11-28",
-    lastReviewedDisplay: "28 November 2026",
+    lastReviewed: "2026-11-29",
+    lastReviewedDisplay: "29 November 2026",
     defaultProgram: "computing",
     programs: {
       computing: {
@@ -53,8 +53,8 @@ export const MERIT_SCALES = {
     name: "COMSATS Merit Calculator (Estimate)",
     university: "COMSATS University Islamabad",
     description: "Illustrative estimate (50% NTS NAT, 40% HSSC/FSc, 10% SSC/Matric) — not an official COMSATS formula",
-    lastReviewed: "2026-11-28",
-    lastReviewedDisplay: "28 November 2026",
+    lastReviewed: "2026-11-29",
+    lastReviewedDisplay: "29 November 2026",
     fields: [
       { id: "matric", label: "Matric / O-Level (%)", weight: 0.10, min: 0, max: 100, placeholder: "e.g. 85" },
       { id: "fsc", label: "FSc / A-Level (%)", weight: 0.40, min: 0, max: 100, placeholder: "e.g. 80" },
@@ -65,8 +65,8 @@ export const MERIT_SCALES = {
     name: "UET Merit Calculator",
     university: "University of Engineering and Technology (UET) Lahore",
     description: "UET Lahore UG Prospectus Spring 2027 merit weights: ECAT Intermediate (50% First Year, 33% ET, 17% Matric), ECAT O/A-Level (67% 11th Class / O-Level, 33% ET), and Non-ECAT (75% First Year, 25% Matric)",
-    lastReviewed: "2026-11-28",
-    lastReviewedDisplay: "28 November 2026",
+    lastReviewed: "2026-11-29",
+    lastReviewedDisplay: "29 November 2026",
     defaultProgram: "ecat_inter",
     programs: {
       ecat_inter: {
