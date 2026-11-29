@@ -65,8 +65,8 @@ export default function LoanInputForm({ currentMode, data, updateData, validatio
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
         {currentMode === 'standard' && (
           <>
-            {renderInput("Loan Amount", "amount", "e.g., 100000")}
-            {renderInput("Interest Rate (%)", "interest", "e.g., 5.0")}
+            {renderInput("Loan Amount", "amount", "e.g., 200000")}
+            {renderInput("Interest Rate (%)", "interest", "e.g., 6.0")}
             {renderInput("Loan Term", "term", "e.g., 30")}
             {renderSelect("Term Unit", "termUnit", [
               { value: "years", label: "Years" },
@@ -77,9 +77,26 @@ export default function LoanInputForm({ currentMode, data, updateData, validatio
               { value: "biweekly", label: "Biweekly" },
               { value: "weekly", label: "Weekly" }
             ])}
-            <p className="md:col-span-2 -mt-1 mb-2 text-xs text-slate-500">
+            {renderInput("Start Date (Optional)", "startDate", "", "date", "")}
+            <p className="md:col-span-2 -mt-1 mb-4 text-xs text-slate-500">
               Biweekly and weekly use annual rate divided by 26 or 52 over years &times; 26 or 52 periods. Some lenders&apos; biweekly programs (for example 13 monthly payments a year) work differently.
             </p>
+            <div className="md:col-span-2 pt-4 mt-1 border-t border-slate-100">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 mb-3">
+                <h3 className="text-xs font-bold text-slate-700 uppercase tracking-wider">
+                  Optional Extra Payments (Applied Directly to Principal)
+                </h3>
+                <span className="text-[11px] text-slate-500">
+                  Use &ldquo;Extra Pay&rdquo; mode above if calculating on an existing loan&apos;s remaining balance.
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6">
+                {renderInput("Extra Monthly / Periodic Payment", "extraMonthly", "e.g., 200")}
+                {renderInput("Extra Yearly Payment (Every 12 Mos)", "extraYearly", "e.g., 2400")}
+                {renderInput("One-Time Extra Payment", "oneTimeAmount", "e.g., 20000")}
+                {renderInput("One-Time Payment # (Period)", "oneTimePeriod", "e.g., 12", "number", "1")}
+              </div>
+            </div>
           </>
         )}
 
@@ -103,6 +120,9 @@ export default function LoanInputForm({ currentMode, data, updateData, validatio
 
         {currentMode === 'extra' && (
           <>
+            <p className="md:col-span-2 mb-4 text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-3">
+              <strong>Existing Loan Mode:</strong> Enter your current remaining balance and remaining months to see how an extra monthly payment shortens your remaining payoff timeline. For a new loan with yearly or one-time extras, use <strong>Payment</strong> mode.
+            </p>
             {renderInput("Current Loan Balance", "amount", "e.g., 50000")}
             {renderInput("Interest Rate (%)", "interest", "e.g., 5.0")}
             {renderInput("Remaining Term (Months)", "term", "e.g., 120")}

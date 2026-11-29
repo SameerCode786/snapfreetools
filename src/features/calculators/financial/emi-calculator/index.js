@@ -38,7 +38,7 @@ import {
 
 import { EDUCATIONAL_CONTENT } from "./content/educationalContent";
 
-export default function EMICalculatorFeature({ faqs }) {
+export default function EMICalculatorFeature({ faqs, disableSchema = false }) {
   const [mode, setMode] = useState('standard');
   const [currencyCode, setCurrencyCode] = useState('USD');
   
@@ -182,6 +182,7 @@ export default function EMICalculatorFeature({ faqs }) {
       activeResult={result}
       icon="LineChart"
       faqs={faqs}
+      disableSchema={disableSchema}
       content={EDUCATIONAL_CONTENT}
       relatedTools={[
         { id: "loan-calculator", name: "Loan Calculator", slug: "loan-calculator", icon: "Calculator", description: "Advanced loan calculation suite." },
@@ -189,6 +190,17 @@ export default function EMICalculatorFeature({ faqs }) {
       ]}
     >
       <div className="space-y-6">
+        <div className="space-y-2">
+          <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+            EMI Calculator &amp; Loan Repayment Schedule
+          </h1>
+          <p className="text-sm text-slate-600">
+            Need extra payments (monthly, yearly, or one-time), biweekly/weekly schedules, or CSV export? Try our{" "}
+            <a href="/loan-calculator" className="text-indigo-600 hover:text-indigo-700 font-medium underline">
+              Loan Calculator &amp; Amortization Schedule
+            </a>.
+          </p>
+        </div>
         <ModeSwitcher mode={mode} setMode={setMode} />
         
         <EMIInputForm 

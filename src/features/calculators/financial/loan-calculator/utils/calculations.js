@@ -17,12 +17,45 @@ export const computeTotalPeriods = (term, termUnit, periodsPerYear = 12) => {
   return Math.max(1, Math.round(years * ppy));
 };
 
-export const calculateStandardAmortization = (principal, annualInterestRate, totalPeriods, periodsPerYear, extraPayment = 0) => {
+function computePeriodDate(startDateStr, periodIndex, periodsPerYear) {
+  if (!startDateStr || !/^\d{4}-\d{2}-\d{2}$/.test(startDateStr)) return null;
+  const [y, m, d] = startDateStr.split('-').map(Number);
+  if (!y || !m || !d) return null;
+  if (periodsPerYear === 12) {
+    // Advance by periodIndex months in UTC, clamping day to month-end if needed
+    const targetMonthIndex = (m - 1) + periodIndex;
+    const targetYear = y + Math.floor(targetMonthIndex / 12);
+    const targetMonth = ((targetMonthIndex % 12) + 12) % 12;
+    const maxDay = new Date(Date.UTC(targetYear, targetMonth + 1, 0)).getUTCDate();
+    const dt = new Date(Date.UTC(targetYear, targetMonth, Math.min(d, maxDay)));
+    return dt.toISOString().slice(0, 10);
+  }
+  const daysPerPeriod = periodsPerYear === 52 ? 7 : 14;
+  const dt = new Date(Date.UTC(y, m - 1, d + periodIndex * daysPerPeriod));
+  return dt.toISOString().slice(0, 10);
+}
+
+export const calculateStandardAmortization = (principal, annualInterestRate, totalPeriods, periodsPerYear, extraConfig = 0) => {
   const p = safeParseNumber(principal);
   const rAnnual = safeParseNumber(annualInterestRate);
   const n = safeParseNumber(totalPeriods);
   const ppy = safeParseNumber(periodsPerYear, 12);
-  const extra = Math.max(0, safeParseNumber(extraPayment));
+
+  let extraMonthly = 0;
+  let extraYearly = 0;
+  let oneTimeAmount = 0;
+  let oneTimePeriod = 0;
+  let startDate = "";
+
+  if (typeof extraConfig === 'object' && extraConfig !== null) {
+    extraMonthly = Math.max(0, safeParseNumber(extraConfig.extraMonthly));
+    extraYearly = Math.max(0, safeParseNumber(extraConfig.extraYearly));
+    oneTimeAmount = Math.max(0, safeParseNumber(extraConfig.oneTimeAmount));
+    oneTimePeriod = Math.max(0, Math.round(safeParseNumber(extraConfig.oneTimePeriod)));
+    startDate = typeof extraConfig.startDate === 'string' ? extraConfig.startDate.trim() : "";
+  } else {
+    extraMonthly = Math.max(0, safeParseNumber(extraConfig));
+  }
   
   if (p <= 0 || n <= 0) return { isEmpty: true };
   
@@ -36,12 +69,13 @@ export const calculateStandardAmortization = (principal, annualInterestRate, tot
     basePayment = p * (rPeriodic * Math.pow(1 + rPeriodic, n)) / (Math.pow(1 + rPeriodic, n) - 1);
   }
   
-  const actualPayment = basePayment + extra;
+  const actualPayment = basePayment + extraMonthly;
   
   // Generate schedule
   let balance = p;
   let totalInterest = 0;
   let totalPaid = 0;
+  let totalExtraPaid = 0;
   let schedule = [];
   let periodCount = 0;
   const maxPeriods = Math.max(n * 2, 5200);
@@ -49,14 +83,20 @@ export const calculateStandardAmortization = (principal, annualInterestRate, tot
   while (balance > 1e-6 && periodCount < maxPeriods) {
     periodCount++;
     
-    let interestPayment = balance * rPeriodic;
-    let principalPayment = actualPayment - interestPayment;
-    
-    // Final payment might be less than regular actualPayment
-    let actualPeriodPayment = actualPayment;
-    if (balance + interestPayment <= actualPayment + 1e-6) {
+    const interestPayment = balance * rPeriodic;
+    const yearlyBonus = (extraYearly > 0 && periodCount % ppy === 0) ? extraYearly : 0;
+    const oneTimeBonus = (oneTimeAmount > 0 && oneTimePeriod > 0 && periodCount === oneTimePeriod) ? oneTimeAmount : 0;
+    const periodExtraTarget = extraMonthly + yearlyBonus + oneTimeBonus;
+    const targetPayment = basePayment + periodExtraTarget;
+
+    let principalPayment = targetPayment - interestPayment;
+    let actualPeriodPayment = targetPayment;
+    let actualExtraForPeriod = periodExtraTarget;
+
+    if (balance + interestPayment <= targetPayment + 1e-6) {
       actualPeriodPayment = balance + interestPayment;
       principalPayment = balance;
+      actualExtraForPeriod = Math.max(0, actualPeriodPayment - basePayment);
       balance = 0;
     } else {
       balance = balance - principalPayment;
@@ -65,12 +105,15 @@ export const calculateStandardAmortization = (principal, annualInterestRate, tot
     
     totalInterest += interestPayment;
     totalPaid += actualPeriodPayment;
+    totalExtraPaid += actualExtraForPeriod;
     
     schedule.push({
       period: periodCount,
+      date: computePeriodDate(startDate, periodCount, ppy),
       payment: actualPeriodPayment,
       principal: principalPayment,
       interest: interestPayment,
+      extra: actualExtraForPeriod,
       balance: balance === 0 ? 0 : balance
     });
     
@@ -79,6 +122,7 @@ export const calculateStandardAmortization = (principal, annualInterestRate, tot
   
   const interestPercentage = (totalInterest / (p + totalInterest)) * 100;
   const principalPercentage = (p / (p + totalInterest)) * 100;
+  const payoffDate = schedule.length > 0 ? schedule[schedule.length - 1].date : null;
   
   return {
     isEmpty: false,
@@ -87,10 +131,12 @@ export const calculateStandardAmortization = (principal, annualInterestRate, tot
     actualPayment: actualPayment,
     totalInterest: totalInterest,
     totalAmountPaid: totalPaid,
+    totalExtraPaid: totalExtraPaid,
     interestPercentage: interestPercentage,
     principalPercentage: principalPercentage,
     totalPeriodsActual: periodCount,
     originalPeriods: n,
+    payoffDate: payoffDate,
     schedule: schedule,
     periodsPerYear: ppy
   };

@@ -175,12 +175,14 @@ export const ALL_TOOLS = [
     slug: "loan-calculator",
     group: "Calculators",
     category: "Financial Calculators",
-    description: "Calculate loans interest and payments schedules.",
+    description: "Calculate loan payments, amortization schedules, and payoff savings with extra payments.",
     icon: "Coins",
     featured: false,
     popular: false,
     status: "live",
-    future: false
+    future: false,
+    keywords: "loan calculator, loan amortization, amortization schedule, extra payments, loan payoff, monthly payment",
+    tags: ["loan", "loan amortization", "extra payments", "loan payoff", "amortization schedule", "finance", "interest"]
   },
   {
     id: "emi-calculator",

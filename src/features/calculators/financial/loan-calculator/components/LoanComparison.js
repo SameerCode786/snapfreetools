@@ -53,16 +53,21 @@ export default function LoanComparison({ resultA, resultB, currencyCode }) {
           </thead>
           <tbody>
             {renderRow("Loan Amount", resultA.principal, resultB.principal)}
-            {renderRow("Monthly Payment", resultA.regularPayment, resultB.regularPayment)}
+            {renderRow("Regular Payment", resultA.regularPayment, resultB.regularPayment)}
             {renderRow("Total Interest", resultA.totalInterest, resultB.totalInterest)}
             {renderRow("Total Amount Paid", resultA.totalAmountPaid, resultB.totalAmountPaid)}
+            <tr className="border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors">
+              <td className="px-4 py-3 text-sm font-semibold text-slate-600 w-1/3">Total Payments</td>
+              <td className="px-4 py-3 text-sm font-bold text-slate-800 text-center">{resultA.totalPeriodsActual}</td>
+              <td className="px-4 py-3 text-sm font-bold text-slate-800 text-center">{resultB.totalPeriodsActual}</td>
+            </tr>
           </tbody>
         </table>
         
         <div className="mt-6 bg-slate-50 p-4 rounded-lg border border-slate-100 text-sm text-center">
           <p className="font-semibold text-slate-700 mb-2">Comparison Summary</p>
           <p className="text-slate-600">
-            Loan B's monthly payment is <strong className={diffPayment > 0 ? "text-red-500" : "text-green-600"}>{formatCurrency(Math.abs(diffPayment), currencyCode)}</strong> {diffPayment > 0 ? 'higher' : 'lower'} than Loan A's.
+            Loan B&apos;s regular payment is <strong className={diffPayment > 0 ? "text-red-500" : "text-green-600"}>{formatCurrency(Math.abs(diffPayment), currencyCode)}</strong> {diffPayment > 0 ? 'higher' : 'lower'} than Loan A&apos;s.
           </p>
           <p className="text-slate-600 mt-1">
             Overall, Loan B will cost <strong className={diffTotal > 0 ? "text-red-500" : "text-green-600"}>{formatCurrency(Math.abs(diffTotal), currencyCode)}</strong> {diffTotal > 0 ? 'more' : 'less'} in total than Loan A.

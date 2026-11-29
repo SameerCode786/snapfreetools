@@ -1,5 +1,4 @@
 import { generatePageMetadata } from "@/seo/metadata";
-import { getSoftwareApplicationSchema, getFAQSchema, getBreadcrumbSchema } from "@/features/student-hub/utils/schemaMappers";
 import { JsonLd } from "@/seo/structured-data";
 import { SAVINGS_FAQS } from "@/features/calculators/financial/savings-calculator/content/faqs";
 import SavingsCalculatorSuite from "@/features/calculators/financial/savings-calculator";
@@ -9,28 +8,71 @@ export function generateMetadata() {
 }
 
 export default function SavingsCalculatorPage() {
-  const appSchema = getSoftwareApplicationSchema(
-    "Savings Calculator & Growth Analysis Suite | SnapFreeTools",
-    "Calculate your savings growth, monthly contributions, and compound interest. Plan your emergency fund and reach your savings goals faster.",
-    "https://www.snapfreetools.com/savings-calculator"
-  );
-  
-  appSchema.applicationCategory = "FinancialApplication";
-  
-  const faqSchema = getFAQSchema(SAVINGS_FAQS);
-  
-  const breadcrumbSchema = getBreadcrumbSchema([
-    { name: "Home", url: "https://www.snapfreetools.com" },
-    { name: "Calculators", url: "https://www.snapfreetools.com/calculators" },
-    { name: "Savings Calculator", url: "https://www.snapfreetools.com/savings-calculator" }
-  ]);
-  
+  const pageUrl = "https://www.snapfreetools.com/savings-calculator";
+  const title = "Savings Calculator & Growth Analysis Suite | SnapFreeTools";
+  const description =
+    "Calculate your savings growth, monthly contributions, and compound interest. Plan your emergency fund and reach your savings goals faster.";
+
+  const graphSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: title,
+        description,
+        inLanguage: "en-US",
+        dateModified: "2026-11-29",
+        isPartOf: {
+          "@type": "WebSite",
+          "@id": "https://www.snapfreetools.com/#website",
+          name: "SnapFreeTools",
+          url: "https://www.snapfreetools.com"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${pageUrl}#app`,
+        name: title,
+        applicationCategory: "FinancialApplication",
+        operatingSystem: "Web",
+        url: pageUrl,
+        description,
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://www.snapfreetools.com" },
+          { "@type": "ListItem", position: 2, name: "Calculators", item: "https://www.snapfreetools.com/calculators" },
+          { "@type": "ListItem", position: 3, name: "Savings Calculator", item: pageUrl }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        mainEntity: SAVINGS_FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: f.answer
+          }
+        }))
+      }
+    ]
+  };
+
   return (
     <>
-      <JsonLd schema={appSchema} />
-      {faqSchema && <JsonLd schema={faqSchema} />}
-      {breadcrumbSchema && <JsonLd schema={breadcrumbSchema} />}
-      <SavingsCalculatorSuite />
+      <JsonLd schema={graphSchema} />
+      <SavingsCalculatorSuite faqs={SAVINGS_FAQS} disableSchema={true} />
     </>
   );
 }

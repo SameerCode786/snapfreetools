@@ -2,7 +2,7 @@ import CircularProgressRing from "@/features/calculators/student-admission/atten
 import { formatLoanCurrency } from "../utils/currency";
 import { safeFormatNumber } from "../utils/validation";
 
-export default function LoanResultDashboard({ result, mode, currencyCode }) {
+export default function LoanResultDashboard({ result, mode, currencyCode, isExample = false }) {
   if (!result || result.isEmpty) {
     return (
       <div className="bg-white rounded-xl shadow-sm border border-slate-200 mb-8 p-12 flex flex-col items-center justify-center text-center">
@@ -83,12 +83,18 @@ export default function LoanResultDashboard({ result, mode, currencyCode }) {
   }
 
   // Standard or Extra Payment Mode
+  const hasSavings = (result.interestSaved > 0 || result.paymentsSaved > 0);
   return (
     <div className="bg-white rounded-xl shadow-sm border border-slate-200 mb-8 overflow-hidden flex flex-col">
-      <div className="bg-slate-50 px-6 py-4 border-b border-slate-200">
+      <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-lg font-bold text-slate-800">
           {mode === 'extra' ? 'Extra Payment Analysis' : 'Loan Summary'}
         </h3>
+        {isExample && (
+          <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800">
+            Example: $200,000 at 6% for 30 years
+          </span>
+        )}
       </div>
       
       <div className="p-6">
@@ -116,11 +122,14 @@ export default function LoanResultDashboard({ result, mode, currencyCode }) {
               <StatCard 
                 label={mode === 'extra' ? "New Regular Payment" : "Regular Payment"}
                 value={formatLoanCurrency(result.actualPayment || result.regularPayment, currencyCode)} 
+                subtext={mode === 'standard' && result.actualPayment > result.regularPayment
+                  ? `Base: ${formatLoanCurrency(result.regularPayment, currencyCode)}`
+                  : undefined}
               />
               <StatCard 
                 label="Total Interest" 
                 value={formatLoanCurrency(result.totalInterest, currencyCode)}
-                subtext={mode === 'extra' && result.interestSaved > 0
+                subtext={hasSavings && result.interestSaved > 0
                   ? `Interest saved: ${formatLoanCurrency(result.interestSaved, currencyCode)}`
                   : undefined}
               />
@@ -131,9 +140,10 @@ export default function LoanResultDashboard({ result, mode, currencyCode }) {
               <StatCard 
                 label="Total Payments" 
                 value={result.totalPeriodsActual} 
-                subtext={mode === 'extra' && result.paymentsSaved > 0
-                  ? `Saved ${result.paymentsSaved} payments` 
-                  : undefined}
+                subtext={[
+                  hasSavings && result.paymentsSaved > 0 ? `Saved ${result.paymentsSaved} payments` : null,
+                  result.payoffDate ? `Payoff: ${result.payoffDate}` : null
+                ].filter(Boolean).join(" · ") || undefined}
               />
             </div>
             

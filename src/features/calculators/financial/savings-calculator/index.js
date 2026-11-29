@@ -21,7 +21,7 @@ import {
 } from "./utils/calculations";
 import { SAVINGS_EDUCATIONAL_CONTENT } from "./content/educationalContent";
 
-export default function SavingsCalculatorSuite() {
+export default function SavingsCalculatorSuite({ faqs, disableSchema = false }) {
   const [mode, setMode] = useState("growth"); // growth, goal, required, compound, emergency, comparison
   const [currencyCode, setCurrencyCode] = useState("USD");
   const currencySymbol = CURRENCIES.find(c => c.code === currencyCode)?.symbol || "$";
@@ -215,11 +215,16 @@ export default function SavingsCalculatorSuite() {
     <CalculatorLayout 
       title="Savings Calculator & Growth Analysis"
       description="Calculate your savings growth, monthly contributions, and compound interest. Plan your emergency fund and reach your savings goals faster."
+      currentSlug="savings-calculator"
       activeResult={activeResult}
+      faqs={faqs}
+      disableSchema={disableSchema}
       content={SAVINGS_EDUCATIONAL_CONTENT ? <div className="prose prose-slate max-w-none lg:prose-lg" dangerouslySetInnerHTML={{ __html: SAVINGS_EDUCATIONAL_CONTENT }} /> : null}
     >
       <div className="max-w-6xl mx-auto px-4 py-8">
-        
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mb-6">
+          Savings &amp; Compound Interest Calculator
+        </h1>
         <ModeSwitcher mode={mode} setMode={setMode} />
 
         {errors.length > 0 && (

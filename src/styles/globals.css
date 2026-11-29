@@ -19,3 +19,22 @@
 .card-hover {
   @apply transition-all duration-200 hover:shadow-lg hover:shadow-emerald-50/50 hover:scale-[1.015] hover:border-emerald-300;
 }
+
+@media print {
+  header,
+  footer,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .print-schedule {
+    display: block !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+}

@@ -16,7 +16,7 @@ import { validateInvestmentData, validateGoalData, validateInflationData } from 
 import { EDUCATIONAL_CONTENT } from "./content/educationalContent";
 import { INVESTMENT_FAQS } from "./content/faqs";
 
-export default function InvestmentCalculatorSuite() {
+export default function InvestmentCalculatorSuite({ disableSchema = false }) {
   const [mode, setMode] = useState("growth");
   const [currencyCode, setCurrencyCode] = useState("USD");
   
@@ -87,9 +87,13 @@ export default function InvestmentCalculatorSuite() {
       currentSlug="investment-calculator"
       activeResult={result}
       faqs={INVESTMENT_FAQS}
+      disableSchema={disableSchema}
       content={EDUCATIONAL_CONTENT}
     >
       <div className="investment-calculator-page space-y-6">
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          Investment &amp; Compound Growth Calculator
+        </h1>
         <ModeSwitcher mode={mode} setMode={handleSetMode} />
         
         <div className="space-y-8">

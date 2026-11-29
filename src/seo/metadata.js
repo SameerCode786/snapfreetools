@@ -338,9 +338,9 @@ export const METADATA_CONFIG = {
     path: "/admission-calculator"
   },
   "loan-calculator": {
-    title: "Loan Calculator & Analysis Suite | Monthly Payment & Amortization",
-    description: "Calculate loan payments, explore affordability, compare loans, and see your amortization schedule. Free, secure, and accurate loan analysis tool.",
-    keywords: "loan calculator, monthly payment calculator, amortization schedule, extra payment calculator, loan affordability calculator, reverse loan calculator, loan comparison, calculate interest",
+    title: "Loan Calculator & Amortization Schedule with Extra Payments | SnapFreeTools",
+    description: "Calculate loan payments, view a yearly or monthly amortization schedule, and model extra monthly, yearly, or one-time payments with interest and time saved.",
+    keywords: "loan calculator, loan amortization schedule, extra payments, loan payoff calculator, monthly payment, amortization table",
     path: "/loan-calculator"
   },
   "emi-calculator": {
