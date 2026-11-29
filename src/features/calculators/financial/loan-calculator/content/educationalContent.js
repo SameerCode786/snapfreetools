@@ -46,7 +46,7 @@ export const EDUCATIONAL_CONTENT = () => {
 
         <h3 className="text-lg font-bold text-slate-800 pt-2">Biweekly &amp; Weekly Frequencies in This Calculator</h3>
         <p>
-          Selecting <strong>Biweekly</strong> divides the annual interest rate by <code>26</code> over <code>years &times; 26</code> periods. Selecting <strong>Weekly</strong> divides the annual interest rate by <code>52</code> over <code>years &times; 52</code> periods. If a term is entered in months, it is converted to years (<code>months / 12</code>) and rounded to the nearest whole number of periods. Different lenders may structure biweekly billing differently (for example, collecting half a monthly payment every two weeks to make 13 monthly payments per year).
+          Selecting <strong>Biweekly</strong> divides the annual interest rate by <code>26</code> over <code>years &times; 26</code> periods. Selecting <strong>Weekly</strong> divides the annual interest rate by <code>52</code> over <code>years &times; 52</code> periods. If a term is entered in months, it is converted to years (<code>months / 12</code>) and rounded to the nearest whole number of periods. This calculator models biweekly as 26 equal periods per year rather than 13 monthly-equivalent payments per year.
         </p>
       </section>
 
@@ -57,15 +57,15 @@ export const EDUCATIONAL_CONTENT = () => {
         <ul className="list-disc list-inside space-y-1.5">
           <li><strong>Fixed rate &amp; periodic compounding:</strong> Assumes a constant annual interest rate with interest calculated per payment period on the remaining principal balance.</li>
           <li><strong>Principal &amp; interest only:</strong> Excludes origination fees, closing costs, property taxes, escrow, and insurance.</li>
-          <li><strong>Rounding:</strong> Schedule rows are computed in floating point and formatted to 2 decimal places; actual lender statements may vary slightly due to lender rounding or day-count conventions.</li>
+          <li><strong>Rounding:</strong> Schedule rows are computed in floating point and formatted to 2 decimal places; actual statements may vary if a different rounding or day-count convention is used.</li>
           <li><strong>Currency selector:</strong> Changing the currency changes only the display symbol and number formatting; no foreign exchange conversion is applied.</li>
         </ul>
         <p className="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-medium">
-          <strong>Not financial advice:</strong> This calculator provides mathematical estimates for educational and planning purposes only. Confirm exact terms, fees, and payoff figures with your lender.
+          <strong>Not financial advice:</strong> This calculator provides mathematical estimates for educational and planning purposes only. Confirm exact terms, fees, and payoff figures before making financial commitments.
         </p>
         <div className="pt-2 border-t border-slate-200 flex flex-wrap gap-4 text-xs font-semibold">
           <Link href="/emi-calculator" className="text-indigo-600 hover:underline">
-            Need fixed monthly EMI &amp; prepayment planning in India/South Asia? Try the EMI Calculator &rarr;
+            Looking for an EMI-style repayment schedule? Try the EMI Calculator &rarr;
           </Link>
         </div>
       </section>

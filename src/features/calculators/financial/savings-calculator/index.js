@@ -251,7 +251,10 @@ export default function SavingsCalculatorSuite({ faqs, disableSchema = false }) 
             />
           </div>
 
-          <div className="w-full">
+          <div className="w-full space-y-4">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+              <strong>Assumptions:</strong> Deposits are added monthly at the end of each month, and interest is applied using the effective monthly rate <code>(1 + r / n)^(n / 12) - 1</code> derived from the selected compounding frequency <code>n</code>. Currency selection changes display formatting only.
+            </div>
             {mode === 'comparison' ? (
               renderComparisonResult()
             ) : (

@@ -32,6 +32,6 @@ export const LOAN_CALCULATOR_FAQS = [
   {
     question: "Why might my lender statement differ slightly from this schedule?",
     answer:
-      "This calculator assumes a fixed interest rate, periodic compounding matching your payment frequency, and zero lender fees, taxes, escrow, or insurance. Actual lender statements may differ due to daily interest accrual, payment timing, lender-specific rounding, or added fees."
+      "This calculator assumes a fixed interest rate, periodic compounding matching your payment frequency, and zero fees, taxes, escrow, or insurance. Actual statements may differ if daily interest accrual, different payment timing, different rounding, or additional fees apply."
   }
 ];

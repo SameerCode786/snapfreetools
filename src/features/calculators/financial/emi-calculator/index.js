@@ -195,7 +195,7 @@ export default function EMICalculatorFeature({ faqs, disableSchema = false }) {
             EMI Calculator &amp; Loan Repayment Schedule
           </h1>
           <p className="text-sm text-slate-600">
-            Need extra payments (monthly, yearly, or one-time), biweekly/weekly schedules, or CSV export? Try our{" "}
+            Want to model extra monthly, yearly, or one-time payments, biweekly/weekly schedules, or export a CSV? Try the{" "}
             <a href="/loan-calculator" className="text-indigo-600 hover:text-indigo-700 font-medium underline">
               Loan Calculator &amp; Amortization Schedule
             </a>.

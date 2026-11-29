@@ -112,6 +112,9 @@ export default function InvestmentCalculatorSuite({ disableSchema = false }) {
           
           {/* Results Section */}
           <div className="w-full space-y-8">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+              <strong>Assumptions:</strong> Monthly contributions are converted to periodic contributions (<code>(monthlyContribution &times; 12) / n</code>) and added at the end of each compounding period <code>n</code>, with periodic rate <code>(annualRate / 100) / n</code>. When inflation adjustment is enabled, the real rate is <code>((1 + r) / (1 + inflation)) - 1</code>. Currency selection changes display formatting only.
+            </div>
             {mode === 'comparison' ? (
               <div className="space-y-8 mt-4">
                 <InvestmentComparison resultA={result} resultB={resultB} currencyCode={currencyCode} />
