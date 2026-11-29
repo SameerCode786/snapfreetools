@@ -27,6 +27,7 @@ export default function ShareSystem({
   toolSlug,
   result,
   customFormatter,
+  customHeading = null,
   hideShareTool = false,
   hideFeedback = false,
   onFeedbackSubmit
@@ -41,12 +42,14 @@ export default function ShareSystem({
           toolUrl={toolSlug}
           result={result}
           customFormatter={customFormatter}
+          customHeading={customHeading}
         />
       ) : (
         !hideShareTool && (
           <ShareToolCard
             toolName={toolName}
             toolUrl={toolSlug}
+            customHeading={customHeading}
           />
         )
       )}

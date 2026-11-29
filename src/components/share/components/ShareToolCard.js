@@ -5,7 +5,7 @@ import { Share2 } from "lucide-react";
 import SocialButtons from "./SocialButtons";
 import { buildToolShareText } from "../utils/shareTextBuilder";
 
-export default function ShareToolCard({ toolName = "Tool", toolUrl }) {
+export default function ShareToolCard({ toolName = "Tool", toolUrl, customHeading = null }) {
   const shareText = buildToolShareText(toolName, toolUrl);
   const shareTitle = `Share ${toolName} — SnapFreeTools`;
 
@@ -16,7 +16,7 @@ export default function ShareToolCard({ toolName = "Tool", toolUrl }) {
       <div className="flex items-center justify-center gap-2 text-slate-800">
         <Share2 size={18} className="text-amber-500 shrink-0" />
         <h3 className="font-extrabold text-xs sm:text-sm uppercase tracking-wider text-slate-900">
-          Share This Tool
+          {customHeading || "Share This Tool"}
         </h3>
       </div>
 

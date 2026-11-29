@@ -136,6 +136,7 @@ export function calculateZakat(input = {}) {
   if (Object.keys(errors).length > 0) {
     return {
       hasResult: false,
+      hasAssets: false,
       errors,
       totalAssets: null,
       totalDeductions: null,
@@ -159,25 +160,25 @@ export function calculateZakat(input = {}) {
   const totalAssets = goldValue + silverValue + otherAssetsTotal;
   const netWealth = Math.max(0, totalAssets - totalDeductions);
 
-  let nisabBasis = "Silver (52.5 tola)";
+  let nisabBasis = "Silver, 52.5 tola";
   let nisabThreshold = ZAKAT_CONFIG.silverNisabTola * silverRate;
   let eligible = false;
 
   if (nisabMode === "gold") {
-    nisabBasis = "Gold (7.5 tola)";
+    nisabBasis = "Gold, 7.5 tola";
     nisabThreshold = ZAKAT_CONFIG.goldNisabTola * gold24kRate;
     eligible = netWealth >= nisabThreshold;
   } else if (nisabMode === "silver") {
-    nisabBasis = "Silver (52.5 tola)";
+    nisabBasis = "Silver, 52.5 tola";
     nisabThreshold = ZAKAT_CONFIG.silverNisabTola * silverRate;
     eligible = netWealth >= nisabThreshold;
   } else if (isGoldOnlyAsset) {
-    nisabBasis = "Gold (7.5 tola)";
+    nisabBasis = "Gold, 7.5 tola";
     nisabThreshold = ZAKAT_CONFIG.goldNisabTola * gold24kRate;
     const effectiveGoldTola = goldValue > 0 ? goldTola * (netWealth / goldValue) : 0;
     eligible = effectiveGoldTola >= ZAKAT_CONFIG.goldNisabTola;
   } else {
-    nisabBasis = "Silver (52.5 tola)";
+    nisabBasis = "Silver, 52.5 tola";
     nisabThreshold = ZAKAT_CONFIG.silverNisabTola * silverRate;
     eligible = netWealth >= nisabThreshold;
   }
@@ -186,6 +187,7 @@ export function calculateZakat(input = {}) {
 
   return {
     hasResult: true,
+    hasAssets: totalAssets > 0,
     errors: {},
     totalAssets,
     totalDeductions,

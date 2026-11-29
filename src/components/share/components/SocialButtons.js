@@ -23,6 +23,29 @@ export default function SocialButtons({
 
   const targetUrl = getCanonicalToolUrl(shareUrl);
 
+  const copyWithFallback = async (text) => {
+    try {
+      if (navigator?.clipboard?.writeText) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {}
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch {
+      return false;
+    }
+  };
+
   const handlePlatformClick = async (platformId) => {
     // 1. Native Share
     if (platformId === "native") {
@@ -52,21 +75,18 @@ export default function SocialButtons({
 
     // 3. Instagram Fallback (Complies strictly with Instagram web limitations)
     if (platformId === "instagram") {
-      try {
-        await navigator.clipboard.writeText(shareText);
+      const copied = await copyWithFallback(shareText);
+      if (copied) {
         setCopiedId("instagram");
         setShowInstaNotice(true);
         setTimeout(() => setCopiedId(null), 3000);
         setTimeout(() => setShowInstaNotice(false), 6000);
 
-        // Safely open Instagram home/app after small delay if user wishes
         setTimeout(() => {
           if (typeof window !== "undefined") {
             window.open("https://www.instagram.com", "_blank", "noopener,noreferrer");
           }
         }, 1200);
-      } catch (err) {
-        console.error("Instagram copy failed:", err);
       }
       return;
     }
@@ -88,12 +108,10 @@ export default function SocialButtons({
   };
 
   const handleCopyAction = async (id, textToCopy) => {
-    try {
-      await navigator.clipboard.writeText(textToCopy);
+    const copied = await copyWithFallback(textToCopy);
+    if (copied) {
       setCopiedId(id);
       setTimeout(() => setCopiedId(null), 2500);
-    } catch (err) {
-      console.error("Failed to copy:", err);
     }
   };
 

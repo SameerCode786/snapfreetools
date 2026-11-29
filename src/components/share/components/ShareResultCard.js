@@ -9,7 +9,8 @@ export default function ShareResultCard({
   toolName = "Tool",
   toolUrl,
   result,
-  customFormatter
+  customFormatter,
+  customHeading = null
 }) {
   // 1. Result-Aware Guard: Hide if result is absent, empty, or invalid
   if (!result) return null;
@@ -35,7 +36,7 @@ export default function ShareResultCard({
         <div className="flex items-center justify-center gap-2 text-slate-900">
           <Sparkles size={18} className="text-amber-500 shrink-0" />
           <h3 className="font-extrabold text-xs sm:text-sm uppercase tracking-wider text-slate-900">
-            Share Your Result
+            {customHeading || "Share Your Result"}
           </h3>
         </div>
         <p className="text-xs text-slate-500 font-medium">
