@@ -88,7 +88,7 @@ export default function ZakatCalculatorPage() {
         </nav>
 
         {/* Server-rendered Header */}
-        <header className="space-y-3 max-w-3xl">
+        <div className="space-y-3 max-w-3xl">
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             Zakat Calculator Pakistan
           </h1>
@@ -96,17 +96,20 @@ export default function ZakatCalculatorPage() {
             Zakat is 2.5% of your net zakatable wealth when it reaches the nisab and a lunar year has passed. Enter your gold, silver, cash and debts to see your amount in PKR. Your figures stay in your browser.
           </p>
           <p className="text-xs text-slate-500 font-medium">
-            Default gold &amp; silver rates: {ZAKAT_CONFIG.rateDate} ·{" "}
-            <a
-              href={ZAKAT_CONFIG.rateSourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-indigo-600 hover:underline font-semibold no-print"
-            >
-              Check today&apos;s rate (UrduPoint)
-            </a>
+            Default gold &amp; silver rates: {ZAKAT_CONFIG.rateDate}{" "}
+            <span className="no-print">
+              ·{" "}
+              <a
+                href={ZAKAT_CONFIG.rateSourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-indigo-600 hover:underline font-semibold"
+              >
+                Check today&apos;s rate (UrduPoint)
+              </a>
+            </span>
           </p>
-        </header>
+        </div>
 
         {/* Interactive Client Calculator */}
         <ZakatCalculatorFeature />
