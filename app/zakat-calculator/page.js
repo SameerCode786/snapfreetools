@@ -79,12 +79,12 @@ export default function ZakatCalculatorPage() {
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         {/* Breadcrumbs */}
-        <nav aria-label="Breadcrumb" className="text-xs font-semibold text-slate-500 flex items-center gap-2 no-print">
-          <Link href="/" className="hover:text-slate-800">Home</Link>
+        <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider no-print">
+          <Link href="/" className="hover:text-amber-600 transition-colors">Home</Link>
           <span>/</span>
-          <Link href="/calculators" className="hover:text-slate-800">Calculators</Link>
+          <Link href="/calculators" className="hover:text-amber-600 transition-colors">Calculators</Link>
           <span>/</span>
-          <span className="text-slate-900">Zakat Calculator Pakistan</span>
+          <span className="text-slate-800">Zakat Calculator Pakistan</span>
         </nav>
 
         {/* Server-rendered Header */}
