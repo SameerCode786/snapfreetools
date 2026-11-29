@@ -294,6 +294,7 @@ function buildFastSeoContent(scale) {
           </li>
         </ul>
         <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+          <Link href="/merit-calculator/fast" className="text-amber-600 hover:underline">FAST Merit Calculator &rarr;</Link>
           <Link href="/gpa-calculator/pakistan" className="text-amber-600 hover:underline">Pakistan University Calculators &rarr;</Link>
           <Link href="/cgpa-calculator" className="text-amber-600 hover:underline">CGPA Calculator &rarr;</Link>
           <Link href="/cgpa-to-percentage-formula" className="text-amber-600 hover:underline">CGPA to Percentage Formula &rarr;</Link>
@@ -400,6 +401,7 @@ function buildNustSeoContent(scale) {
           </li>
         </ul>
         <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+          <Link href="/merit-calculator/nust" className="text-amber-600 hover:underline">NUST Merit Calculator &rarr;</Link>
           <Link href="/gpa-calculator/pakistan" className="text-amber-600 hover:underline">Pakistan University Calculators &rarr;</Link>
           <Link href="/cgpa-calculator" className="text-amber-600 hover:underline">CGPA Calculator &rarr;</Link>
           <Link href="/cgpa-to-percentage-formula" className="text-amber-600 hover:underline">CGPA to Percentage Formula &rarr;</Link>
@@ -503,6 +505,7 @@ function buildUetSeoContent(scale) {
           </li>
         </ul>
         <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
+          <Link href="/merit-calculator/uet" className="text-amber-600 hover:underline">UET Merit Calculator &rarr;</Link>
           <Link href="/gpa-calculator/pakistan" className="text-amber-600 hover:underline">Pakistan University Calculators &rarr;</Link>
           <Link href="/cgpa-calculator" className="text-amber-600 hover:underline">CGPA Calculator &rarr;</Link>
           <Link href="/cgpa-to-percentage-formula" className="text-amber-600 hover:underline">CGPA to Percentage Formula &rarr;</Link>
@@ -514,8 +517,15 @@ function buildUetSeoContent(scale) {
 
 function buildComsatsNote() {
   return (
-    <div className="bg-amber-50/70 border border-amber-200 rounded-3xl p-6 text-xs md:text-sm text-amber-900 leading-relaxed">
-      <strong>Note:</strong> This scale could not be verified against a university-wide COMSATS regulation. The only COMSATS table we verified is the Wah campus Graduate Handbook 2024–2025 (Fall 2021+ admissions), which uses 3.66, 3.33, 2.66, 2.33, 1.66, 1.30 and has no A+ and no D-. Students should confirm with their campus examination branch.
+    <div className="bg-amber-50/70 border border-amber-200 rounded-3xl p-6 text-xs md:text-sm text-amber-900 leading-relaxed space-y-2">
+      <div>
+        <strong>Note:</strong> This scale could not be verified against a university-wide COMSATS regulation. The only COMSATS table we verified is the Wah campus Graduate Handbook 2024–2025 (Fall 2021+ admissions), which uses 3.66, 3.33, 2.66, 2.33, 1.66, 1.30 and has no A+ and no D-. Students should confirm with their campus examination branch.
+      </div>
+      <div>
+        <Link href="/merit-calculator/comsats" className="font-semibold underline">
+          COMSATS Merit Calculator (Estimate) &rarr;
+        </Link>
+      </div>
     </div>
   );
 }

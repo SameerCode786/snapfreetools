@@ -144,7 +144,11 @@ export default function CalculatorsHubFeature({ faqs }) {
               { name: "COMSATS GPA Calculator", href: "/gpa-calculator/comsats", desc: "Calculate semester GPA for COMSATS on a 4.00 scale." },
               { name: "LUMS GPA Calculator", href: "/gpa-calculator/lums", desc: "Undergraduate 4.00 letter-grade GPA calculator." },
               { name: "GPA Calculator Pakistan", href: "/gpa-calculator/pakistan", desc: "HEC Pakistan 4.00 scale and university selector hub." },
-              { name: "CGPA to Percentage Formula", href: "/cgpa-to-percentage-formula", desc: "4.0 & 10.0 scale conversion formulas and HEC guidelines." }
+              { name: "CGPA to Percentage Formula", href: "/cgpa-to-percentage-formula", desc: "4.0 & 10.0 scale conversion formulas and HEC guidelines." },
+              { name: "NUST Merit Calculator", href: "/merit-calculator/nust", desc: "75% NET, 15% FSc/A-Level, 10% Matric aggregate planner." },
+              { name: "FAST Merit Calculator", href: "/merit-calculator/fast", desc: "FAST 2026 Computing & Business and Engineering aggregates." },
+              { name: "UET Merit Calculator", href: "/merit-calculator/uet", desc: "UET Spring 2027 ECAT Intermediate & O/A-Level aggregates." },
+              { name: "COMSATS Merit Calculator (Estimate)", href: "/merit-calculator/comsats", desc: "Illustrative 50% NAT, 40% HSSC, 10% SSC aggregate estimate." }
             ].map((item) => (
               <Link
                 key={item.href}

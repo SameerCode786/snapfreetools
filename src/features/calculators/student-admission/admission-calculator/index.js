@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import CalculatorLayout from "@/features/student-hub/shared/components/CalculatorLayout";
 import { UserCheck, Info, Target } from "lucide-react";
@@ -14,7 +15,7 @@ import WhatIfSimulator from "./components/WhatIfSimulator";
 import TargetPlanner from "./components/TargetPlanner";
 import EducationalContent from "./content/educationalContent";
 
-export default function AdmissionCalculatorFeature({ faqs }) {
+export default function AdmissionCalculatorFeature({ faqs, disableSchema = false }) {
   const [data, setData] = useState({
     sscObtained: "",
     sscTotal: "1100",
@@ -78,14 +79,32 @@ export default function AdmissionCalculatorFeature({ faqs }) {
 
   return (
     <CalculatorLayout
-      title="Admission Calculator"
-      subtitle="Estimate your admission chances, simulate scores, and calculate required target entry test marks."
+      title="Custom Admission Aggregate & Target Score Planner"
+      subtitle="Configure custom SSC, HSSC, and entry test weights, simulate what-if scores, and calculate required target entry test marks."
       icon={<UserCheck className="w-8 h-8 text-white" />}
       faqs={faqs}
-      toolId="admission-calculator"
+      currentSlug="admission-calculator"
+      faqs={faqs}
       activeResult={activeResult}
       educationalContent={<EducationalContent />}
+      disableSchema={disableSchema}
     >
+      <div className="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 md:p-8 space-y-3 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <h1 className="text-2xl md:text-3xl font-black text-slate-900">
+            Custom Admission Aggregate &amp; Target Score Planner
+          </h1>
+          <span className="text-xs text-slate-400 font-medium shrink-0">
+            Last reviewed: 29 November 2026
+          </span>
+        </div>
+        <p className="text-slate-600 text-sm md:text-base font-medium leading-relaxed">
+          Set your own SSC, HSSC, and entry test weights, test what-if entry test scores, and calculate the exact marks needed to reach a target aggregate. Looking for Pakistani university presets (NUST, FAST, UET, COMSATS)? Visit the{" "}
+          <a href="/merit-calculator" className="text-amber-600 font-semibold hover:underline">
+            Merit Calculator Hub &rarr;
+          </a>
+        </p>
+      </div>
       <div className="flex flex-col lg:flex-row gap-8">
         <div className="w-full lg:w-3/5 space-y-8">
           <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
