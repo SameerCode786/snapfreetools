@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { SlidersHorizontal, RotateCcw } from 'lucide-react';
-import { calculateStandardAmortization, getFrequencyDetails } from '../utils/calculations';
-import { formatCurrency } from '../utils/currency';
+import { calculateStandardAmortization, getFrequencyDetails, computeTotalPeriods } from '../utils/calculations';
+import { formatLoanCurrency as formatCurrency } from '../utils/currency';
 
-export default function WhatIfSimulator({ originalData, originalResult, currencyCode }) {
+export default function WhatIfSimulator({ originalData, originalResult, currencyCode, mode = 'standard' }) {
   const [simState, setSimState] = useState({
     interestDiff: 0, // -2 to +2
     termDiff: 0, // -60 to +60 months
@@ -20,16 +20,16 @@ export default function WhatIfSimulator({ originalData, originalResult, currency
     let rAnnual = Number(originalData.interest) + simState.interestDiff;
     if (rAnnual < 0) rAnnual = 0;
     
-    let n = Number(originalData.term);
-    if (originalData.termUnit === 'years') n = n * 12;
+    const freq = mode === 'extra' ? getFrequencyDetails('monthly') : getFrequencyDetails(originalData.frequency);
+    let n = mode === 'extra'
+      ? Math.max(1, Math.round(Number(originalData.term)))
+      : computeTotalPeriods(originalData.term, originalData.termUnit, freq.periodsPerYear);
     n = n + simState.termDiff;
     if (n <= 0) n = 1;
     
-    const freq = getFrequencyDetails(originalData.frequency);
-    
     const result = calculateStandardAmortization(p, rAnnual, n, freq.periodsPerYear, simState.extraPayment);
     setSimResult(result);
-  }, [simState, originalData, originalResult]);
+  }, [simState, originalData, originalResult, mode]);
 
   if (!originalResult || originalResult.isEmpty) {
     return (
