@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
 import CalculatorLayout from "../../shared/components/CalculatorLayout";
 import ResultCard from "../../shared/components/ResultCard";
@@ -100,6 +101,13 @@ export default function SGPACalculatorFeature({ faqs }) {
           />
 
           <ExampleGrid examples={examples} />
+
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-sm text-slate-600">
+            Want to add up your semester course credits or track degree progress? Try our{" "}
+            <Link href="/credit-hour-calculator" className="text-amber-600 font-bold hover:underline">
+              Credit Hour Calculator
+            </Link>.
+          </div>
         </>
       }
     >

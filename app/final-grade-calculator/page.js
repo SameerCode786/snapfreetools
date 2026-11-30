@@ -1,11 +1,12 @@
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
-import { getSoftwareApplicationSchema, getFAQSchema } from "@/features/student-hub/utils/schemaMappers";
 import FinalGradeCalculatorFeature from "@/features/student-hub/calculators/final-grade";
 
 export function generateMetadata() {
   return generatePageMetadata("final-grade-calculator");
 }
+
+const LAST_REVIEWED = "2026-11-30";
 
 export default function Page() {
   const faqs = [
@@ -23,19 +24,74 @@ export default function Page() {
     }
   ];
 
-  const appSchema = getSoftwareApplicationSchema(
-    "Final Grade Calculator",
-    "Calculate the exact grade you need on your final exam to pass your class or reach an A average.",
-    "https://www.snapfreetools.com/final-grade-calculator"
-  );
-  const faqSchema = getFAQSchema(faqs);
-  
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.snapfreetools.com/final-grade-calculator/#webpage",
+        "url": "https://www.snapfreetools.com/final-grade-calculator",
+        "name": "Final Grade Calculator - Find Required Exam Score",
+        "description": "Calculate the exact grade you need on your final exam to pass your class or earn an A. Quick, customizable grading weights.",
+        "dateModified": LAST_REVIEWED,
+        "breadcrumb": {
+          "@id": "https://www.snapfreetools.com/final-grade-calculator/#breadcrumb"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Final Grade Calculator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate the exact grade you need on your final exam to pass your class or reach an A average.",
+        "url": "https://www.snapfreetools.com/final-grade-calculator"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.snapfreetools.com/final-grade-calculator/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.snapfreetools.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Calculators",
+            "item": "https://www.snapfreetools.com/calculators"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Final Grade Calculator",
+            "item": "https://www.snapfreetools.com/final-grade-calculator"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ]
+  };
 
   return (
     <>
-      <JsonLd schema={appSchema} />
-      <JsonLd schema={faqSchema} />
-      
+      <JsonLd schema={schema} />
       <FinalGradeCalculatorFeature faqs={faqs} />
     </>
   );

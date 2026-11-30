@@ -131,6 +131,9 @@ export default function Page() {
                 <Link href="/sgpa-calculator" className="bg-white hover:bg-slate-50 text-amber-600 border border-amber-200 font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-sm">
                   SGPA Calculator
                 </Link>
+                <Link href="/credit-hour-calculator" className="bg-white hover:bg-slate-50 text-amber-600 border border-amber-200 font-bold text-xs px-4 py-2 rounded-xl transition-all shadow-sm">
+                  Credit Hour Calculator
+                </Link>
               </div>
             </div>
           </article>

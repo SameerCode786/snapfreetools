@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
 import CalculatorLayout from "../../shared/components/CalculatorLayout";
 import ResultCard from "../../shared/components/ResultCard";
@@ -207,6 +208,13 @@ export default function GPACalculatorFeature({
           subtext={`Calculated using the ${activeScale.name} with ${courses.reduce((acc, c) => acc + (parseFloat(c.credits) || 0), 0)} credit hours.`}
           onReset={resetCalculator} 
         />
+
+        <p className="text-xs text-slate-500 text-center">
+          Need to sum your course credits or plan degree progress? Try our{" "}
+          <Link href="/credit-hour-calculator" className="text-amber-600 font-bold hover:underline">
+            Credit Hour Calculator
+          </Link>.
+        </p>
       </div>
     </CalculatorLayout>
   );

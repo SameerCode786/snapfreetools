@@ -50,7 +50,7 @@ export default function CalculatorLayout({
     { title: "GPA vs CGPA Guide", href: "/gpa-vs-cgpa", desc: "Key differences and cumulative weight calculation." },
     { title: "CGPA to % Formula", href: "/cgpa-to-percentage-formula", desc: "Convert GPA and CGPA scores to percentage." },
     { title: "What is a Good GPA?", href: "/what-is-a-good-gpa", desc: "Honors benchmarks, graduate admissions & cutoffs." },
-    { title: "What is GPA?", href: "/what-is-gpa", desc: "Grade Point Average explained for college & school." },
+    { title: "Credit Hour Calculator", href: "/credit-hour-calculator", desc: "Sum semester credits and track degree progress." },
     { title: "HEC Pakistan Scale", href: "/gpa-calculator/pakistan", desc: "Higher Education Commission standard 4.0 calculator." },
   ];
 
@@ -65,6 +65,7 @@ export default function CalculatorLayout({
     "grade-calculator",
     "merit-calculator",
     "admission-calculator",
+    "credit-hour-calculator",
     "how-to-calculate-gpa",
     "what-is-gpa",
     "what-is-a-good-gpa",

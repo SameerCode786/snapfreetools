@@ -114,8 +114,8 @@ export default function WordCounter({ faqs = [] }) {
 
   const keywordsToShow = showAllKeywords ? sortedDensity : sortedDensity.slice(0, 20);
 
-  // Limit FAQs displayed in the UI to the first 10
-  const visibleFaqs = faqs.slice(0, 10);
+  // Show all FAQs in the prerendered HTML for schema accuracy
+  const visibleFaqs = faqs;
 
   const trustMessaging = [
     { label: "100% Free", icon: Sparkles },
@@ -700,20 +700,10 @@ export default function WordCounter({ faqs = [] }) {
                       className={`text-slate-500 transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} 
                     />
                   </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        <div className="px-6 pb-4 text-slate-600 text-xs leading-relaxed border-t border-slate-100 pt-3">
-                          {faq.answer}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                  {/* Answer always in DOM for prerendering; visually toggled via CSS */}
+                  <div className={`px-6 pb-4 text-slate-600 text-xs leading-relaxed border-t border-slate-100 pt-3 ${isOpen ? "block" : "hidden"}`}>
+                    {faq.answer}
+                  </div>
                 </div>
               );
             })}

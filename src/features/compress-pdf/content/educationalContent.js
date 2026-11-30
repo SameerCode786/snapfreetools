@@ -91,6 +91,17 @@ export const COMPRESS_PDF_EDUCATIONAL_CONTENT = (
           </p>
         </div>
       </div>
+
+      {/* Related PDF tools */}
+      <div className="mt-8 p-5 bg-slate-50 border border-slate-200 rounded-2xl">
+        <h3 className="font-bold text-slate-800 text-sm mb-3">Related PDF Tools</h3>
+        <div className="flex flex-wrap gap-2 text-xs">
+          <a href="/pdf-to-grayscale" className="px-3 py-1.5 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-200 text-slate-700 hover:text-amber-700 font-bold rounded-lg transition-all">PDF to Grayscale</a>
+          <a href="/extract-pdf-images" className="px-3 py-1.5 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-200 text-slate-700 hover:text-amber-700 font-bold rounded-lg transition-all">Extract PDF Images</a>
+          <a href="/merge-pdf" className="px-3 py-1.5 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-200 text-slate-700 hover:text-amber-700 font-bold rounded-lg transition-all">Merge PDF</a>
+          <a href="/pdf-to-jpg" className="px-3 py-1.5 bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-200 text-slate-700 hover:text-amber-700 font-bold rounded-lg transition-all">PDF to JPG</a>
+        </div>
+      </div>
     </div>
   </div>
 );

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import CalculatorLayout from "@/features/student-hub/shared/components/CalculatorLayout";
 import { BookOpen, CalendarRange, GraduationCap, Info } from "lucide-react";
 import { CREDIT_HOUR_CALCULATOR_FAQS } from "./content/faqs";
@@ -13,7 +14,7 @@ import { calculateCourseListWorkload, calculateDegreeProgress } from "./utils/ca
 import { validateDegreeProgress } from "./utils/validation";
 import { getCourseListRecommendations, getDegreeProgressRecommendations } from "./recommendations/recommendationEngine";
 
-export default function CreditHourCalculatorFeature({ faqs }) {
+export default function CreditHourCalculatorFeature({ faqs, lastReviewed }) {
   const [activeMode, setActiveMode] = useState("core");
 
   const [courses, setCourses] = useState([{ id: Date.now(), name: "", credits: "" }]);
@@ -58,13 +59,49 @@ export default function CreditHourCalculatorFeature({ faqs }) {
       description="Calculate your total college credit hours, semester workload, and track your degree progress instantly."
       icon={<BookOpen className="w-8 h-8 text-white" />}
       color="from-indigo-500 to-indigo-600"
+      currentSlug="credit-hour-calculator"
       activeMode={activeMode}
       onModeChange={setActiveMode}
       tabs={tabs}
       faqs={faqs}
       activeResult={activeResult}
-      educationalContent={<EducationalContent />}
+      disableSchema={true}
+      educationalContent={
+        <>
+          {/* Quick Answer box — prerendered for GEO/AI snippets */}
+          <div className="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 mb-8">
+            <h2 className="text-lg font-bold text-indigo-900 mb-3">How to Find Your Total Credit Hours</h2>
+            <p className="text-indigo-800 text-sm leading-relaxed mb-3">
+              Add up the credits of every course you have completed. For example, three 3-credit courses plus one 4-credit course equals 13 credit hours:
+            </p>
+            <div className="bg-white rounded-xl border border-indigo-100 px-5 py-4 font-mono text-sm text-slate-700 mb-3">
+              <strong>Total credit hours</strong> = sum of credits of all completed courses
+            </div>
+            <p className="text-indigo-800 text-sm leading-relaxed">
+              To find <strong>remaining credits</strong>, subtract your completed credits from your degree total. To track a semester, sum only the credits of courses you are enrolled in this term.
+            </p>
+            {lastReviewed && (
+              <p className="text-xs text-indigo-600 mt-3">Last reviewed: {lastReviewed}</p>
+            )}
+          </div>
+
+          {/* Internal links to related calculators */}
+          <div className="flex flex-wrap gap-3 mb-8">
+            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wide self-center">Related:</span>
+            <Link href="/gpa-calculator" className="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-all">GPA Calculator</Link>
+            <Link href="/cgpa-calculator" className="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-all">CGPA Calculator</Link>
+            <Link href="/sgpa-calculator" className="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-all">SGPA Calculator</Link>
+            <Link href="/how-to-calculate-gpa" className="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-all">How to Calculate GPA</Link>
+          </div>
+
+          <EducationalContent />
+        </>
+      }
     >
+      {/* Visible H1 — prerendered server HTML */}
+      <h1 className="text-2xl font-black text-slate-900 mb-1">Credit Hour Calculator</h1>
+      <p className="text-slate-500 text-sm mb-6">Calculate college credits, semester workload, and degree progress.</p>
+
       <div className="flex flex-col lg:flex-row gap-8">
         <div className="w-full lg:w-3/5 space-y-6">
           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">

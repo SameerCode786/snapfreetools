@@ -72,6 +72,7 @@ export default function FinalGradeCalculatorFeature({ faqs }) {
       currentSlug="final-grade-calculator"
       activeResult={activeResult}
       faqs={faqs}
+      disableSchema={true}
       seoContent={
         <>
           <GeoAnswerCard 

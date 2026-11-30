@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Plus, Trash2 } from "lucide-react";
 import CalculatorLayout from "../../shared/components/CalculatorLayout";
 import ResultCard from "../../shared/components/ResultCard";
@@ -93,6 +94,14 @@ export default function CGPACalculatorFeature({ faqs }) {
           />
 
           <ExampleGrid examples={examples} />
+
+          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-sm text-slate-600">
+            Tracking total earned credits across semesters? Use our{" "}
+            <Link href="/credit-hour-calculator" className="text-amber-600 font-bold hover:underline">
+              Credit Hour Calculator
+            </Link>{" "}
+            to sum course credits and check remaining credits to graduate.
+          </div>
         </>
       }
     >

@@ -272,8 +272,8 @@ export const METADATA_CONFIG = {
     path: "/sign-pdf"
   },
   "extract-pdf-images": {
-    title: "Extract Images from PDF Online Free - Save PDF Pictures | SnapFreeTools",
-    description: "Extract images from PDF online free inside your browser. Pull embedded photos, logos, and graphics from PDF files instantly as original JPG or PNG files without server uploads.",
+    title: "Extract Images from PDF Free – Save PDF Photos Online",
+    description: "Pull embedded photos, logos, and graphics from any PDF file instantly in your browser. Download individual images or save all as a ZIP. No uploads required.",
     keywords: "extract images from pdf, extract images from pdf online, extract images from pdf free, pdf image extractor, extract pdf images, extract embedded images from pdf, save images from pdf, extract photos from pdf, extract pictures from pdf, extract jpg from pdf, extract png from pdf, download images from pdf, how to extract images from a pdf, how to save pictures from a pdf",
     path: "/extract-pdf-images"
   },
@@ -326,8 +326,8 @@ export const METADATA_CONFIG = {
     path: "/attendance-calculator"
   },
   "credit-hour-calculator": {
-    title: "Credit Hour Calculator | Degree Progress & Semester Workload",
-    description: "Calculate total college credit hours, semester workload, and track your degree progress instantly. Use our what-if simulator to plan your graduation.",
+    title: "Credit Hour Calculator – Calculate College Credits & Degree Progress",
+    description: "Calculate how many credit hours you have, sum semester course credits, and find remaining credits to graduate with our free credits calculator.",
     keywords: "credit hour calculator, college credit hour calculator, university credit hour calculator, semester credit hours calculator, degree credit hour calculator, credit hours per semester, calculate credit hours, how many credit hours do i need",
     path: "/credit-hour-calculator"
   },
