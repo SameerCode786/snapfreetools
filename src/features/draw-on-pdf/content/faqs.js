@@ -17,11 +17,11 @@ export const DRAW_PDF_FAQS = [
   },
   {
     question: "Are PDF files uploaded to a server?",
-    answer: "No. All PDF loading, page rendering, vector drawing, and file compilation take place 100% locally inside your web browser using HTML5 Canvas and JavaScript. Your files are never uploaded to or stored on any external server."
+    answer: "No. All PDF loading, page rendering, vector drawing, and file compilation take place locally inside your web browser using HTML5 Canvas and JavaScript. Your files are never uploaded to or stored on any external server."
   },
   {
     question: "Does drawing on a PDF affect the original text and images?",
-    answer: "No. Drawing on a PDF adds a native vector overlay on top of your existing pages. Original selectable text, embedded fonts, vector images, photos, and page resolution remain 100% intact and uncompressed."
+    answer: "No. Drawing on a PDF adds a native vector overlay on top of your existing pages. Original selectable text, embedded fonts, vector images, photos, and page resolution remain intact and uncompressed."
   },
   {
     question: "Can I use the tool on mobile or touchscreen devices?",

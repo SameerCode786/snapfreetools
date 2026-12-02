@@ -17,7 +17,7 @@ export default function ProcessingState({ stepText = "Processing PDF document...
 
       <div className="flex items-center justify-center gap-2 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/60 rounded-full py-2 px-4 w-fit mx-auto">
         <ShieldCheck size={16} className="text-emerald-600 shrink-0" />
-        <span>100% Client-Side Vector Embedding</span>
+        <span>Client-Side Vector Embedding</span>
       </div>
     </div>
   );

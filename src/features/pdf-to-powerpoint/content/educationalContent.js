@@ -38,7 +38,7 @@ export default function EducationalContent() {
           <ShieldCheck size={24} className="text-blue-600 shrink-0 mt-0.5" />
           <div>
             <h4 className="font-bold text-xs text-blue-950 uppercase tracking-wider">
-              100% Client-Side Privacy
+              Client-Side Privacy
             </h4>
             <p className="text-xs text-blue-900 leading-relaxed font-medium mt-1">
               Your confidential PDFs are never uploaded to remote servers. All text extraction and PowerPoint slide packaging execute locally within your browser sandbox.

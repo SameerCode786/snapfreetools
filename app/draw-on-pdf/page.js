@@ -9,6 +9,8 @@ export function generateMetadata() {
   return generatePageMetadata("draw-on-pdf");
 }
 
+const LAST_REVIEWED = "2026-12-02";
+
 export default function Page() {
   const faqSchemaItems = DRAW_PDF_FAQS.map((faq) => ({
     "@type": "Question",
@@ -27,7 +29,8 @@ export default function Page() {
         "@id": "https://www.snapfreetools.com/draw-on-pdf/#webpage",
         "url": "https://www.snapfreetools.com/draw-on-pdf",
         "name": "Draw on PDF Online Free - Annotate PDF Pages | SnapFreeTools",
-        "description": "Draw on PDF files online for free. Add freehand drawings, highlights, shapes, arrows, and text annotations directly to PDF pages in your browser with private client-side processing.",
+        "description": "Draw on PDF files online for free. Add freehand drawings, highlights, arrows, shapes, and text notes directly to PDF pages in your browser with no uploads.",
+        "dateModified": LAST_REVIEWED,
         "breadcrumb": {
           "@id": "https://www.snapfreetools.com/draw-on-pdf/#breadcrumb"
         }
@@ -63,6 +66,7 @@ export default function Page() {
         "url": "https://www.snapfreetools.com/draw-on-pdf",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
+        "description": "Draw freehand annotations, highlights, arrows, shapes, and text notes directly onto PDF pages in your browser with private client-side processing.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -87,7 +91,7 @@ export default function Page() {
           </div>
         }
       >
-        <DrawPdfFeature />
+        <DrawPdfFeature faqs={DRAW_PDF_FAQS} />
       </Suspense>
     </>
   );

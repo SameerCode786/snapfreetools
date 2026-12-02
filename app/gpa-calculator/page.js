@@ -1,11 +1,12 @@
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
-import { getSoftwareApplicationSchema, getFAQSchema } from "@/features/student-hub/utils/schemaMappers";
 import GPACalculatorFeature from "@/features/student-hub/calculators/gpa";
 
 export function generateMetadata() {
   return generatePageMetadata("gpa-calculator");
 }
+
+const LAST_REVIEWED = "2026-12-02";
 
 export default function Page() {
   const faqs = [
@@ -23,21 +24,75 @@ export default function Page() {
     }
   ];
 
-  const appSchema = getSoftwareApplicationSchema(
-    "SnapFree GPA Calculator",
-    "Calculate semester GPA online free using standard 4.0 scale, standard 5.0 scale, or custom university systems.",
-    "https://www.snapfreetools.com/gpa-calculator"
-  );
-  
-  const faqSchema = getFAQSchema(faqs);
-  
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.snapfreetools.com/gpa-calculator/#webpage",
+        "url": "https://www.snapfreetools.com/gpa-calculator",
+        "name": "GPA Calculator - Calculate GPA Online Free",
+        "description": "Calculate GPA instantly using our free GPA Calculator. Supports semester GPA, cumulative GPA, grade points and credit hours.",
+        "dateModified": LAST_REVIEWED,
+        "breadcrumb": {
+          "@id": "https://www.snapfreetools.com/gpa-calculator/#breadcrumb"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SnapFree GPA Calculator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate semester GPA online free using standard 4.0 scale, standard 5.0 scale, or custom university systems.",
+        "url": "https://www.snapfreetools.com/gpa-calculator"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.snapfreetools.com/gpa-calculator/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.snapfreetools.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Calculators",
+            "item": "https://www.snapfreetools.com/calculators"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "GPA Calculator",
+            "item": "https://www.snapfreetools.com/gpa-calculator"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ]
+  };
 
   return (
     <>
-      <JsonLd schema={appSchema} />
-      <JsonLd schema={faqSchema} />
-      
-      <GPACalculatorFeature faqs={faqs} />
+      <JsonLd schema={schema} />
+      <GPACalculatorFeature faqs={faqs} disableSchema={true} />
     </>
   );
 }

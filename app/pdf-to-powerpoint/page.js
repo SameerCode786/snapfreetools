@@ -7,6 +7,8 @@ export function generateMetadata() {
   return generatePageMetadata("pdf-to-powerpoint");
 }
 
+const LAST_REVIEWED = "2026-12-02";
+
 export default function Page() {
   const schema = {
     "@context": "https://schema.org",
@@ -14,6 +16,7 @@ export default function Page() {
       {
         "@type": "SoftwareApplication",
         "name": "SnapFree PDF to PowerPoint Converter",
+        "url": "https://www.snapfreetools.com/pdf-to-powerpoint",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "All",
         "offers": {
@@ -21,14 +24,15 @@ export default function Page() {
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Convert PDF documents into editable or high-fidelity PowerPoint presentation files (.pptx) online for free. 100% private in-browser conversion."
+        "description": "Convert PDF documents into editable or high-fidelity PowerPoint presentation files (.pptx) online for free with private in-browser conversion."
       },
       {
         "@type": "WebPage",
         "@id": "https://www.snapfreetools.com/pdf-to-powerpoint/#webpage",
         "url": "https://www.snapfreetools.com/pdf-to-powerpoint",
-        "name": "PDF to PowerPoint Converter Free – Convert PDF to PPTX Online | SnapFreeTools",
-        "description": "Convert PDF to PowerPoint online for free. Turn PDF pages into editable or high-fidelity PPTX slides directly in your browser with private client-side processing.",
+        "name": "PDF to PowerPoint Converter Free – Convert PDF to PPTX",
+        "description": "Convert PDF to PowerPoint online for free. Turn PDF pages into editable or high-fidelity PPTX slides in your browser with private client-side processing.",
+        "dateModified": LAST_REVIEWED,
         "breadcrumb": {
           "@id": "https://www.snapfreetools.com/pdf-to-powerpoint/#breadcrumb"
         }

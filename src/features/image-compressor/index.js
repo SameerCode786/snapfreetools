@@ -28,6 +28,7 @@ import {
 import React from "react";
 import Link from "next/link";
 import ToolLayout from "@/layouts/tool-layout";
+import { IMAGE_COMPRESSOR_FAQS } from "./content/faqs";
 import { formatSize } from "./utils/size-formatter";
 import { compressCanvas, compressToTargetSize } from "./utils/target-compression";
 
@@ -58,7 +59,7 @@ const CONVERTER_QUALITY_OPTIONS = [
 ];
 
 const TRUST_BADGES = [
-  { label: "100% Browser Based", icon: Shield },
+  { label: "Browser Based", icon: Shield },
   { label: "Private Processing", icon: Lock },
   { label: "No Upload Required", icon: Shield },
   { label: "No Watermarks", icon: CheckCircle2 },
@@ -125,49 +126,6 @@ const GEO_CARDS = [
   {
     q: "How can I reduce image size to 100KB?",
     a: "Upload your image to SnapFreeTools, choose the 100KB target size option, and our local browser engine will automatically adjust compression parameters and dimensions to keep the output at or below 100KB (use Image Converter to switch large PNGs to WebP or JPG first if needed)."
-  }
-];
-
-const FAQS_DATA = [
-  {
-    question: "How do I compress an image to 20KB, 50KB, 100KB, or 200KB online for free?",
-    answer: "Upload your image to SnapFreeTools, click the 'Target File Size' dropdown in compression settings, and choose your required preset: 20KB, 50KB, 100KB, or 200KB. Our client-side bisection search automatically adjusts compression parameters, validates output bytes, and downsamples dimensions in browser memory to aim for outputs strictly at or below your target limit whenever technically achievable."
-  },
-  {
-    question: "Will an image lose quality when compressed to 50KB or 20KB?",
-    answer: "Compressing an image down to aggressive targets like 20KB or 50KB involves trade-offs. The compressor prioritizes perceptual clarity while reducing data density and scaling dimensions when necessary to aim for outputs strictly at or below your target threshold whenever technically achievable. Converting photographic images from PNG to WebP or JPG allows you to reach smaller KB limits with minimal visible artifacts."
-  },
-  {
-    question: "What should I do if my image cannot reach the 20KB or 50KB target size?",
-    answer: "If a high-resolution or detailed image exceeds your target limit, first convert the format from PNG to WebP or JPG, as PNG is lossless and inherently larger. Additionally, you can crop unnecessary borders or use our free Image Resizer (/image-resizer) to reduce pixel dimensions before compressing."
-  },
-  {
-    question: "What is the difference between image dimensions (pixels), DPI, and file size (KB)?",
-    answer: "Dimensions refer to the total pixel width and height (e.g., 1920x1080 px). DPI (dots per inch) is a print density measurement that does not affect digital screen file weight. File size (measured in kilobytes, KB) is the actual disk storage occupied by the image data, determined by pixel count, color information, and compression level."
-  },
-  {
-    question: "Why does converting PNG to JPG or WebP reduce file size so significantly?",
-    answer: "PNG is a lossless format designed for sharp graphics, meaning it preserves every pixel value and can produce large files for photographic content. JPG uses lossy compression to discard imperceptible color variations, while modern WebP uses advanced predictive encoding to achieve 25% to 35% smaller file sizes than JPG at comparable visual clarity."
-  },
-  {
-    question: "Does converting PNG to WebP preserve transparent backgrounds?",
-    answer: "Yes. Unlike standard JPG which fills transparent areas with a solid color (typically white), WebP fully supports 8-bit alpha transparency while offering significantly smaller file sizes than PNG."
-  },
-  {
-    question: "Are my uploaded photos and documents private and secure?",
-    answer: "Yes, 100%. SnapFreeTools performs all image compression and format conversion directly inside your web browser using HTML5 Canvas and WebAssembly. Your images, personal photos, and sensitive documents are never uploaded to any external server or saved in any database."
-  },
-  {
-    question: "Can I batch compress multiple images to a specific target size at once?",
-    answer: "Yes. You can upload multiple images simultaneously, apply a target size (such as 50KB or 100KB) across all files in the batch queue, and download them individually or as a single collection."
-  },
-  {
-    question: "Which image formats are supported for compression and conversion?",
-    answer: "Our tool accepts JPG, PNG, WebP, AVIF, GIF, and BMP formats for input. You can compress and export your files as JPG, PNG, WebP, or AVIF."
-  },
-  {
-    question: "When should I use the Image Resizer instead of the Image Compressor?",
-    answer: "Use the Image Compressor when an application portal specifies a file size limit (e.g., under 50KB or 100KB). Use the Image Resizer (/image-resizer) when a portal requires specific physical dimensions (such as 600x600 pixels or passport width-to-height ratios)."
   }
 ];
 
@@ -1037,52 +995,6 @@ export default function ImageCompressor() {
   const totalSavingsPercent = totalOriginal > 0 ? parseFloat(((totalSavingsBytes / totalOriginal) * 100).toFixed(1)) : 0;
   const isAnyCompleted = queue.some((item) => item.status === "done");
 
-  // JSON-LD schema objects (FAQPage, WebPage, BreadcrumbList)
-  const faqPageSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": FAQS_DATA.map((faq) => ({
-      "@type": "Question",
-      "name": faq.question,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": faq.answer
-      }
-    }))
-  };
-
-  const webPageSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": "https://www.snapfreetools.com/image-compressor#webpage",
-    "url": "https://www.snapfreetools.com/image-compressor",
-    "name": "Compress Image to 20KB, 50KB, 100KB, 200KB Online Free",
-    "description": "Compress JPG, PNG, WebP, and AVIF images to target file sizes like 20KB, 50KB, 100KB, or 200KB online for free with 100% private in-browser compression.",
-    "breadcrumb": {
-      "@id": "https://www.snapfreetools.com/image-compressor#breadcrumb"
-    }
-  };
-
-  const breadcrumbListSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "@id": "https://www.snapfreetools.com/image-compressor#breadcrumb",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.snapfreetools.com"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Image Compressor",
-        "item": "https://www.snapfreetools.com/image-compressor"
-      }
-    ]
-  };
-
   const doneItems = queue.filter((item) => item.status === "done");
   const imageResult = doneItems.length > 0 ? {
     summary: doneItems.length === 1 
@@ -1093,7 +1005,7 @@ export default function ImageCompressor() {
   return (
     <ToolLayout
       title="Compress Image to 20KB, 50KB, 100KB, 200KB"
-      description="Compress images to target file sizes (20KB, 50KB, 100KB, 200KB) or convert formats online for free with 100% private in-browser processing."
+      description="Compress images to target file sizes (20KB, 50KB, 100KB, 200KB) or convert formats online for free with private in-browser processing."
       currentSlug="image-compressor"
       result={imageResult}
       seoContent={
@@ -1258,7 +1170,7 @@ export default function ImageCompressor() {
             </div>
           </section>
 
-          {/* SECTION 5: 100% PRIVATE IN-BROWSER PROCESSING */}
+          {/* SECTION 5: PRIVATE IN-BROWSER PROCESSING */}
           <section className="bg-emerald-50/40 border border-emerald-200 rounded-3xl p-6 md:p-10 space-y-4 shadow-xs">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold">
@@ -1266,7 +1178,7 @@ export default function ImageCompressor() {
               </div>
               <div>
                 <h2 className="text-xl md:text-2xl font-black text-emerald-950 tracking-tight">
-                  100% Private In-Browser Image Compression
+                  Private In-Browser Image Compression
                 </h2>
                 <p className="text-xs text-emerald-800 font-semibold">
                   Zero cloud uploads. Zero remote server storage. Absolute data security.
@@ -1322,11 +1234,12 @@ export default function ImageCompressor() {
             </div>
 
             <div className="space-y-3 pt-2">
-              {FAQS_DATA.map((faq, idx) => {
+              {IMAGE_COMPRESSOR_FAQS.map((faq, idx) => {
                 const isOpen = openFaqIndex === idx;
                 return (
                   <div key={idx} className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs transition-all duration-200">
                     <button
+                      aria-expanded={isOpen}
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
                       className="w-full text-left p-5 font-bold text-xs md:text-sm text-slate-800 flex items-center justify-between hover:text-emerald-600 focus:outline-none gap-4"
                     >
@@ -1335,11 +1248,9 @@ export default function ImageCompressor() {
                         ▼
                       </span>
                     </button>
-                    {isOpen && (
-                      <div className="p-5 border-t border-slate-100 bg-slate-50/50 text-xs text-slate-600 leading-relaxed font-medium">
-                        {faq.answer}
-                      </div>
-                    )}
+                    <div className={isOpen ? "block p-5 border-t border-slate-100 bg-slate-50/50 text-xs text-slate-600 leading-relaxed font-medium" : "hidden p-5 border-t border-slate-100 bg-slate-50/50 text-xs text-slate-600 leading-relaxed font-medium"}>
+                      {faq.answer}
+                    </div>
                   </div>
                 );
               })}
@@ -1348,20 +1259,6 @@ export default function ImageCompressor() {
         </div>
       }
     >
-      {/* Schemas rendered inside head */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqPageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbListSchema) }}
-      />
-
       <input
         type="file"
         ref={fileInputRef}
@@ -1377,13 +1274,13 @@ export default function ImageCompressor() {
         <div className="text-center space-y-4 pt-4">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-600 rounded-full text-xs font-bold border border-emerald-200">
             <Sparkles size={13} className="animate-pulse" />
-            100% Free & Private Browser Tool
+            Free & Private Browser Tool
           </span>
           <h1 className="text-3xl md:text-5xl font-black text-slate-900 tracking-tight">
             Compress Image to 20KB, 50KB, 100KB, or 200KB Online
           </h1>
           <p className="text-slate-500 text-sm md:text-base max-w-2xl mx-auto font-medium">
-            Reduce image file size in KB or convert formats directly inside your browser. Select preset target sizes like 20KB, 50KB, 100KB, or 200KB with 100% private client-side processing—no file uploads required.
+            Reduce image file size in KB or convert formats directly inside your browser. Select preset target sizes like 20KB, 50KB, 100KB, or 200KB with private client-side processing—no file uploads required.
           </p>
         </div>
 
@@ -1510,7 +1407,7 @@ export default function ImageCompressor() {
                     JPG, JPEG, PNG, WEBP, AVIF
                   </div>
                   <div className="col-span-2 pt-2 text-[10px] text-slate-400 font-medium">
-                    Files never leave your browser. Processing is 100% local.
+                    Files never leave your browser. Processing runs locally on your device.
                   </div>
                 </div>
               </div>
@@ -1791,7 +1688,7 @@ export default function ImageCompressor() {
                     <span>• <strong>Supported formats:</strong> JPG, JPEG, PNG, WEBP, AVIF</span>
                   </p>
                   <p className="text-slate-400">
-                    Files never leave your browser. Processing is 100% local.
+                    Files never leave your browser. Processing runs locally on your device.
                   </p>
                 </div>
               </div>

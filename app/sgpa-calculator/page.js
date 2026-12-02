@@ -1,11 +1,12 @@
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
-import { getSoftwareApplicationSchema, getFAQSchema } from "@/features/student-hub/utils/schemaMappers";
 import SGPACalculatorFeature from "@/features/student-hub/calculators/sgpa";
 
 export function generateMetadata() {
   return generatePageMetadata("sgpa-calculator");
 }
+
+const LAST_REVIEWED = "2026-12-02";
 
 export default function Page() {
   const faqs = [
@@ -23,19 +24,74 @@ export default function Page() {
     }
   ];
 
-  const appSchema = getSoftwareApplicationSchema(
-    "SnapFree SGPA Calculator",
-    "Calculate your Semester Grade Point Average (SGPA) for individual terms online for free.",
-    "https://www.snapfreetools.com/sgpa-calculator"
-  );
-  const faqSchema = getFAQSchema(faqs);
-  
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.snapfreetools.com/sgpa-calculator/#webpage",
+        "url": "https://www.snapfreetools.com/sgpa-calculator",
+        "name": "SGPA Calculator - Calculate Semester GPA Online",
+        "description": "Easily calculate your Semester Grade Point Average (SGPA) for free. Input course names, credits, and grades to get your SGPA instantly.",
+        "dateModified": LAST_REVIEWED,
+        "breadcrumb": {
+          "@id": "https://www.snapfreetools.com/sgpa-calculator/#breadcrumb"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SnapFree SGPA Calculator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate your Semester Grade Point Average (SGPA) for individual terms online for free.",
+        "url": "https://www.snapfreetools.com/sgpa-calculator"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.snapfreetools.com/sgpa-calculator/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.snapfreetools.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Calculators",
+            "item": "https://www.snapfreetools.com/calculators"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "SGPA Calculator",
+            "item": "https://www.snapfreetools.com/sgpa-calculator"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ]
+  };
 
   return (
     <>
-      <JsonLd schema={appSchema} />
-      <JsonLd schema={faqSchema} />
-      
+      <JsonLd schema={schema} />
       <SGPACalculatorFeature faqs={faqs} />
     </>
   );

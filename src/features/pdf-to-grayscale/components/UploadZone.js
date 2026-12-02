@@ -79,7 +79,7 @@ export default function UploadZone({ onFileSelected, error }) {
               Choose a PDF File or Drag & Drop Here
             </h2>
             <p className="text-xs text-slate-500 font-medium">
-              Convert color PDF pages to grayscale for eco-friendly printing and toner saving.
+              Convert color PDF pages to grayscale directly in your browser.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export default function UploadZone({ onFileSelected, error }) {
       {/* Privacy Notice */}
       <div className="flex items-center justify-center gap-2 text-xs text-slate-500 font-medium">
         <ShieldCheck size={16} className="text-emerald-500 shrink-0" />
-        <span>100% Client-Side Privacy: Your PDF is processed locally in your browser and never uploaded to any server.</span>
+        <span>Client-Side Privacy: Your PDF is processed locally and stays in your browser with no server uploads.</span>
       </div>
     </div>
   );

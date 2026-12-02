@@ -1,7 +1,7 @@
 export const CREDIT_HOUR_CALCULATOR_FAQS = [
   {
     question: "What is a credit hour?",
-    answer: "A credit hour is a unit of measurement used by educational institutions to represent the amount of academic work required for a course. Typically, one credit hour represents one hour of classroom instruction and two hours of outside study per week over a standard semester."
+    answer: "A credit hour is a unit of measurement used by educational institutions to represent the amount of academic work required for a course. Many U.S. institutions define one credit hour around classroom instruction plus weekly outside study over a semester, though exact definitions vary by school."
   },
   {
     question: "How do I calculate my total credit hours?",
@@ -9,15 +9,15 @@ export const CREDIT_HOUR_CALCULATOR_FAQS = [
   },
   {
     question: "How many credit hours is full-time?",
-    answer: "While it varies by institution, a typical full-time undergraduate workload in the U.S. is 12 or more credit hours per semester. However, taking exactly 12 credits per semester may not be enough to graduate in four years depending on your degree requirements."
+    answer: "Full-time credit thresholds vary by institution and program. Many U.S. colleges set 12 or more credit hours per semester as full-time undergraduate enrollment, so check your registrar or academic catalog for the exact threshold that applies to you."
   },
   {
     question: "How many credit hours are needed for a bachelor's degree?",
-    answer: "Most bachelor's degree programs require around 120 credit hours for completion. This is usually divided into about 40 courses worth 3 credits each, typically completed over eight semesters (four years)."
+    answer: "Required degree credits depend on your institution and major. Many U.S. bachelor's degree programs require around 120 credit hours, though some programs require more. At 3 credits per course, 120 credits equals 40 courses across eight 15-credit semesters."
   },
   {
     question: "What is the difference between credit hours and contact hours?",
-    answer: "Contact hours refer to the actual time spent in a classroom or lab with an instructor, whereas credit hours represent the overall value of the course towards your degree, which assumes additional hours of independent study outside of class."
+    answer: "Contact hours refer to the actual time spent in a classroom or lab with an instructor, whereas credit hours represent the overall credit value assigned to the course toward your degree, which accounts for additional independent study outside of class."
   },
   {
     question: "Can I calculate credit hours for multiple courses?",
@@ -37,11 +37,11 @@ export const CREDIT_HOUR_CALCULATOR_FAQS = [
   },
   {
     question: "What does 15 credit hours mean?",
-    answer: "Taking 15 credit hours typically means you are enrolled in five 3-credit courses. This is often considered the ideal workload to stay on track to graduate with a 120-credit bachelor's degree in exactly four years without taking summer classes."
+    answer: "Taking 15 credit hours equals five 3-credit courses. Over eight semesters without summer classes, 15 credits per semester totals 120 credit hours (8 x 15 = 120)."
   },
   {
     question: "How many credit hours should I take per semester?",
-    answer: "The ideal number depends on your goals, external commitments, and degree requirements. While 12 credits is usually the minimum for full-time status, 15 credits is often recommended to graduate in four years."
+    answer: "The right number depends on your goals, external commitments, and degree requirements. Check your university catalog for full-time minimums (commonly 12 credits at many U.S. colleges) and plan your load using your remaining credits divided by remaining semesters."
   },
   {
     question: "Do credit hours affect GPA?",

@@ -8,7 +8,7 @@ export function generateMetadata() {
 }
 
 // Last reviewed date — update here and in educationalContent.js together
-const LAST_REVIEWED = "2026-11-30";
+const LAST_REVIEWED = "2026-12-02";
 
 export default function Page() {
   const schema = {
@@ -18,7 +18,7 @@ export default function Page() {
         "@type": "WebPage",
         "@id": "https://www.snapfreetools.com/credit-hour-calculator/#webpage",
         "url": "https://www.snapfreetools.com/credit-hour-calculator",
-        "name": "Credit Hour Calculator – Calculate College Credits & Degree Progress",
+        "name": "Credit Hour Calculator – College Credits & Degree Progress",
         "description": "Calculate how many credit hours you have, sum semester course credits, and find remaining credits to graduate with our free credits calculator.",
         "dateModified": LAST_REVIEWED,
         "breadcrumb": {

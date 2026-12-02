@@ -44,7 +44,7 @@ export const FAQS_DATA = [
   },
   {
     question: "Are my PDF files uploaded to a server?",
-    answer: "No. SnapFreeTools operates on a strict 100% client-side privacy architecture. Your PDF file is processed entirely within your local web browser's memory using JavaScript and Web Workers. No file data, text, or slide content is ever transmitted to or stored on external cloud servers."
+    answer: "No. SnapFreeTools runs a client-side privacy architecture. Your PDF file is processed within your local web browser's memory using JavaScript and Web Workers. No file data, text, or slide content is transmitted to or stored on external cloud servers."
   },
   {
     question: "Can I convert large PDF files?",

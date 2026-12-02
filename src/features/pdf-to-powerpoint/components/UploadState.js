@@ -91,7 +91,7 @@ export default function UploadState({ onFileSelected, isLoading = false, error =
               Select or Drop PDF File
             </h3>
             <p className="text-xs sm:text-sm font-semibold text-slate-500 max-w-md mx-auto">
-              Convert PDF pages into downloadable PowerPoint presentation files (.pptx). Processed 100% locally in your browser for absolute privacy.
+              Convert PDF pages into downloadable PowerPoint presentation files (.pptx). Processed locally in your browser for privacy.
             </p>
           </div>
 
@@ -110,7 +110,7 @@ export default function UploadState({ onFileSelected, isLoading = false, error =
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs font-semibold text-slate-400 pt-3">
             <span className="flex items-center gap-1.5 text-slate-600 bg-slate-100/80 px-3 py-1 rounded-full border border-slate-200/60">
               <ShieldCheck size={14} className="text-emerald-500" />
-              100% Client-Side Processing
+              Client-Side Processing
             </span>
             <span className="flex items-center gap-1.5 text-slate-600 bg-slate-100/80 px-3 py-1 rounded-full border border-slate-200/60">
               <Sparkles size={14} className="text-amber-500" />

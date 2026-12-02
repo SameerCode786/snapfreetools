@@ -205,7 +205,7 @@ export default function DrawPdfEducationalContent() {
         <div className="bg-white border border-slate-200/80 rounded-3xl p-6 space-y-3 shadow-sm">
           <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
             <ShieldCheck size={18} className="text-emerald-600" />
-            100% Private Client-Side Processing
+            Private Client-Side Processing
           </h2>
           <p className="text-xs text-slate-600 leading-relaxed">
             <strong>No server uploads.</strong> Your PDF documents are processed entirely inside your web browser. File parsing, thumbnail rendering, drawing interaction, and output export take place locally on your device.
@@ -218,7 +218,7 @@ export default function DrawPdfEducationalContent() {
             Zero Resolution or Quality Loss
           </h2>
           <p className="text-xs text-slate-600 leading-relaxed">
-            <strong>Original PDF untouched.</strong> SnapFreeTools embeds your drawings as native vector objects. Original selectable text, embedded fonts, vector artwork, photos, and page resolution remain 100% intact.
+            <strong>Original PDF untouched.</strong> SnapFreeTools embeds your drawings as native vector objects. Original selectable text, embedded fonts, vector artwork, photos, and page resolution remain intact.
           </p>
         </div>
       </section>

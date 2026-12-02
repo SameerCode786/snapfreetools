@@ -2,10 +2,12 @@ import PdfToGrayscaleFeature from "@/features/pdf-to-grayscale";
 import { JsonLd } from "@/seo/structured-data";
 import Link from "next/link";
 
+const LAST_REVIEWED = "2026-12-02";
+
 export const metadata = {
   title: "PDF to Grayscale Online Free – Grayscale PDF Converter",
   description:
-    "Convert color PDF pages to grayscale online free, directly in your browser. Choose 150 or 300 DPI and adjust JPEG quality. No file uploads — your PDF never leaves your device.",
+    "Convert color PDF pages to grayscale online free in your browser. Choose 150 or 300 DPI and JPEG quality with no uploads — your PDF stays in your browser.",
   alternates: {
     canonical: "https://www.snapfreetools.com/pdf-to-grayscale",
   },
@@ -25,7 +27,7 @@ const GRAYSCALE_FAQS = [
   {
     question: "Is grayscale the same as black and white?",
     answer:
-      "No. Grayscale images use a continuous range of shades from pure black to pure white. Black-and-white (1-bit) images contain only solid black or solid white pixels with no intermediate shades. Grayscale is commonly used for printing documents to reduce color toner usage while keeping visual detail."
+      "No. Grayscale images use a continuous range of shades from pure black to pure white. Black-and-white (1-bit) images contain only solid black or solid white pixels with no intermediate shades. Grayscale is commonly used for monochrome printing while keeping visual detail."
   },
   {
     question: "Are my PDF files uploaded to a server?",
@@ -53,7 +55,8 @@ const schema = {
       "url": "https://www.snapfreetools.com/pdf-to-grayscale",
       "name": "PDF to Grayscale Online Free – Grayscale PDF Converter",
       "description":
-        "Convert color PDF pages to grayscale online free, directly in your browser. Choose 150 or 300 DPI and adjust JPEG quality. No file uploads — your PDF never leaves your device.",
+        "Convert color PDF pages to grayscale online free in your browser. Choose 150 or 300 DPI and JPEG quality with no uploads — your PDF stays in your browser.",
+      "dateModified": LAST_REVIEWED,
       "breadcrumb": {
         "@id": "https://www.snapfreetools.com/pdf-to-grayscale/#breadcrumb"
       }
@@ -119,7 +122,7 @@ export default function PdfToGrayscalePage() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-10 pb-2">
         <h1 className="text-3xl font-black text-slate-900 mb-3">PDF to Grayscale</h1>
         <p className="text-slate-600 text-base leading-relaxed mb-4">
-          Convert color PDF pages to grayscale (shades of gray) entirely inside your browser — no uploads, no servers. Each page is rendered at your chosen DPI (150 or 300) and re-encoded at your selected JPEG quality. The output uses the ITU-R BT.601 luminance formula, producing 8-bit grayscale pages suitable for eco-friendly printing with reduced color toner.
+          Convert color PDF pages to grayscale (shades of gray) entirely inside your browser — no uploads, no servers. Each page is rendered at your chosen DPI (150 or 300) and re-encoded at your selected JPEG quality. The output uses the ITU-R BT.601 luminance formula, producing 8-bit grayscale pages suitable for monochrome printing while preserving visual detail.
         </p>
         {/* Inbound links from related PDF pages */}
         <div className="flex flex-wrap gap-2 mb-4 text-xs">

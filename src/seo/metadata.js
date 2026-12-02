@@ -80,8 +80,8 @@ export const METADATA_CONFIG = {
     path: "/accessibility"
   },
   "image-compressor": {
-    title: "Compress Image to 20KB, 50KB, 100KB, 200KB Online Free | SnapFreeTools",
-    description: "Compress JPG, PNG, WebP, and AVIF images to target file sizes like 20KB, 50KB, 100KB, or 200KB online for free. 100% private in-browser compression without file uploads.",
+    title: "Compress Image to 20KB, 50KB, 100KB, 200KB Online Free",
+    description: "Compress JPG, PNG, WebP, and AVIF images to target sizes like 20KB, 50KB, 100KB, or 200KB free. Private in-browser compression with no file uploads.",
     keywords: "compress image to 50kb, compress image to 100kb, compress image to 20kb, compress image to 200kb, reduce image size in kb online free, image compressor, compress image online, convert png to jpg, jpg to webp",
     path: "/image-compressor"
   },
@@ -254,8 +254,8 @@ export const METADATA_CONFIG = {
     path: "/pdf-to-excel"
   },
   "pdf-to-powerpoint": {
-    title: "PDF to PowerPoint Converter Free – Convert PDF to PPTX Online | SnapFreeTools",
-    description: "Convert PDF to PowerPoint online for free. Turn PDF pages into editable or high-fidelity PPTX slides directly in your browser with private client-side processing.",
+    title: "PDF to PowerPoint Converter Free – Convert PDF to PPTX",
+    description: "Convert PDF to PowerPoint online for free. Turn PDF pages into editable or high-fidelity PPTX slides in your browser with private client-side processing.",
     keywords: "pdf to powerpoint, pdf to ppt, pdf to pptx, convert pdf to powerpoint, convert pdf to ppt, pdf to powerpoint converter, pdf to powerpoint online, convert PDF into editable PowerPoint, PDF presentation converter, PDF to PPTX converter, free pdf to powerpoint, private pdf to powerpoint, client side pdf to pptx",
     path: "/pdf-to-powerpoint"
   },
@@ -273,7 +273,7 @@ export const METADATA_CONFIG = {
   },
   "extract-pdf-images": {
     title: "Extract Images from PDF Free – Save PDF Photos Online",
-    description: "Pull embedded photos, logos, and graphics from any PDF file instantly in your browser. Download individual images or save all as a ZIP. No uploads required.",
+    description: "Pull embedded photos, logos, and graphics from any PDF file in your browser. Download individual images or save all as a ZIP with no uploads.",
     keywords: "extract images from pdf, extract images from pdf online, extract images from pdf free, pdf image extractor, extract pdf images, extract embedded images from pdf, save images from pdf, extract photos from pdf, extract pictures from pdf, extract jpg from pdf, extract png from pdf, download images from pdf, how to extract images from a pdf, how to save pictures from a pdf",
     path: "/extract-pdf-images"
   },
@@ -285,7 +285,7 @@ export const METADATA_CONFIG = {
   },
   "draw-on-pdf": {
     title: "Draw on PDF Online Free - Annotate PDF Pages | SnapFreeTools",
-    description: "Draw on PDF files online for free. Add freehand drawings, highlights, shapes, arrows, and text annotations directly to PDF pages in your browser with private client-side processing.",
+    description: "Draw on PDF files online for free. Add freehand drawings, highlights, arrows, shapes, and text notes directly to PDF pages in your browser with no uploads.",
     keywords: "draw on pdf, draw on pdf online, annotate pdf online, write on pdf, draw on pdf pages, free pdf drawing tool, pdf annotation tool, how to draw on a pdf, how to annotate a pdf, highlight pdf online, add text to pdf, add arrows to pdf, add shapes to pdf, freehand draw on pdf",
     path: "/draw-on-pdf"
   },
@@ -326,7 +326,7 @@ export const METADATA_CONFIG = {
     path: "/attendance-calculator"
   },
   "credit-hour-calculator": {
-    title: "Credit Hour Calculator – Calculate College Credits & Degree Progress",
+    title: "Credit Hour Calculator – College Credits & Degree Progress",
     description: "Calculate how many credit hours you have, sum semester course credits, and find remaining credits to graduate with our free credits calculator.",
     keywords: "credit hour calculator, college credit hour calculator, university credit hour calculator, semester credit hours calculator, degree credit hour calculator, credit hours per semester, calculate credit hours, how many credit hours do i need",
     path: "/credit-hour-calculator"

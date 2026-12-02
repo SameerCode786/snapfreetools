@@ -199,7 +199,7 @@ export default function PDFToPowerPointFeature({ faqs = FAQS_DATA }) {
   return (
     <ToolLayout
       title="PDF to PowerPoint Converter"
-      description="Convert PDF documents into editable or high-fidelity PowerPoint presentation files (.pptx) directly in your browser. 100% free and private."
+      description="Convert PDF documents into editable or high-fidelity PowerPoint presentation files (.pptx) directly in your browser. Free and private."
       currentSlug="pdf-to-powerpoint"
       result={
         viewState === "success" && result
@@ -221,17 +221,17 @@ export default function PDFToPowerPointFeature({ faqs = FAQS_DATA }) {
             PDF to PowerPoint Converter — Convert PDF to PPTX Online
           </h1>
           <p className="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto font-medium">
-            Convert PDF pages into downloadable Microsoft PowerPoint presentation files (.pptx) directly in your browser. 100% free, private, and client-side.
+            Convert PDF pages into downloadable Microsoft PowerPoint presentation files (.pptx) directly in your browser. Free, private, and client-side.
           </p>
           <div className="flex flex-wrap justify-center gap-2.5 pt-1">
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100">
-              <Zap size={13} /> 100% Free
+              <Zap size={13} /> Free Forever
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-amber-700 bg-amber-50 border border-amber-100">
               <Sparkles size={13} /> Editable Text Reconstruction
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-blue-700 bg-blue-50 border border-blue-100">
-              <Shield size={13} /> 100% Client-Side Privacy
+              <Shield size={13} /> Client-Side Privacy
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold text-purple-700 bg-purple-50 border border-purple-100">
               <Presentation size={13} /> Native .PPTX Output
@@ -335,11 +335,9 @@ export default function PDFToPowerPointFeature({ faqs = FAQS_DATA }) {
                         }`}
                       />
                     </button>
-                    {isOpen && (
-                      <div className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium animate-in fade-in duration-200 pr-6">
-                        {faq.answer}
-                      </div>
-                    )}
+                    <div className={isOpen ? "block mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium animate-in fade-in duration-200 pr-6" : "hidden mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed font-medium pr-6"}>
+                      {faq.answer}
+                    </div>
                   </div>
                 );
               })}

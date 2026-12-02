@@ -19,7 +19,7 @@ export default function DegreeProgressForm({ config, setConfig }) {
           placeholder="e.g., 120"
           className="w-full h-11 px-4 rounded-lg border-slate-300 focus:border-indigo-500 focus:ring-indigo-500 transition-colors shadow-sm"
         />
-        <p className="text-xs text-slate-500 mt-1.5">Usually 120 for a US Bachelor's degree.</p>
+        <p className="text-xs text-slate-500 mt-1.5">Many US Bachelor's degrees require 120 credits (check your catalog).</p>
       </div>
 
       <div>

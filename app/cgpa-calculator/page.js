@@ -1,11 +1,12 @@
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
-import { getSoftwareApplicationSchema, getFAQSchema } from "@/features/student-hub/utils/schemaMappers";
 import CGPACalculatorFeature from "@/features/student-hub/calculators/cgpa";
 
 export function generateMetadata() {
   return generatePageMetadata("cgpa-calculator");
 }
+
+const LAST_REVIEWED = "2026-12-02";
 
 export default function Page() {
   const faqs = [
@@ -23,19 +24,74 @@ export default function Page() {
     }
   ];
 
-  const appSchema = getSoftwareApplicationSchema(
-    "SnapFree CGPA Calculator",
-    "Calculate your Cumulative Grade Point Average (CGPA) online. Aggregates multiple semester GPAs and credit hours.",
-    "https://www.snapfreetools.com/cgpa-calculator"
-  );
-  const faqSchema = getFAQSchema(faqs);
-  
+  const schema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://www.snapfreetools.com/cgpa-calculator/#webpage",
+        "url": "https://www.snapfreetools.com/cgpa-calculator",
+        "name": "CGPA Calculator - Calculate Cumulative GPA Online",
+        "description": "Calculate your Cumulative Grade Point Average (CGPA) quickly. Input past semester grades and credit hours to find your total CGPA.",
+        "dateModified": LAST_REVIEWED,
+        "breadcrumb": {
+          "@id": "https://www.snapfreetools.com/cgpa-calculator/#breadcrumb"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "SnapFree CGPA Calculator",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "Calculate your Cumulative Grade Point Average (CGPA) online. Aggregates multiple semester GPAs and credit hours.",
+        "url": "https://www.snapfreetools.com/cgpa-calculator"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://www.snapfreetools.com/cgpa-calculator/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.snapfreetools.com"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Calculators",
+            "item": "https://www.snapfreetools.com/calculators"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "CGPA Calculator",
+            "item": "https://www.snapfreetools.com/cgpa-calculator"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": faqs.map((faq) => ({
+          "@type": "Question",
+          "name": faq.question,
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": faq.answer
+          }
+        }))
+      }
+    ]
+  };
 
   return (
     <>
-      <JsonLd schema={appSchema} />
-      <JsonLd schema={faqSchema} />
-      
+      <JsonLd schema={schema} />
       <CGPACalculatorFeature faqs={faqs} />
     </>
   );

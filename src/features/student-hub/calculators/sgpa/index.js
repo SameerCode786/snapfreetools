@@ -39,15 +39,57 @@ export default function SGPACalculatorFeature({ faqs }) {
     }
   };
 
+  const examples = [
+    {
+      scenario: "I took 3 courses this semester: Chemistry (4 credits - Grade A), Algebra (3 credits - Grade B+), and History (3 credits - Grade B). What is my SGPA?",
+      solution: "Chemistry points = 4.0 * 4 = 16. Algebra points = 3.3 * 3 = 9.9. History points = 3.0 * 3 = 9. Total Points = 16 + 9.9 + 9 = 34.9. Total Credits = 4 + 3 + 3 = 10. SGPA = 34.9 / 10 = 3.49.",
+      steps: [
+        "Find the numeric values corresponding to each grade letter.",
+        "Multiply grade values by credits to determine term points.",
+        "Sum points and divide by total semester credit hours."
+      ]
+    }
+  ];
+
+  const seoContent = (
+    <>
+      <GeoAnswerCard 
+        question="What is SGPA and how is it calculated?"
+        answer="SGPA stands for Semester Grade Point Average. It measures your academic performance inside a single semester. To calculate SGPA, multiply the grade values of each course by their credit hours, sum these points, and divide by the total credit hours taken during the semester."
+      />
+
+      <FormulaCard 
+        formula="SGPA = \\sum (Grade Points \\times Course Credits) / \\sum (Course Credits)"
+        explanation="Multiply the grade points of each letter grade earned by course credits, add them, and divide by total credits registered in the term."
+      />
+
+      <ExampleGrid examples={examples} />
+
+      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-sm text-slate-600">
+        Want to add up your semester course credits or track degree progress? Try our{" "}
+        <Link href="/credit-hour-calculator" className="text-amber-600 font-bold hover:underline">
+          Credit Hour Calculator
+        </Link>.
+      </div>
+    </>
+  );
+
   if (!mounted) {
     return (
       <CalculatorLayout 
         title="SGPA Calculator" 
         description="Calculate your Semester Grade Point Average (SGPA) for individual academic terms easily."
         currentSlug="sgpa-calculator"
+        faqs={faqs}
+        disableSchema={true}
+        seoContent={seoContent}
       >
-        <div className="animate-pulse space-y-8">
-          <div className="bg-slate-100 h-96 rounded-3xl" />
+        <div className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+          <div>
+            <h1 className="text-2xl font-black text-slate-900">SGPA Calculator</h1>
+            <p className="text-slate-500 text-sm font-semibold">Enter your semester classes below to compute your term standing.</p>
+          </div>
+          <div className="animate-pulse h-64 bg-slate-100 rounded-2xl" />
         </div>
       </CalculatorLayout>
     );
@@ -69,18 +111,6 @@ export default function SGPACalculatorFeature({ faqs }) {
     summary: `Semester SGPA: ${sgpa} (${activeScale.name}, ${totalCredits} Credit Hours)`
   } : null;
 
-  const examples = [
-    {
-      scenario: "I took 3 courses this semester: Chemistry (4 credits - Grade A), Algebra (3 credits - Grade B+), and History (3 credits - Grade B). What is my SGPA?",
-      solution: "Chemistry points = 4.0 * 4 = 16. Algebra points = 3.3 * 3 = 9.9. History points = 3.0 * 3 = 9. Total Points = 16 + 9.9 + 9 = 34.9. Total Credits = 4 + 3 + 3 = 10. SGPA = 34.9 / 10 = 3.49.",
-      steps: [
-        "Find the numeric values corresponding to each grade letter.",
-        "Multiply grade values by credits to determine term points.",
-        "Sum points and divide by total semester credit hours."
-      ]
-    }
-  ];
-
   return (
     <CalculatorLayout 
       title="SGPA Calculator" 
@@ -88,28 +118,8 @@ export default function SGPACalculatorFeature({ faqs }) {
       currentSlug="sgpa-calculator"
       activeResult={activeResult}
       faqs={faqs}
-      seoContent={
-        <>
-          <GeoAnswerCard 
-            question="What is SGPA and how is it calculated?"
-            answer="SGPA stands for Semester Grade Point Average. It measures your academic performance inside a single semester. To calculate SGPA, multiply the grade values of each course by their credit hours, sum these points, and divide by the total credit hours taken during the semester."
-          />
-
-          <FormulaCard 
-            formula="SGPA = \sum (Grade Points \times Course Credits) / \sum (Course Credits)"
-            explanation="Multiply the grade points of each letter grade earned by course credits, add them, and divide by total credits registered in the term."
-          />
-
-          <ExampleGrid examples={examples} />
-
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-sm text-slate-600">
-            Want to add up your semester course credits or track degree progress? Try our{" "}
-            <Link href="/credit-hour-calculator" className="text-amber-600 font-bold hover:underline">
-              Credit Hour Calculator
-            </Link>.
-          </div>
-        </>
-      }
+      disableSchema={true}
+      seoContent={seoContent}
     >
       <div className="space-y-8">
         {/* Forms Card */}

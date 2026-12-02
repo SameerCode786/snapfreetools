@@ -32,15 +32,58 @@ export default function CGPACalculatorFeature({ faqs }) {
     }
   };
 
+  const examples = [
+    {
+      scenario: "I got a 3.60 GPA in my first semester (16 credits) and a 3.20 GPA in my second semester (15 credits). What is my cumulative CGPA?",
+      solution: "Semester 1 grade points = 3.60 * 16 = 57.6. Semester 2 grade points = 3.20 * 15 = 48.0. Total points = 57.6 + 48.0 = 105.6. Total Credits = 16 + 15 = 31. Cumulative CGPA = 105.6 / 31 = 3.41.",
+      steps: [
+        "Multiply each semester GPA by that semester's total credits.",
+        "Sum the cumulative grade points together.",
+        "Divide cumulative grade points by total cumulative credits."
+      ]
+    }
+  ];
+
+  const seoContent = (
+    <>
+      <GeoAnswerCard 
+        question="What is the difference between GPA and CGPA?"
+        answer="GPA (Grade Point Average) represents the academic standing for a single term or semester. CGPA (Cumulative Grade Point Average) is the overall average of all GPAs combined across all terms from your enrollment. It is calculated by dividing total cumulative grade points earned by the sum of all cumulative credit hours."
+      />
+
+      <FormulaCard 
+        formula="CGPA = \\sum (Semester GPA \\times Semester Credits) / \\sum (Semester Credits)"
+        explanation="Multiply each semester's GPA by its credit load to find the term grade points. Sum these points and divide by the cumulative credit hours of all semesters."
+      />
+
+      <ExampleGrid examples={examples} />
+
+      <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-sm text-slate-600">
+        Tracking total earned credits across semesters? Use our{" "}
+        <Link href="/credit-hour-calculator" className="text-amber-600 font-bold hover:underline">
+          Credit Hour Calculator
+        </Link>{" "}
+        to sum course credits and check remaining credits to graduate.
+      </div>
+    </>
+  );
+
   if (!mounted) {
     return (
       <CalculatorLayout 
         title="CGPA Calculator" 
         description="Calculate your overall Cumulative Grade Point Average (CGPA) by aggregating semester scores and credits."
         currentSlug="cgpa-calculator"
+        faqs={faqs}
+        disableSchema={true}
+        seoContent={seoContent}
       >
-        <div className="animate-pulse space-y-8">
-          <div className="bg-slate-100 h-96 rounded-3xl" />
+        <div className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-6">
+          <div>
+            <h1 className="text-2xl font-black text-slate-900">CGPA Calculator</h1>
+            <p className="text-slate-500 text-sm font-semibold">Enter your past semester GPA averages and corresponding credit loads.</p>
+          </div>
+          <div className="animate-pulse h-64 bg-slate-100 rounded-2xl" />
         </div>
       </CalculatorLayout>
     );
@@ -62,18 +105,6 @@ export default function CGPACalculatorFeature({ faqs }) {
     summary: `Cumulative CGPA: ${cgpa} (${semesters.length} Semesters, ${totalCredits} Total Credits)`
   } : null;
 
-  const examples = [
-    {
-      scenario: "I got a 3.60 GPA in my first semester (16 credits) and a 3.20 GPA in my second semester (15 credits). What is my cumulative CGPA?",
-      solution: "Semester 1 grade points = 3.60 * 16 = 57.6. Semester 2 grade points = 3.20 * 15 = 48.0. Total points = 57.6 + 48.0 = 105.6. Total Credits = 16 + 15 = 31. Cumulative CGPA = 105.6 / 31 = 3.41.",
-      steps: [
-        "Multiply each semester GPA by that semester's total credits.",
-        "Sum the cumulative grade points together.",
-        "Divide cumulative grade points by total cumulative credits."
-      ]
-    }
-  ];
-
   return (
     <CalculatorLayout 
       title="CGPA Calculator" 
@@ -81,29 +112,8 @@ export default function CGPACalculatorFeature({ faqs }) {
       currentSlug="cgpa-calculator"
       activeResult={activeResult}
       faqs={faqs}
-      seoContent={
-        <>
-          <GeoAnswerCard 
-            question="What is the difference between GPA and CGPA?"
-            answer="GPA (Grade Point Average) represents the academic standing for a single term or semester. CGPA (Cumulative Grade Point Average) is the overall average of all GPAs combined across all terms from your enrollment. It is calculated by dividing total cumulative grade points earned by the sum of all cumulative credit hours."
-          />
-
-          <FormulaCard 
-            formula="CGPA = \sum (Semester GPA \times Semester Credits) / \sum (Semester Credits)"
-            explanation="Multiply each semester's GPA by its credit load to find the term grade points. Sum these points and divide by the cumulative credit hours of all semesters."
-          />
-
-          <ExampleGrid examples={examples} />
-
-          <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-sm text-slate-600">
-            Tracking total earned credits across semesters? Use our{" "}
-            <Link href="/credit-hour-calculator" className="text-amber-600 font-bold hover:underline">
-              Credit Hour Calculator
-            </Link>{" "}
-            to sum course credits and check remaining credits to graduate.
-          </div>
-        </>
-      }
+      disableSchema={true}
+      seoContent={seoContent}
     >
       <div className="space-y-8">
         {/* Input Card */}

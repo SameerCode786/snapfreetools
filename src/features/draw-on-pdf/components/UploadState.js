@@ -117,7 +117,7 @@ export default function UploadState({ onFileSelected, error }) {
             </span>
             <span>•</span>
             <span className="flex items-center gap-1">
-              <Lock size={14} /> 100% Client-Side Private
+              <Lock size={14} /> Client-Side Private
             </span>
           </div>
         </div>

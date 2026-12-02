@@ -55,7 +55,7 @@ export default function ProcessingState({ progress }) {
 
       <div className="pt-2 flex items-center justify-center gap-2 text-xs font-semibold text-slate-400">
         <ShieldCheck size={16} className="text-emerald-500" />
-        <span>100% Client-Side Processing • Zero Server Uploads</span>
+        <span>Client-Side Processing • Zero Server Uploads</span>
       </div>
     </div>
   );

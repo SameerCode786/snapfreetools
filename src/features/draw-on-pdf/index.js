@@ -76,11 +76,21 @@ export default function DrawPdfFeature({ faqs = DRAW_PDF_FAQS }) {
   return (
     <ToolLayout
       title="Draw on PDF Online Free – Annotate PDF Pages"
-      description="Draw freehand annotations, sketch diagrams, add highlights, lines, arrows, shapes, and text notes directly onto PDF pages in your browser. 100% private client-side processing without file uploads."
+      description="Draw freehand annotations, sketch diagrams, add highlights, lines, arrows, shapes, and text notes directly onto PDF pages in your browser. Private client-side processing without file uploads."
       currentSlug="draw-on-pdf"
       seoContent={<DrawPdfEducationalContent />}
     >
       <div className="space-y-12">
+        {/* Hero Header */}
+        <div className="text-center space-y-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+            Draw on PDF Online Free
+          </h1>
+          <p className="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto font-medium">
+            Sketch freehand notes, highlight passages, add arrows, shapes, and text directly onto PDF pages inside your browser without uploading files.
+          </p>
+        </div>
+
         {/* Stage 1: Upload State */}
         {stage === "upload" && (
           <UploadState

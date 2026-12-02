@@ -8,6 +8,8 @@ export function generateMetadata() {
   return generatePageMetadata("extract-pdf-images");
 }
 
+const LAST_REVIEWED = "2026-12-02";
+
 export default function Page() {
   const schema = {
     "@context": "https://schema.org",
@@ -22,7 +24,7 @@ export default function Page() {
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Pull embedded photos, logos, and graphics from any PDF file instantly in your browser. Download individual images or save all as a ZIP. No uploads required.",
+        "description": "Pull embedded photos, logos, and graphics from any PDF file in your browser. Download individual images or save all as a ZIP with no uploads.",
         "url": "https://www.snapfreetools.com/extract-pdf-images"
       },
       {
@@ -30,7 +32,8 @@ export default function Page() {
         "@id": "https://www.snapfreetools.com/extract-pdf-images/#webpage",
         "url": "https://www.snapfreetools.com/extract-pdf-images",
         "name": "Extract Images from PDF Free – Save PDF Photos Online",
-        "description": "Pull embedded photos, logos, and graphics from any PDF file instantly in your browser. Download individual images or save all as a ZIP. No uploads required.",
+        "description": "Pull embedded photos, logos, and graphics from any PDF file in your browser. Download individual images or save all as a ZIP with no uploads.",
+        "dateModified": LAST_REVIEWED,
         "breadcrumb": {
           "@id": "https://www.snapfreetools.com/extract-pdf-images/#breadcrumb"
         }
