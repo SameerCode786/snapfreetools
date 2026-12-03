@@ -10,8 +10,7 @@ export const metadata = {
     "nust calculators",
     "nust aggregate calculator",
     "nust merit calculator",
-    "nust gpa calculator",
-    "nust net score calculator"
+    "nust gpa calculator"
   ],
   alternates: {
     canonical: PAGE_URL

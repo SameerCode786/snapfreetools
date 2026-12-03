@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Calculator, GraduationCap, ArrowRight, ShieldCheck, ExternalLink, Clock } from "lucide-react";
+import { Calculator, GraduationCap, ArrowRight, ShieldCheck, ExternalLink } from "lucide-react";
 import { LAST_VERIFIED, NUST_OFFICIAL_SOURCES } from "@/features/nust/content/aggregateSeoContent";
 
 const LIVE_NUST_TOOLS = [
@@ -20,13 +20,6 @@ const LIVE_NUST_TOOLS = [
       "Calculate semester SGPA and cumulative CGPA using NUST letter grades and course credit hours on the 4.0 grading scale.",
     cta: "Open NUST GPA Calculator",
     icon: GraduationCap
-  }
-];
-
-const UPCOMING_NUST_TOOLS = [
-  {
-    name: "NUST IBCC Equivalence Calculator",
-    note: "Planned for PR 2 — convert O-Level and A-Level grades to IBCC raw sum, max marks, and percentage."
   }
 ];
 
@@ -117,19 +110,6 @@ export default function NustHubFeature() {
             );
           })}
         </div>
-      </section>
-
-      {/* Upcoming / Planned */}
-      <section className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-        <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-slate-500">
-          <Clock size={14} className="text-amber-600" />
-          <span>Upcoming in NUST Category</span>
-        </div>
-        {UPCOMING_NUST_TOOLS.map((item) => (
-          <p key={item.name} className="text-sm text-slate-700">
-            <strong className="text-slate-900">{item.name}:</strong> {item.note}
-          </p>
-        ))}
       </section>
 
       {/* Quick Comparison / Weightage Summary */}
