@@ -54,7 +54,7 @@ const FAQS_DATA = [
   },
   {
     question: "Is this text analyzer safe for confidential documents?",
-    answer: "Yes. Security is our absolute priority. This tool operates 100% inside your web browser client-side; no text is sent to any servers, ensuring total privacy for your drafts."
+    answer: "Yes. Your text stays in your browser. All calculations run client-side inside your web browser with no text uploaded to any server."
   },
   {
     question: "Can this tool count paragraphs and sentences?",
@@ -85,10 +85,12 @@ const FAQS_DATA = [
     answer: "Yes, SnapFreeTools is completely responsive and optimized for mobile screens, tablets, and desktops, running smoothly in any web browser."
   },
   {
-    question: "Is this word counter 100% free with no limits?",
-    answer: "Yes, our word counter is 100% free. There are no fees, no registrations, no subscription models, and no text length limitations."
+    question: "Is this word counter free with no limits?",
+    answer: "Yes, our word counter is free to use. There are no fees, no registrations, no subscription models, and no text length limitations."
   }
 ];
+
+const LAST_REVIEWED = "2026-12-03";
 
 export default function Page() {
   const schema = {
@@ -112,6 +114,7 @@ export default function Page() {
         "url": "https://www.snapfreetools.com/word-counter",
         "name": "Free Word Counter Tool – Count Words, Characters & Reading Time",
         "description": "Count words, characters, sentences, paragraphs, reading time, and keyword density instantly. Free online word counter tool with advanced text analysis.",
+        "dateModified": LAST_REVIEWED,
         "breadcrumb": {
           "@id": "https://www.snapfreetools.com/word-counter/#breadcrumb"
         }

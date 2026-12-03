@@ -54,7 +54,7 @@ export const FAQS_DATA = [
   {
     question: "Are my PDF files uploaded to a server?",
     answer:
-      "No. All PDF stream parsing, image extraction, and ZIP creation occur locally inside your web browser. Your document is never uploaded to cloud servers.",
+      "No. Your file stays in your browser and is not uploaded to any server. During processing, the browser loads the PDF.js worker script from cdnjs.cloudflare.com, while PDF stream parsing, image extraction, and ZIP creation run locally in your browser.",
   },
   {
     question: "Can I extract images from a scanned PDF?",
@@ -126,7 +126,7 @@ export function EDUCATIONAL_CONTENT() {
             <span className="text-[10px] font-extrabold text-slate-400 uppercase block">
               Privacy
             </span>
-            <span className="font-extrabold text-slate-800">100% Local Device</span>
+            <span className="font-extrabold text-slate-800">Stays in Browser</span>
           </div>
           <div className="bg-white p-3 rounded-2xl border border-slate-100 space-y-1">
             <span className="text-[10px] font-extrabold text-slate-400 uppercase block">

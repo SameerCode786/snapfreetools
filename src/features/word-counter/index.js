@@ -118,7 +118,7 @@ export default function WordCounter({ faqs = [] }) {
   const visibleFaqs = faqs;
 
   const trustMessaging = [
-    { label: "100% Free", icon: Sparkles },
+    { label: "Free to Use", icon: Sparkles },
     { label: "No Registration Required", icon: Users },
     { label: "Privacy Focused", icon: Shield },
     { label: "Browser-Based Processing", icon: Zap },
@@ -162,7 +162,7 @@ export default function WordCounter({ faqs = [] }) {
     {
       step: "Step 1",
       title: "Paste or Type Text",
-      desc: "Copy your content from any document editor and paste it directly into our secure, browser-based input box, or write it directly from scratch."
+      desc: "Copy your content from any document editor and paste it directly into our browser-based input box, or write it directly from scratch."
     },
     {
       step: "Step 2",
@@ -232,7 +232,7 @@ export default function WordCounter({ faqs = [] }) {
             Free Word Counter Tool – Count Words, Characters & Reading Time
           </h1>
           <p className="text-slate-600 text-sm leading-relaxed max-w-2xl mx-auto">
-            Instantly count words, characters, sentences, paragraphs, reading time, and keyword density. Secure, private browser-side text analysis with zero data uploads.
+            Instantly count words, characters, sentences, paragraphs, reading time, and keyword density. Browser-side text analysis — your text stays in your browser with no server uploads.
           </p>
         </div>
       </div>
@@ -573,7 +573,7 @@ export default function WordCounter({ faqs = [] }) {
           {/* Spaced inline callouts for trust elements */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { title: "100% Private", desc: "Text never leaves your device" },
+              { title: "Client-Side", desc: "Your text stays in your browser" },
               { title: "Browser-Based", desc: "Client-side processing only" },
               { title: "No Registration", desc: "Free access, no account needed" },
               { title: "Instant Results", icon: Sparkles, desc: "Real-time stats as you type" }
@@ -632,7 +632,7 @@ export default function WordCounter({ faqs = [] }) {
               Public speakers and scriptwriters prepared for presentations can use the speaking time calculator, which estimates conversational speed at <strong className="font-semibold text-slate-900 bg-slate-100 px-1 py-0.5 rounded text-[10px]">180 WPM</strong>, to time scripts and keep speeches on pace.
             </p>
             <p>
-              In summary, the SnapFreeTools <span className="font-semibold text-slate-900">Word Counter</span> is a privacy-focused text analysis platform built to meet professional writing requirements. Because all text calculations run client-side inside your browser, your drafts are never uploaded, keeping your work 100% private.
+              In summary, the SnapFreeTools <span className="font-semibold text-slate-900">Word Counter</span> is a privacy-focused text analysis platform built to meet professional writing requirements. Because all text calculations run client-side inside your browser, your text stays in your browser and your drafts are not uploaded.
             </p>
             <p>
               Whether you are a student editing an essay, a blogger optimizing search visibility, a copywriter refining title tags, or a freelancer invoicing clients based on word volume, this utility provides the accurate metrics you need to publish content with confidence.
@@ -715,7 +715,7 @@ export default function WordCounter({ faqs = [] }) {
           <div className="text-center space-y-2">
             <h2 className="text-2xl font-bold text-slate-900">Related Productivity Tools</h2>
             <div className="w-12 h-1 bg-slate-800 mx-auto rounded-full"></div>
-            <p className="text-xs text-slate-500">Explore more free, fast, and secure tools from SnapFreeTools.</p>
+            <p className="text-xs text-slate-500">Explore more free, browser-based tools from SnapFreeTools.</p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

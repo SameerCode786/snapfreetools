@@ -128,7 +128,7 @@ export default function UploadZone({ onFileSelect, onError }) {
       <div className="flex items-center gap-3 bg-amber-50/40 border border-amber-100/50 rounded-2xl p-4 max-w-2xl mx-auto text-slate-650">
         <ShieldCheck size={18} className="text-amber-500 shrink-0" />
         <p className="text-xs leading-relaxed font-medium">
-          <strong>100% Local Browser Processing:</strong> Your file never leaves your device. Extraction occurs entirely inside your browser.
+          <strong>In-Browser Processing:</strong> Your file stays in your browser and extraction runs directly in your browser (the PDF.js worker script is loaded from cdnjs.cloudflare.com).
         </p>
       </div>
     </div>

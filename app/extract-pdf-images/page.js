@@ -8,7 +8,7 @@ export function generateMetadata() {
   return generatePageMetadata("extract-pdf-images");
 }
 
-const LAST_REVIEWED = "2026-12-02";
+const LAST_REVIEWED = "2026-12-03";
 
 export default function Page() {
   const schema = {
