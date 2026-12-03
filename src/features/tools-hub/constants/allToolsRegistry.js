@@ -1194,6 +1194,23 @@ export const ALL_TOOLS = [
     future: false,
     keywords: "comsats merit, comsats aggregate, nts nat merit",
     tags: ["comsats merit", "comsats aggregate", "nts nat merit"]
+  },
+  {
+    id: "nust-aggregate-calculator",
+    name: "NUST Aggregate Calculator",
+    slug: "nust/aggregate-calculator",
+    ecosystem: "calculators",
+    group: "University Merit",
+    category: "Education",
+    subcategory: "NUST Calculators",
+    description: "Calculate NUST NET admission aggregate (75% NET, 15% HSSC, 10% SSC or 25% O-Level IBCC) and solve target NET scores.",
+    icon: "Award",
+    featured: false,
+    popular: true,
+    status: "live",
+    future: false,
+    keywords: "nust aggregate calculator, net aggregate calculator, nust merit calculator, target net score, nust o level aggregate",
+    tags: ["nust aggregate calculator", "net aggregate calculator", "nust merit calculator", "target net score"]
   }
 ];
 

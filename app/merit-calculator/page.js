@@ -124,12 +124,20 @@ export default function Page() {
             </Link>
           ))}
         </div>
-        <p className="text-xs text-slate-500">
-          Need custom SSC, HSSC, and entry test weights or a target-score planner?{" "}
-          <Link href="/admission-calculator" className="text-amber-600 font-semibold hover:underline">
-            Open the Custom Admission Aggregate &amp; Target Score Planner &rarr;
-          </Link>
-        </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-500">
+          <p>
+            Need custom SSC, HSSC, and entry test weights or a target-score planner?{" "}
+            <Link href="/admission-calculator" className="text-amber-600 font-semibold hover:underline">
+              Open the Custom Admission Aggregate &amp; Target Score Planner &rarr;
+            </Link>
+          </p>
+          <p>
+            Applying to NUST?{" "}
+            <Link href="/nust" className="text-amber-600 font-semibold hover:underline">
+              Visit the NUST Calculators Hub &rarr;
+            </Link>
+          </p>
+        </div>
       </article>
     </div>
   );

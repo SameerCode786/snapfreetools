@@ -70,8 +70,10 @@ export default function CalculatorLayout({
     "what-is-gpa",
     "what-is-a-good-gpa",
     "gpa-vs-cgpa",
-    "cgpa-to-percentage-formula"
-  ].includes(currentSlug) || currentSlug.startsWith("gpa-calculator/") || currentSlug.startsWith("merit-calculator/");
+    "cgpa-to-percentage-formula",
+    "nust",
+    "nust/aggregate-calculator"
+  ].includes(currentSlug) || currentSlug.startsWith("gpa-calculator/") || currentSlug.startsWith("merit-calculator/") || currentSlug.startsWith("nust/");
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
@@ -102,10 +104,16 @@ export default function CalculatorLayout({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
       {!disableSchema && <JsonLd schema={customSchema || breadcrumbSchema} />}
       {/* Dynamic Breadcrumbs */}
-      <nav className="mb-6 flex items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+      <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
         <Link href="/" className="hover:text-amber-600 transition-colors">Home</Link>
         <span>/</span>
         <Link href="/calculators" className="hover:text-amber-600 transition-colors">Calculators</Link>
+        {currentSlug.startsWith("nust/") && (
+          <>
+            <span>/</span>
+            <Link href="/nust" className="hover:text-amber-600 transition-colors">NUST Calculators</Link>
+          </>
+        )}
         <span>/</span>
         <span className="text-slate-800">{title}</span>
       </nav>
