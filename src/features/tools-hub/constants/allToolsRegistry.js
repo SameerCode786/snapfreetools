@@ -1194,6 +1194,23 @@ export const ALL_TOOLS = [
     future: false,
     keywords: "nust aggregate calculator, net aggregate calculator, nust merit calculator, target net score, nust o level aggregate",
     tags: ["nust aggregate calculator", "net aggregate calculator", "nust merit calculator", "target net score"]
+  },
+  {
+    id: "nust-ibcc-equivalence-calculator",
+    name: "NUST IBCC Equivalence Calculator",
+    slug: "nust/ibcc-equivalence-calculator",
+    ecosystem: "calculators",
+    group: "University Merit",
+    category: "Education",
+    subcategory: "NUST Calculators",
+    description: "Calculate IBCC O-Level and A-Level equivalence percentage using official 2021-2026 A*/9 schedules.",
+    icon: "Scale",
+    featured: false,
+    popular: true,
+    status: "live",
+    future: false,
+    keywords: "nust ibcc equivalence calculator, ibcc equivalence calculator, o level equivalence, a level equivalence, ibcc 2026",
+    tags: ["nust ibcc equivalence", "o level equivalence", "a level equivalence", "ibcc 2026"]
   }
 ];
 
