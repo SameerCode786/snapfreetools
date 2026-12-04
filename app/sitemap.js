@@ -42,6 +42,7 @@ export default async function sitemap() {
     "/gpa-calculator/lums",
     "/gpa-calculator/pakistan",
     "/merit-calculator/fast",
+    "/merit-calculator/nust",
     "/merit-calculator/comsats",
     "/merit-calculator/uet"
   ];

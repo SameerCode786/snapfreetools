@@ -1128,6 +1128,23 @@ export const ALL_TOOLS = [
     tags: ["cgpa to percentage", "formula", "hec percentage", "4.0 scale"]
   },
   {
+    id: "nust-merit-calculator",
+    name: "NUST Merit Calculator",
+    slug: "merit-calculator/nust",
+    ecosystem: "search_only",
+    group: "University Merit",
+    category: "Education",
+    subcategory: "University Merit",
+    description: "Calculate NUST admission aggregate using 75% NET, 15% FSc/A-Level, and 10% Matric weights.",
+    icon: "Award",
+    featured: false,
+    popular: false,
+    status: "live",
+    future: false,
+    keywords: "nust merit, nust aggregate, net merit, nust entry test",
+    tags: ["nust merit", "nust aggregate", "net merit", "nust entry test"]
+  },
+  {
     id: "fast-merit-calculator",
     name: "FAST Merit Calculator",
     slug: "merit-calculator/fast",

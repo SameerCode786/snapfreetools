@@ -53,11 +53,6 @@ const nextConfig = {
         destination: "/gpa-calculator/nust",
         statusCode: 301,
       },
-      {
-        source: "/merit-calculator/nust",
-        destination: "/nust/aggregate-calculator",
-        statusCode: 301,
-      },
     ];
   },
   async rewrites() {

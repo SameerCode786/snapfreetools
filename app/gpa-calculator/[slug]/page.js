@@ -401,8 +401,7 @@ function buildNustSeoContent(scale) {
           </li>
         </ul>
         <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
-          <Link href="/nust/aggregate-calculator" className="text-amber-600 hover:underline">NUST Aggregate Calculator &rarr;</Link>
-          <Link href="/nust" className="text-amber-600 hover:underline">NUST Calculators Hub &rarr;</Link>
+          <Link href="/merit-calculator/nust" className="text-amber-600 hover:underline">NUST Merit Calculator &rarr;</Link>
           <Link href="/gpa-calculator/pakistan" className="text-amber-600 hover:underline">Pakistan University Calculators &rarr;</Link>
           <Link href="/cgpa-calculator" className="text-amber-600 hover:underline">CGPA Calculator &rarr;</Link>
           <Link href="/cgpa-to-percentage-formula" className="text-amber-600 hover:underline">CGPA to Percentage Formula &rarr;</Link>
