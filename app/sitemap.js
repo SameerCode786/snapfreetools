@@ -18,6 +18,7 @@ export default async function sitemap() {
     "/about",
     "/contact",
     "/calculators",
+    "/nust",
     "/pdf-tools",
     "/blog",
     ...toolRoutes
