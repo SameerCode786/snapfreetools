@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Calculator,
   Target,
@@ -16,10 +18,29 @@ import ResultCard from "@/features/student-hub/shared/components/ResultCard";
 import {
   calculateNustAggregate,
   calculateRequiredNetScore,
+  parseIbccPrefillParams,
   NET_MAX_SCORE
 } from "@/features/nust/utils/nustAggregateEngine";
 
 const EMPTY_QUAL = { mode: "marks", obtained: "", total: "", percentage: "" };
+
+function IbccPrefillSync({ onApply }) {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    const parsed = parseIbccPrefillParams(searchParams);
+    if (parsed.stream || parsed.sscPct !== null || parsed.hsscPct !== null || parsed.showNotice) {
+      onApply({
+        streamParam: parsed.stream,
+        sscPct: parsed.sscPct,
+        hsscPct: parsed.hsscPct,
+        showNotice: parsed.showNotice
+      });
+    }
+  }, [searchParams, onApply]);
+
+  return null;
+}
 
 function QualificationCard({
   title,
@@ -166,11 +187,32 @@ export default function NustAggregateCalculator({ seoContent }) {
   const [mode, setMode] = useState("aggregate"); // "aggregate" | "target_net"
   const [stream, setStream] = useState("general"); // "general" | "olevel_final_year"
   const [part1Pending, setPart1Pending] = useState(false);
+  const [ibccPrefillNotice, setIbccPrefillNotice] = useState(false);
 
   const [ssc, setSsc] = useState({ ...EMPTY_QUAL });
   const [hssc, setHssc] = useState({ ...EMPTY_QUAL });
   const [netScore, setNetScore] = useState("");
   const [targetAggregate, setTargetAggregate] = useState("");
+
+  const handleIbccPrefill = useMemo(
+    () =>
+      ({ streamParam, sscPct, hsscPct, showNotice }) => {
+        if (streamParam === "olevel_final_year" || streamParam === "general") {
+          setStream(streamParam);
+          setPart1Pending(false);
+        }
+        if (sscPct !== null) {
+          setSsc({ mode: "percentage", obtained: "", total: "", percentage: sscPct });
+        }
+        if (hsscPct !== null) {
+          setHssc({ mode: "percentage", obtained: "", total: "", percentage: hsscPct });
+        }
+        if (showNotice) {
+          setIbccPrefillNotice(true);
+        }
+      },
+    []
+  );
 
   const aggregateResult = useMemo(() => {
     if (mode !== "aggregate") return null;
@@ -187,6 +229,7 @@ export default function NustAggregateCalculator({ seoContent }) {
     setHssc({ ...EMPTY_QUAL });
     setNetScore("");
     setTargetAggregate("");
+    setIbccPrefillNotice(false);
   };
 
   const handleLoadSample = () => {
@@ -238,11 +281,25 @@ export default function NustAggregateCalculator({ seoContent }) {
         </p>
       </header>
 
+      <Suspense fallback={null}>
+        <IbccPrefillSync onApply={handleIbccPrefill} />
+      </Suspense>
+
       {/* Main Calculator Card */}
       <section
         aria-label="NUST Aggregate Calculator Workspace"
         className="bg-white border border-slate-200 rounded-3xl p-5 sm:p-8 shadow-sm space-y-6"
       >
+        {ibccPrefillNotice && (
+          <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+            <span>
+              <strong>Pre-filled from IBCC Equivalence Calculator.</strong> Enter your NET score out of 200 (or target aggregate) below.
+            </span>
+            <Link href="/nust/ibcc-equivalence-calculator" className="font-bold text-emerald-800 hover:underline">
+              Edit IBCC Grades &rarr;
+            </Link>
+          </div>
+        )}
         {/* Top Controls: Mode Tabs + Sample/Reset */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
           <div className="inline-flex rounded-2xl bg-slate-100 p-1.5 border border-slate-200/70 self-start">

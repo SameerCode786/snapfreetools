@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Calculator, GraduationCap, ArrowRight, ShieldCheck, ExternalLink } from "lucide-react";
+import { Calculator, GraduationCap, ArrowRight, ShieldCheck, ExternalLink, Scale } from "lucide-react";
 import { LAST_VERIFIED, NUST_OFFICIAL_SOURCES } from "@/features/nust/content/aggregateSeoContent";
 
 const LIVE_NUST_TOOLS = [
@@ -11,6 +11,15 @@ const LIVE_NUST_TOOLS = [
       "Compute NUST NET merit aggregate (75% NET, 15% HSSC, 10% SSC), O/A Level 25% final-year formula, FSc Part-I pending marks, and required Target NET score.",
     cta: "Open Aggregate Calculator",
     icon: Calculator
+  },
+  {
+    name: "NUST IBCC Equivalence Calculator",
+    href: "/nust/ibcc-equivalence-calculator",
+    badge: "O & A Level (2021–2026)",
+    description:
+      "Calculate IBCC equivalence percentage (sum / max × 100) using 2021–2026 O/A Level tables and transfer it straight to the Aggregate Calculator.",
+    cta: "Open IBCC Calculator",
+    icon: Scale
   },
   {
     name: "NUST GPA & CGPA Calculator",
@@ -27,7 +36,7 @@ const NUST_HUB_FAQS = [
   {
     question: "Which calculators are currently live on the NUST Calculators Hub?",
     answer:
-      "You can use the NUST Aggregate Calculator (for NET 75/15/10 merit, O/A Level 25% final-year equivalence, FSc Part-I pending marks, and Target NET score planning) and the NUST GPA Calculator on the 4.0 grading scale."
+      "You can use the NUST Aggregate Calculator (NET 75/15/10 merit, O/A Level 25% final-year equivalence, FSc Part-I pending marks, and Target NET score planning), the NUST IBCC Equivalence Calculator (2021–2026 O/A Level conversion tables), and the NUST GPA Calculator on the 4.0 grading scale."
   },
   {
     question: "Are the merit formulas verified from NUST's official website?",
@@ -78,7 +87,7 @@ export default function NustHubFeature() {
       {/* Live Tool Cards */}
       <section aria-label="Live NUST Tools" className="space-y-5">
         <h2 className="text-xl font-extrabold text-slate-900">Available NUST Calculators</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {LIVE_NUST_TOOLS.map((tool) => {
             const Icon = tool.icon;
             return (

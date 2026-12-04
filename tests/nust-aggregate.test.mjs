@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   calculateNustAggregate,
   calculateRequiredNetScore,
+  parseIbccPrefillParams,
   AGGREGATE_PER_NET_MARK
 } from "../src/features/nust/utils/nustAggregateEngine.js";
 
@@ -171,4 +172,70 @@ test("7. Eligibility check reflects both 60% and >60% thresholds accurately", ()
     netScore: "150"
   });
   assert.equal(exact.eligibility.status, "exact_60");
+});
+
+test("8. IBCC query-param validation: valid vs abc, -5, 500, empty, unknown stream, and repeated params", () => {
+  // Valid handoff
+  assert.deepEqual(parseIbccPrefillParams("?stream=olevel_final_year&sscPct=93.75&from=ibcc"), {
+    stream: "olevel_final_year",
+    sscPct: "93.75",
+    hsscPct: null,
+    showNotice: true
+  });
+
+  // Boundary valid 0 and 100
+  assert.deepEqual(parseIbccPrefillParams("?stream=general&sscPct=0&hsscPct=100&from=ibcc"), {
+    stream: "general",
+    sscPct: "0",
+    hsscPct: "100",
+    showNotice: true
+  });
+
+  // Non-numeric sscPct=abc
+  assert.deepEqual(parseIbccPrefillParams("?stream=olevel_final_year&sscPct=abc&from=ibcc"), {
+    stream: "olevel_final_year",
+    sscPct: null,
+    hsscPct: null,
+    showNotice: false
+  });
+
+  // Negative sscPct=-5
+  assert.deepEqual(parseIbccPrefillParams("?stream=olevel_final_year&sscPct=-5&from=ibcc"), {
+    stream: "olevel_final_year",
+    sscPct: null,
+    hsscPct: null,
+    showNotice: false
+  });
+
+  // Out of range sscPct=500
+  assert.deepEqual(parseIbccPrefillParams("?stream=olevel_final_year&sscPct=500&from=ibcc"), {
+    stream: "olevel_final_year",
+    sscPct: null,
+    hsscPct: null,
+    showNotice: false
+  });
+
+  // Empty sscPct=
+  assert.deepEqual(parseIbccPrefillParams("?stream=olevel_final_year&sscPct=&from=ibcc"), {
+    stream: "olevel_final_year",
+    sscPct: null,
+    hsscPct: null,
+    showNotice: false
+  });
+
+  // Repeated params (?sscPct=80&sscPct=95 and repeated stream) must be ignored
+  assert.deepEqual(parseIbccPrefillParams("?stream=general&stream=olevel_final_year&sscPct=80&sscPct=95&from=ibcc"), {
+    stream: null,
+    sscPct: null,
+    hsscPct: null,
+    showNotice: false
+  });
+
+  // Unknown stream and unknown from value
+  assert.deepEqual(parseIbccPrefillParams("?stream=hacked&sscPct=85&from=other"), {
+    stream: null,
+    sscPct: "85",
+    hsscPct: null,
+    showNotice: false
+  });
 });
