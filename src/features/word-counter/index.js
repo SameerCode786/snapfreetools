@@ -15,7 +15,7 @@ import ShareSystem from "@/components/share";
 function Tooltip({ content, align = "center" }) {
   const alignClasses = {
     center: "left-1/2 -translate-x-1/2",
-    left: "left-1/2 -translate-x-1/2 sm:left-0 sm:translate-x-0",
+    left: "left-0",
     right: "right-0",
   }[align];
 
@@ -29,7 +29,7 @@ function Tooltip({ content, align = "center" }) {
         <Info size={14} />
       </button>
       <span
-        className={`absolute bottom-full mb-2 w-64 max-w-[calc(100vw-2rem)] p-2.5 bg-white border border-slate-200 rounded-lg shadow-sm text-left opacity-0 translate-y-1 invisible group-hover:opacity-100 group-hover:translate-y-0 group-hover:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:visible transition-all duration-200 z-50 normal-case tracking-normal text-slate-600 text-[11px] leading-relaxed ${alignClasses}`}
+        className={`absolute bottom-full mb-2 w-64 max-w-[85vw] p-2.5 bg-white border border-slate-200 rounded-lg shadow-sm text-left opacity-0 translate-y-1 invisible group-hover:opacity-100 group-hover:translate-y-0 group-hover:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:visible transition-all duration-200 z-50 normal-case tracking-normal text-slate-600 text-[11px] leading-relaxed ${alignClasses}`}
       >
         {content}
       </span>
@@ -209,7 +209,7 @@ export default function WordCounter({ faqs = [] }) {
   ];
 
   return (
-    <div className="bg-white min-h-screen overflow-x-clip">
+    <div className="bg-white min-h-screen">
       
       {/* 1. Full Width Centered Hero Section */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 text-center">
