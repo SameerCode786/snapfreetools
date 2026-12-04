@@ -5,11 +5,12 @@ export const MERIT_HUB_META = {
 
 export const MERIT_SCALES = {
   "nust": {
-    name: "NUST Merit Calculator",
+    name: "NUST Aggregate Calculator",
+    href: "/nust/aggregate-calculator",
     university: "National University of Sciences and Technology (NUST)",
-    description: "Preset (unverified): 75% NET (out of 200), 15% HSSC/FSc, 10% SSC/Matric — confirm with NUST",
-    lastReviewed: "2026-11-29",
-    lastReviewedDisplay: "29 November 2026",
+    description: "Verified 75% NET (out of 200), 15% HSSC / Part-I, and 10% SSC weights (or 25% O-Level IBCC for A-Level final year) on the NUST Aggregate Calculator.",
+    lastReviewed: "2026-12-03",
+    lastReviewedDisplay: "3 December 2026",
     fields: [
       { id: "matric", label: "Matric / O-Level (%)", weight: 0.10, min: 0, max: 100, placeholder: "e.g. 85" },
       { id: "fsc", label: "FSc / A-Level (%)", weight: 0.15, min: 0, max: 100, placeholder: "e.g. 80" },

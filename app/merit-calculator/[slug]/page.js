@@ -466,7 +466,6 @@ function buildNustMeritSeoContent(scale) {
 export function generateStaticParams() {
   return [
     { slug: "fast" },
-    { slug: "nust" },
     { slug: "comsats" },
     { slug: "uet" }
   ];
@@ -475,6 +474,7 @@ export function generateStaticParams() {
 // Generate dynamic SEO metadata
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  if (slug === "nust") return {};
   const config = MERIT_SCALES[slug];
   const content = UNIVERSITY_MERIT_CONTENT[slug];
 
@@ -491,6 +491,9 @@ export async function generateMetadata({ params }) {
 
 export default async function Page({ params }) {
   const { slug } = await params;
+  if (slug === "nust") {
+    notFound();
+  }
   const config = MERIT_SCALES[slug];
   const content = UNIVERSITY_MERIT_CONTENT[slug];
 

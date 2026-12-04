@@ -166,7 +166,7 @@ export default function MeritCalculatorFeature({
                 onChange={(e) => {
                   const val = e.target.value;
                   if (val && val !== "general") {
-                    router.push(`/merit-calculator/${val}`);
+                    router.push(MERIT_SCALES[val]?.href || `/merit-calculator/${val}`);
                   }
                 }}
                 className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-700 focus:outline-none transition-all cursor-pointer"
@@ -183,7 +183,7 @@ export default function MeritCalculatorFeature({
               {Object.keys(MERIT_SCALES).map((key) => (
                 <Link
                   key={key}
-                  href={`/merit-calculator/${key}`}
+                  href={MERIT_SCALES[key]?.href || `/merit-calculator/${key}`}
                   className="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-50 text-slate-700 border border-slate-200 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 transition-all"
                 >
                   {MERIT_SCALES[key].name} &rarr;
