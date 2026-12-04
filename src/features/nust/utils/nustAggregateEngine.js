@@ -324,3 +324,51 @@ export function calculateRequiredNetScore({ stream = "general", ssc, hssc, targe
     errors: []
   };
 }
+
+const ALLOWED_PREFILL_STREAMS = new Set(["general", "olevel_final_year"]);
+
+function readSingleSearchParam(searchParams, key) {
+  if (!searchParams) return null;
+  if (typeof searchParams.getAll === "function") {
+    const all = searchParams.getAll(key);
+    if (all.length !== 1) return null; // Ignore missing or repeated query params
+    return all[0];
+  }
+  if (typeof searchParams.get === "function") {
+    return searchParams.get(key);
+  }
+  return null;
+}
+
+function parsePercentageParam(raw) {
+  if (raw === null || raw === undefined) return null;
+  const trimmed = String(raw).trim();
+  if (!trimmed || !/^\d+(\.\d+)?$/.test(trimmed)) return null;
+  const num = Number(trimmed);
+  if (!Number.isFinite(num) || num < 0 || num > 100) return null;
+  return trimmed;
+}
+
+/**
+ * Validates and extracts optional query-param prefill values passed from /nust/ibcc-equivalence-calculator.
+ * Rejects repeated parameters, out-of-range (<0 or >100) percentages, unknown streams, and unknown sources.
+ */
+export function parseIbccPrefillParams(input) {
+  const params = typeof input === "string" ? new URLSearchParams(input) : input;
+  if (!params) {
+    return { stream: null, sscPct: null, hsscPct: null, showNotice: false };
+  }
+
+  const rawStream = readSingleSearchParam(params, "stream");
+  const trimmedStream = rawStream !== null ? String(rawStream).trim() : null;
+  const stream = trimmedStream && ALLOWED_PREFILL_STREAMS.has(trimmedStream) ? trimmedStream : null;
+
+  const sscPct = parsePercentageParam(readSingleSearchParam(params, "sscPct"));
+  const hsscPct = parsePercentageParam(readSingleSearchParam(params, "hsscPct"));
+
+  const rawFrom = readSingleSearchParam(params, "from");
+  const hasValidPct = sscPct !== null || hsscPct !== null;
+  const showNotice = rawFrom === "ibcc" && hasValidPct;
+
+  return { stream, sscPct, hsscPct, showNotice };
+}

@@ -18,6 +18,7 @@ import ResultCard from "@/features/student-hub/shared/components/ResultCard";
 import {
   calculateNustAggregate,
   calculateRequiredNetScore,
+  parseIbccPrefillParams,
   NET_MAX_SCORE
 } from "@/features/nust/utils/nustAggregateEngine";
 
@@ -27,13 +28,14 @@ function IbccPrefillSync({ onApply }) {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    const from = searchParams.get("from");
-    const streamParam = searchParams.get("stream");
-    const sscPct = searchParams.get("sscPct");
-    const hsscPct = searchParams.get("hsscPct");
-
-    if (from === "ibcc" || sscPct !== null || hsscPct !== null || streamParam) {
-      onApply({ streamParam, sscPct, hsscPct, showNotice: from === "ibcc" });
+    const parsed = parseIbccPrefillParams(searchParams);
+    if (parsed.stream || parsed.sscPct !== null || parsed.hsscPct !== null || parsed.showNotice) {
+      onApply({
+        streamParam: parsed.stream,
+        sscPct: parsed.sscPct,
+        hsscPct: parsed.hsscPct,
+        showNotice: parsed.showNotice
+      });
     }
   }, [searchParams, onApply]);
 
@@ -199,10 +201,10 @@ export default function NustAggregateCalculator({ seoContent }) {
           setStream(streamParam);
           setPart1Pending(false);
         }
-        if (sscPct && Number.isFinite(Number(sscPct))) {
+        if (sscPct !== null) {
           setSsc({ mode: "percentage", obtained: "", total: "", percentage: sscPct });
         }
-        if (hsscPct && Number.isFinite(Number(hsscPct))) {
+        if (hsscPct !== null) {
           setHssc({ mode: "percentage", obtained: "", total: "", percentage: hsscPct });
         }
         if (showNotice) {
