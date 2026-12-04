@@ -116,7 +116,7 @@ export default function Page() {
           {Object.entries(MERIT_SCALES).map(([slug, item]) => (
             <Link
               key={slug}
-              href={`/merit-calculator/${slug}`}
+              href={item.href || `/merit-calculator/${slug}`}
               className="p-4 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-amber-300 hover:bg-amber-50/40 transition-all space-y-1"
             >
               <div className="font-bold text-slate-900 text-sm">{item.name} &rarr;</div>
