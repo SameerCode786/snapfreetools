@@ -266,13 +266,6 @@ export function NustAggregateSeoContent() {
         <h2 className="text-xl font-extrabold text-slate-900">Related NUST &amp; Admission Calculators</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Link
-            href="/nust/ibcc-equivalence-calculator"
-            className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-amber-300 transition-all space-y-1"
-          >
-            <div className="font-bold text-slate-900 text-sm">NUST IBCC Equivalence &rarr;</div>
-            <p className="text-xs text-slate-500">Convert 2021–2026 O/A Level grades to percentage.</p>
-          </Link>
-          <Link
             href="/nust"
             className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-amber-300 transition-all space-y-1"
           >
@@ -294,6 +287,13 @@ export function NustAggregateSeoContent() {
           >
             <div className="font-bold text-slate-900 text-sm">Pakistan Merit Hub &rarr;</div>
             <p className="text-xs text-slate-500">Compare FAST, UET ECAT, COMSATS, and NUST merit rules.</p>
+          </Link>
+          <Link
+            href="/admission-calculator"
+            className="p-4 rounded-2xl bg-white border border-slate-200 hover:border-amber-300 transition-all space-y-1"
+          >
+            <div className="font-bold text-slate-900 text-sm">Custom Admission Planner &rarr;</div>
+            <p className="text-xs text-slate-500">Build custom weightages for other Pakistani universities.</p>
           </Link>
         </div>
       </section>

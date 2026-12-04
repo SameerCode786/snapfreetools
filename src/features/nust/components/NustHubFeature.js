@@ -17,7 +17,7 @@ const LIVE_NUST_TOOLS = [
     href: "/nust/ibcc-equivalence-calculator",
     badge: "O & A Level (2021–2026)",
     description:
-      "Calculate official IBCC equivalence percentage (sum / max × 100) using 2021–2026 O/A Level tables and transfer it straight to the Aggregate Calculator.",
+      "Calculate IBCC equivalence percentage (sum / max × 100) using 2021–2026 O/A Level tables and transfer it straight to the Aggregate Calculator.",
     cta: "Open IBCC Calculator",
     icon: Scale
   },
@@ -36,7 +36,7 @@ const NUST_HUB_FAQS = [
   {
     question: "Which calculators are currently live on the NUST Calculators Hub?",
     answer:
-      "You can use the NUST Aggregate Calculator (NET 75/15/10 merit, O/A Level 25% final-year equivalence, FSc Part-I pending marks, and Target NET score planning), the NUST IBCC Equivalence Calculator (official 2021–2026 O/A Level tables), and the NUST GPA Calculator on the 4.0 grading scale."
+      "You can use the NUST Aggregate Calculator (NET 75/15/10 merit, O/A Level 25% final-year equivalence, FSc Part-I pending marks, and Target NET score planning), the NUST IBCC Equivalence Calculator (2021–2026 O/A Level conversion tables), and the NUST GPA Calculator on the 4.0 grading scale."
   },
   {
     question: "Are the merit formulas verified from NUST's official website?",

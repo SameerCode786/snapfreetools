@@ -6,7 +6,7 @@ const PAGE_URL = "https://www.snapfreetools.com/nust/ibcc-equivalence-calculator
 export const metadata = {
   title: "NUST IBCC Equivalence Calculator – O & A Level",
   description:
-    "Calculate official IBCC O-Level and A-Level equivalence percentage (2021–2026 A* tables) and send your score straight to the NUST Aggregate Calculator.",
+    "Calculate IBCC O-Level and A-Level equivalence percentage (2021–2026 A* tables) and send your score straight to the NUST Aggregate Calculator.",
   keywords: [
     "nust ibcc equivalence calculator",
     "ibcc equivalence calculator",
@@ -21,7 +21,7 @@ export const metadata = {
   openGraph: {
     title: "NUST IBCC Equivalence Calculator – O & A Level | SnapFreeTools",
     description:
-      "Convert GCE O-Level, IGCSE 9-1, and A-Level grades to IBCC equivalence percentage using official 2021-2026 ibcc.edu.pk tables.",
+      "Convert GCE O-Level, IGCSE 9-1, and A-Level grades to IBCC equivalence percentage using 2021-2026 ibcc.edu.pk conversion tables.",
     url: PAGE_URL,
     siteName: "SnapFreeTools",
     type: "website"

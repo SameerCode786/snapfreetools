@@ -1203,7 +1203,7 @@ export const ALL_TOOLS = [
     group: "University Merit",
     category: "Education",
     subcategory: "NUST Calculators",
-    description: "Calculate IBCC O-Level and A-Level equivalence percentage using official 2021-2026 A*/9 schedules.",
+    description: "Calculate IBCC O-Level and A-Level equivalence percentage using 2021-2026 A*/9 conversion tables.",
     icon: "Scale",
     featured: false,
     popular: true,

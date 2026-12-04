@@ -10,6 +10,7 @@
  *   O-Level-2025.pdf, A-Levels-2025.pdf, O-Level-2026.pdf, A-Levels-2026.pdf
  */
 
+// Supported IBCC examination sessions (2021-2026)
 export const SUPPORTED_SESSIONS = ["2026", "2025", "2024", "2023", "2022", "2021"];
 
 export const LETTER_GRADE_OPTIONS = ["A*", "A", "B", "C", "D", "E", "F", "G", "U"];
@@ -82,9 +83,9 @@ export const OLEVEL_ASTAR_TABLE = {
 };
 
 export const ALEVEL_ASTAR_TABLE = {
-  "2021": { biology: 94, other: 93 },
-  "2022": { biology: 94, computer: 94, math: 94, chemistry: 95, physics: 95, other: 95 },
-  "2023": { physics: 95, other: 94 },
+  "2021": { biology: 94, english: null, urdu: null, pak_studies: null, islamiyat: null, other: 93 },
+  "2022": { biology: 94, computer: 94, math: 94, chemistry: 95, physics: 95, english: null, urdu: null, pak_studies: null, islamiyat: null, other: 95 },
+  "2023": { physics: 95, english: null, urdu: null, pak_studies: null, islamiyat: null, other: 94 },
   "2024": {
     physics: 95,
     chemistry: 94,
@@ -192,21 +193,30 @@ export function resolveIbccSubjectMark({ level, subjectKey, grade, session }) {
       return { empty: false, valid: false, error: `Unsupported IBCC exam session "${year}".`, marks: null };
     }
     const key = subjectKey || "other";
-    if (key in table) {
-      if (table[key] === null) {
-        return {
-          empty: false,
-          valid: false,
-          error: `${SUBJECT_LABELS[key] || key} is listed as NA for A-Level A* equivalence in ${year}.`,
-          marks: null
-        };
-      }
-      return { empty: false, valid: true, error: null, marks: table[key] };
+    const resolvedVal = key in table ? table[key] : (key in SUBJECT_LABELS ? table.other : undefined);
+    if (resolvedVal === null || resolvedVal === undefined) {
+      return {
+        empty: false,
+        valid: false,
+        checkIbcc: true,
+        error: `Check IBCC — ${SUBJECT_LABELS[key] || key} A*/9 mark is unavailable or NA in ${year}.`,
+        marks: null
+      };
     }
-    return { empty: false, valid: true, error: null, marks: table.other };
+    return { empty: false, valid: true, error: null, marks: resolvedVal };
   }
 
   return { empty: false, valid: false, error: `Unrecognized grade "${normalizedGrade}".`, marks: null };
+}
+
+/**
+ * Helper for UI/SEO tables to read the exact A* value used by the engine (or "Check IBCC" if missing/NA).
+ */
+export function getAStarTableCell(level, session, subjectKey) {
+  const table = level === "alevel" ? ALEVEL_ASTAR_TABLE[String(session)] : OLEVEL_ASTAR_TABLE[String(session)];
+  if (!table) return "Check IBCC";
+  const val = subjectKey in table ? table[subjectKey] : table.other;
+  return val === null || val === undefined ? "Check IBCC" : String(val);
 }
 
 /**
@@ -258,10 +268,24 @@ export function calculateIbccEquivalence({
   track = "olevel",
   residency = "pakistan",
   aLevelRule = "legacy",
+  studyGroup = "science",
   oLevelSession = "2026",
   aLevelSession = "2026",
   rows = []
 }) {
+  if (track === "alevel" && aLevelRule === "ec176_2026" && studyGroup !== "science") {
+    return {
+      status: "confirm_ibcc",
+      equivalencePercentage: null,
+      rawSum: null,
+      maxMarks: null,
+      message:
+        "Confirm with IBCC: Notification IBCC/EC-176/Imp-05/7-2/2026 specifies Science Groups (Pre-Medical, Pre-Engineering, Computer Science) only and does not define a revised formula for Humanities, Commerce, or other groups.",
+      errors: [],
+      breakdown: []
+    };
+  }
+
   const { oLevelSlots, aLevelSlots } = getRequiredSubjectSlots({ track, residency, aLevelRule });
   const expectedSlots = [...oLevelSlots, ...aLevelSlots];
   const rowMap = new Map((rows || []).map((r) => [r.id, r]));

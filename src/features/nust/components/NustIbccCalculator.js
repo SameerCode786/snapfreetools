@@ -27,6 +27,7 @@ export default function NustIbccCalculator({ seoContent }) {
   const [track, setTrack] = useState("olevel"); // "olevel" | "alevel"
   const [residency, setResidency] = useState("pakistan"); // "pakistan" | "overseas"
   const [aLevelRule, setALevelRule] = useState("legacy"); // "legacy" | "ec176_2026"
+  const [studyGroup, setStudyGroup] = useState("science"); // "science" | "other"
   const [scale, setScale] = useState("letter"); // "letter" | "numeric"
   const [oLevelSession, setOLevelSession] = useState("2026");
   const [aLevelSession, setALevelSession] = useState("2026");
@@ -63,11 +64,12 @@ export default function NustIbccCalculator({ seoContent }) {
         track,
         residency,
         aLevelRule,
+        studyGroup,
         oLevelSession,
         aLevelSession,
         rows: rowsPayload
       }),
-    [track, residency, aLevelRule, oLevelSession, aLevelSession, rowsPayload]
+    [track, residency, aLevelRule, studyGroup, oLevelSession, aLevelSession, rowsPayload]
   );
 
   const updateRow = (id, patch) => {
@@ -238,7 +240,7 @@ export default function NustIbccCalculator({ seoContent }) {
       {/* Header */}
       <header className="space-y-3">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200/70 text-amber-800 text-xs font-bold">
-          <span>Official IBCC Tables (2021–2026)</span>
+          <span>IBCC Conversion Tables (2021–2026)</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
           NUST IBCC Equivalence Calculator
@@ -359,6 +361,23 @@ export default function NustIbccCalculator({ seoContent }) {
                 </div>
               </button>
             </div>
+
+            {aLevelRule === "ec176_2026" && (
+              <div className="pt-2">
+                <label htmlFor="ibcc-study-group" className="block text-xs font-bold text-slate-700 mb-1.5">
+                  EC-176 Study Group
+                </label>
+                <select
+                  id="ibcc-study-group"
+                  value={studyGroup}
+                  onChange={(e) => setStudyGroup(e.target.value)}
+                  className="w-full sm:w-96 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500/30"
+                >
+                  <option value="science">Science Group (Pre-Medical / Pre-Engineering / Computer Science)</option>
+                  <option value="other">Other Groups (Humanities / Commerce / General — Non-Science)</option>
+                </select>
+              </div>
+            )}
           </div>
         )}
 
@@ -450,33 +469,44 @@ export default function NustIbccCalculator({ seoContent }) {
           </label>
         </div>
 
-        {/* Subject Rows */}
-        <div className="space-y-6">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-extrabold text-slate-900">
-                O-Level / IGCSE Subjects ({oLevelSlots.length} subjects)
-              </h2>
-              <span className="text-xs font-semibold text-slate-500">Default session: {oLevelSession}</span>
-            </div>
-            {renderSlotRows(oLevelSlots, OLEVEL_ELECTIVE_SUBJECTS)}
-          </div>
-
-          {track === "alevel" && aLevelSlots.length > 0 && (
+        {/* Subject Rows (hidden when EC-176 non-science requires confirmation with IBCC) */}
+        {result.status !== "confirm_ibcc" && (
+          <div className="space-y-6">
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-extrabold text-slate-900">
-                  A-Level Principal Subjects ({aLevelSlots.length} subjects)
+                  O-Level / IGCSE Subjects ({oLevelSlots.length} subjects)
                 </h2>
-                <span className="text-xs font-semibold text-slate-500">Default session: {aLevelSession}</span>
+                <span className="text-xs font-semibold text-slate-500">Default session: {oLevelSession}</span>
               </div>
-              {renderSlotRows(aLevelSlots, ALEVEL_SUBJECTS)}
+              {renderSlotRows(oLevelSlots, OLEVEL_ELECTIVE_SUBJECTS)}
             </div>
-          )}
-        </div>
+
+            {track === "alevel" && aLevelSlots.length > 0 && (
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <h2 className="text-base font-extrabold text-slate-900">
+                    A-Level Principal Subjects ({aLevelSlots.length} subjects)
+                  </h2>
+                  <span className="text-xs font-semibold text-slate-500">Default session: {aLevelSession}</span>
+                </div>
+                {renderSlotRows(aLevelSlots, ALEVEL_SUBJECTS)}
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Live Output Panel */}
         <div className="space-y-4">
+          {result.status === "confirm_ibcc" && (
+            <div role="alert" className="p-5 rounded-2xl bg-amber-50 border border-amber-300 space-y-2 text-amber-950 text-sm">
+              <div className="font-extrabold flex items-center gap-2">
+                <AlertCircle size={18} className="text-amber-700 shrink-0" />
+                <span>Confirm with IBCC</span>
+              </div>
+              <p className="leading-relaxed text-xs sm:text-sm">{result.message}</p>
+            </div>
+          )}
           {(result.status === "empty" || result.status === "incomplete") && (
             <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 flex items-start gap-3 text-slate-600 text-sm">
               <Info size={18} className="text-amber-600 shrink-0 mt-0.5" />
@@ -535,7 +565,7 @@ export default function NustIbccCalculator({ seoContent }) {
                         href={oLevelGeneralSscHref}
                         className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-xs font-bold transition-all"
                       >
-                        <span>Use as SSC (10%)</span>
+                        <span>Use this percentage as SSC (10%)</span>
                         <ArrowRight size={14} />
                       </Link>
                     </>
@@ -544,7 +574,7 @@ export default function NustIbccCalculator({ seoContent }) {
                       href={aLevelGeneralHref}
                       className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition-all"
                     >
-                      <span>Use this percentage in NUST Aggregate Calculator</span>
+                      <span>Use this percentage</span>
                       <ArrowRight size={14} />
                     </Link>
                   )}

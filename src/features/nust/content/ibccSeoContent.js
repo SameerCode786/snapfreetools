@@ -1,48 +1,96 @@
 import Link from "next/link";
 import { ShieldCheck, ExternalLink, Calculator, BookOpen, AlertCircle } from "lucide-react";
+import { getAStarTableCell } from "@/features/nust/utils/ibccEquivalenceEngine";
 
 export const LAST_VERIFIED = "December 2026";
 
-export const IBCC_OFFICIAL_SOURCES = [
+export const IBCC_SESSION_PDFS = [
   {
-    title: "IBCC Conversion For Equivalence (Base Tables & 2021–2026 PDFs)",
+    year: "2021",
+    oLevel: "https://ibcc.edu.pk/equivalence/2021-O-Levels.pdf",
+    aLevel: "https://ibcc.edu.pk/equivalence/2021-A-Level.pdf"
+  },
+  {
+    year: "2022",
+    oLevel: "https://ibcc.edu.pk/equivalence/2022-O-Levels.pdf",
+    aLevel: "https://ibcc.edu.pk/equivalence/2022-A-Level.pdf"
+  },
+  {
+    year: "2023",
+    oLevel: "https://ibcc.edu.pk/equivalence/O-Levels.pdf",
+    aLevel: "https://ibcc.edu.pk/equivalence/A-Level-.pdf"
+  },
+  {
+    year: "2024",
+    oLevel: "https://ibcc.edu.pk/wp-content/uploads/2025/08/O-Levels-2024.pdf",
+    aLevel: "https://ibcc.edu.pk/wp-content/uploads/2025/06/A-Levels-2024.pdf"
+  },
+  {
+    year: "2025",
+    oLevel: "https://ibcc.edu.pk/wp-content/uploads/2025/10/O-Level-2025.pdf",
+    aLevel: "https://ibcc.edu.pk/wp-content/uploads/2025/06/A-Levels-2025.pdf"
+  },
+  {
+    year: "2026",
+    oLevel: "https://ibcc.edu.pk/wp-content/uploads/2026/07/O-Level-2026.pdf",
+    aLevel: "https://ibcc.edu.pk/wp-content/uploads/2026/07/A-Levels-2026.pdf"
+  }
+];
+
+const OLEVEL_TABLE_ROWS = [
+  { key: "english", label: "English" },
+  { key: "urdu", label: "Urdu" },
+  { key: "pak_studies", label: "Pakistan Studies" },
+  { key: "islamiyat", label: "Islamiyat" },
+  { key: "math", label: "Mathematics" },
+  { key: "physics", label: "Physics" },
+  { key: "chemistry", label: "Chemistry" },
+  { key: "biology", label: "Biology" },
+  { key: "computer", label: "Computer Science / Studies" },
+  { key: "other", label: "Other Electives" }
+];
+
+const ALEVEL_TABLE_ROWS = [
+  { key: "physics", label: "Physics" },
+  { key: "chemistry", label: "Chemistry" },
+  { key: "biology", label: "Biology" },
+  { key: "math", label: "Mathematics" },
+  { key: "computer", label: "Computer Science / Studies" },
+  { key: "english", label: "English / Urdu / Pak Studies / Islamiyat" },
+  { key: "other", label: "Other Principal Electives" }
+];
+
+export const IBCC_CONVERSION_SOURCES = [
+  {
+    title: "IBCC Conversion For Equivalence (Base Grade Tables & Session PDFs)",
     url: "https://ibcc.edu.pk/conversion-for-equivalence/",
-    note: "Official A*–E and 9–1 grade conversion rules plus links to all annual O-Level and A-Level A* schedules."
-  },
-  {
-    title: "IBCC Notification IBCC/CF/7-51/2024/409 (Grading 2026, 27 Jul 2026)",
-    url: "https://ibcc.edu.pk/equivalence-grading-2026/",
-    note: "Confirms 2026 subject-wise A* and Grade 9 equivalent marks for SSC (O-Level) and HSSC (A-Level)."
-  },
-  {
-    title: "IBCC Notification IBCC/EC-176/Imp-05/7-2/2026 (17 Feb 2026)",
-    url: "https://ibcc.edu.pk/notification-for-calculation-of-a-level-equivalent-qualification-based-on-compulsory-subjects-of-o-level/",
-    note: "Science Group HSSC rule using compulsory O-Level subjects + 3 A-Levels for students completing O-Levels in 2026+."
+    note: "Base A*–E and 9–1 conversion tables plus links to all annual O-Level and A-Level PDF schedules."
   },
   {
     title: "IBCC British System (O & A Levels) Requirements",
     url: "https://ibcc.edu.pk/equivalence-intro/british-system/",
-    note: "Confirms 8 O-Level subjects (Pakistan) vs 5 O-Level subjects (Overseas/Foreign), minimum passing grade E."
+    note: "Subject counts: 8 O-Level subjects (Pakistan) vs 5 O-Level subjects (Overseas/Foreign), minimum passing grade E."
+  },
+  {
+    title: "IBCC Notification IBCC/CF/7-51/2024/409 (27 Jul 2026)",
+    url: "https://ibcc.edu.pk/equivalence-grading-2026/",
+    note: "Public notice publishing 2026 subject-wise A* and Grade 9 marks for SSC and HSSC."
+  },
+  {
+    title: "IBCC Notification IBCC/EC-176/Imp-05/7-2/2026 (17 Feb 2026)",
+    url: "https://ibcc.edu.pk/notification-for-calculation-of-a-level-equivalent-qualification-based-on-compulsory-subjects-of-o-level/",
+    note: "Notification covering HSSC Science Groups (compulsory O-Levels + 3 A-Levels) for O-Level session 2026 and later."
   },
   {
     title: "IBCC Notification IBCC/EC-167(02)/Imp/2021 (13 Sep 2021)",
     url: "https://ibcc.edu.pk/revision-of-conversion-formula/",
-    note: "Establishes annual session-wise A*/9 conversion tables from examination session 2021 onwards."
+    note: "Notification revising A*/9 conversion to annual session-wise subject tables from 2021 onwards."
   },
   {
     title: "NUST NET Merit Criteria (O/A Level 25% Final-Year Footnote)",
     url: "https://nust.edu.pk/admissions/undergraduates/merit-criteria-for-admission-on-net-basis/",
     note: "75% NET + 25% O-Level IBCC equivalence for candidates in A-Level final year."
   }
-];
-
-export const IBCC_SESSION_LINKS = [
-  { year: "2026", oLevel: "https://ibcc.edu.pk/wp-content/uploads/2026/07/O-Level-2026.pdf", aLevel: "https://ibcc.edu.pk/wp-content/uploads/2026/07/A-Levels-2026.pdf" },
-  { year: "2025", oLevel: "https://ibcc.edu.pk/wp-content/uploads/2025/10/O-Level-2025.pdf", aLevel: "https://ibcc.edu.pk/wp-content/uploads/2025/06/A-Levels-2025.pdf" },
-  { year: "2024", oLevel: "https://ibcc.edu.pk/wp-content/uploads/2025/08/O-Levels-2024.pdf", aLevel: "https://ibcc.edu.pk/wp-content/uploads/2025/06/A-Levels-2024.pdf" },
-  { year: "2023", oLevel: "https://ibcc.edu.pk/equivalence/O-Levels.pdf", aLevel: "https://ibcc.edu.pk/equivalence/A-Level-.pdf" },
-  { year: "2022", oLevel: "https://ibcc.edu.pk/equivalence/2022-O-Levels.pdf", aLevel: "https://ibcc.edu.pk/equivalence/2022-A-Level.pdf" },
-  { year: "2021", oLevel: "https://ibcc.edu.pk/equivalence/2021-O-Levels.pdf", aLevel: "https://ibcc.edu.pk/equivalence/2021-A-Level.pdf" }
 ];
 
 export const IBCC_FAQS = [
@@ -54,22 +102,22 @@ export const IBCC_FAQS = [
   {
     question: "Why do A* and Grade 9 marks change between 2021 and 2026?",
     answer:
-      "Under IBCC Notification IBCC/EC-167(02)/Imp/2021 (13 September 2021), A* and IGCSE Grade 9 are no longer assigned a single flat value. IBCC publishes annual subject-wise A*/9 tables for each exam session (for example, O-Level Pakistan Studies shifted from 93 in 2024–2025 to 94 in 2026, while A-Level Mathematics was 95 in 2024 and 94 in 2025–2026). Grades A through E and 8 through 2 remain constant."
+      "Under IBCC Notification IBCC/EC-167(02)/Imp/2021 (13 September 2021), A* and IGCSE Grade 9 follow annual subject-wise schedules (for example, O-Level Pakistan Studies changed from 93 in 2024–2025 to 94 in 2026, while A-Level Mathematics was 95 in 2024 and 94 in 2025–2026). Fixed grades A through E and 8 through 2 stay constant."
   },
   {
     question: "Does this calculator map IGCSE Grade 9 identically to A* across 2021–2026?",
     answer:
-      "Yes. On IBCC's Conversion For Equivalence page and Notification IBCC/CF/7-51/2024/409 (27 July 2026), Grade 9 follows the same 'Above 90' session- and subject-wise table as A*. Grades 8 through 2 map to 87, 82, 77, 70, 60, 50, and 40 respectively."
+      "Yes. On IBCC's Conversion For Equivalence page and Notice IBCC/CF/7-51/2024/409 (27 July 2026), Grade 9 follows the same 'Above 90' subject-wise table as A*. Grades 8 through 2 map to 87, 82, 77, 70, 60, 50, and 40 respectively."
   },
   {
-    question: "What changed in IBCC's February 2026 A-Level notification (EC-176)?",
+    question: "What does IBCC Notification EC-176 (17 February 2026) cover?",
     answer:
-      "Notification No. IBCC/EC-176/Imp-05/7-2/2026 (17 February 2026) specifies that HSSC equivalence for Science Groups (Pre-Medical, Pre-Engineering, Computer Science) excludes O-Level elective subjects and uses only compulsory O-Level subjects plus the 3 relevant A-Level science subjects. Per Point 2 of that notice, this applies to students completing IGCSE/GCE O-Levels in session 2026 and A-Levels thereafter—students who finished O-Levels before 2026 continue under the 8+3 (or overseas 5+3) rule."
+      "Notification No. IBCC/EC-176/Imp-05/7-2/2026 applies specifically to HSSC Science Groups (Pre-Medical, Pre-Engineering, Computer Science) for students completing O-Levels in session 2026 and A-Levels thereafter, using compulsory O-Level subjects plus 3 A-Level core science subjects. For Humanities or other non-science groups under EC-176, confirm with IBCC."
   },
   {
     question: "How is NUST aggregate calculated if I am in A-Level final year (awaiting results)?",
     answer:
-      "Per NUST's NET Merit Criteria footnote, O/A Level candidates in A-Level final year receive 25% weightage for their O-Level IBCC equivalence percentage alongside 75% weightage for NET. Calculate your O-Level IBCC percentage here and click 'Use this percentage in NUST Aggregate Calculator' to apply that 25% stream automatically."
+      "Per NUST's NET Merit Criteria footnote, O/A Level candidates in A-Level final year receive 25% weightage for their O-Level IBCC equivalence percentage alongside 75% weightage for NET. Calculate your O-Level percentage here and use the 'Use this percentage' link to send it into the NUST Aggregate Calculator."
   },
   {
     question: "Does IBCC accept grades F, G, U, or IGCSE 1?",
@@ -89,7 +137,7 @@ export function NustIbccSeoContent() {
         <p className="text-sm sm:text-base text-slate-600">
           Fixed conversion marks for grades <strong>A–E</strong> and <strong>8–2</strong> stay constant across
           sessions 2021 to 2026, while <strong>A*</strong> and <strong>IGCSE Grade 9</strong> resolve from each
-          examination year&apos;s subject-wise IBCC schedule.
+          examination year&apos;s subject-wise IBCC conversion PDF.
         </p>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
@@ -132,11 +180,18 @@ export function NustIbccSeoContent() {
         </div>
       </section>
 
-      {/* Subject-wise A-Star and Grade 9 Tables 2021-2026 */}
+      {/* Code-Driven A* / Grade 9 Tables with Direct PDF URLs per Session */}
       <section className="space-y-6">
-        <h2 className="text-2xl font-extrabold text-slate-900">
-          Official IBCC Subject-Wise A* / Grade 9 Marks (2021–2026)
-        </h2>
+        <div className="space-y-1">
+          <h2 className="text-2xl font-extrabold text-slate-900">
+            IBCC A* / Grade 9 Marks Used by This Calculator (2021–2026)
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600">
+            Every value below reads directly from the calculator engine. Each column header links to the IBCC
+            session PDF on <span className="font-semibold">ibcc.edu.pk</span>; unavailable or NA entries show{" "}
+            <strong>Check IBCC</strong>.
+          </p>
+        </div>
 
         <div className="space-y-2">
           <h3 className="text-lg font-bold text-slate-900">GCE O-Level / IGCSE (SSC Equivalence)</h3>
@@ -145,23 +200,38 @@ export function NustIbccSeoContent() {
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-800">
                   <th className="py-3 px-4 font-extrabold">Subject</th>
-                  <th className="py-3 px-3 font-extrabold">2021</th>
-                  <th className="py-3 px-3 font-extrabold">2022</th>
-                  <th className="py-3 px-3 font-extrabold">2023</th>
-                  <th className="py-3 px-3 font-extrabold">2024</th>
-                  <th className="py-3 px-3 font-extrabold">2025</th>
-                  <th className="py-3 px-3 font-extrabold">2026</th>
+                  {IBCC_SESSION_PDFS.map((s) => (
+                    <th key={s.year} className="py-3 px-3 font-extrabold whitespace-nowrap">
+                      <div>{s.year}</div>
+                      <a
+                        href={s.oLevel}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-semibold text-amber-700 hover:underline inline-flex items-center gap-0.5"
+                      >
+                        PDF <ExternalLink size={10} />
+                      </a>
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                <tr><td className="py-2.5 px-4 font-semibold">English</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">93</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Urdu</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">93</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Pakistan Studies</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3 font-bold text-amber-700">94</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Islamiyat</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3 font-bold text-amber-700">95</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Mathematics</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Physics / Chemistry / Biology</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Computer Science / Studies</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3 font-bold text-amber-700">96</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Other Electives</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td></tr>
+                {OLEVEL_TABLE_ROWS.map((row) => (
+                  <tr key={row.key}>
+                    <td className="py-2.5 px-4 font-semibold text-slate-900">{row.label}</td>
+                    {IBCC_SESSION_PDFS.map((s) => {
+                      const val = getAStarTableCell("olevel", s.year, row.key);
+                      return (
+                        <td
+                          key={s.year}
+                          className={`py-2.5 px-3 ${val === "Check IBCC" ? "text-amber-700 font-semibold text-xs" : ""}`}
+                        >
+                          {val}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
@@ -174,28 +244,45 @@ export function NustIbccSeoContent() {
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-800">
                   <th className="py-3 px-4 font-extrabold">Subject</th>
-                  <th className="py-3 px-3 font-extrabold">2021</th>
-                  <th className="py-3 px-3 font-extrabold">2022</th>
-                  <th className="py-3 px-3 font-extrabold">2023</th>
-                  <th className="py-3 px-3 font-extrabold">2024</th>
-                  <th className="py-3 px-3 font-extrabold">2025</th>
-                  <th className="py-3 px-3 font-extrabold">2026</th>
+                  {IBCC_SESSION_PDFS.map((s) => (
+                    <th key={s.year} className="py-3 px-3 font-extrabold whitespace-nowrap">
+                      <div>{s.year}</div>
+                      <a
+                        href={s.aLevel}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] font-semibold text-amber-700 hover:underline inline-flex items-center gap-0.5"
+                      >
+                        PDF <ExternalLink size={10} />
+                      </a>
+                    </th>
+                  ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                <tr><td className="py-2.5 px-4 font-semibold">Physics</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">95</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Chemistry</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Biology</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Mathematics</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3 font-bold text-amber-700">95</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Computer Science / Studies</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3 font-bold text-amber-700">94</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">93</td></tr>
-                <tr><td className="py-2.5 px-4 font-semibold">Other Elective Principal</td><td className="py-2.5 px-3">93</td><td className="py-2.5 px-3">95</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td><td className="py-2.5 px-3">94</td></tr>
+                {ALEVEL_TABLE_ROWS.map((row) => (
+                  <tr key={row.key}>
+                    <td className="py-2.5 px-4 font-semibold text-slate-900">{row.label}</td>
+                    {IBCC_SESSION_PDFS.map((s) => {
+                      const val = getAStarTableCell("alevel", s.year, row.key);
+                      return (
+                        <td
+                          key={s.year}
+                          className={`py-2.5 px-3 ${val === "Check IBCC" ? "text-amber-700 font-semibold text-xs" : ""}`}
+                        >
+                          {val}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      {/* EC-176 & Final-Year Rules */}
+      {/* EC-176 Notification & Final-Year Rules */}
       <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="p-6 rounded-3xl bg-white border border-slate-200 space-y-2.5">
           <div className="flex items-center gap-2 font-extrabold text-slate-900">
@@ -212,14 +299,14 @@ export function NustIbccSeoContent() {
             >
               NUST NET Merit Criteria
             </a>
-            , O/A Level students still in A-Level final year are evaluated on <strong>75% NET + 25% O-Level IBCC equivalence</strong>. Use the O-Level Only track above and send your exact percentage directly to the NUST Aggregate Calculator.
+            , O/A Level students still in A-Level final year are evaluated on <strong>75% NET + 25% O-Level IBCC equivalence</strong>. Use the O-Level Only track above and click <strong>Use this percentage</strong> to pre-fill the NUST Aggregate Calculator.
           </p>
         </div>
 
         <div className="p-6 rounded-3xl bg-amber-50/40 border border-amber-200/80 space-y-2.5">
           <div className="flex items-center gap-2 font-extrabold text-slate-900">
             <AlertCircle size={18} className="text-amber-600" />
-            <h3>IBCC Feb 2026 A-Level Rule (EC-176)</h3>
+            <h3>IBCC Feb 2026 Notice (EC-176 — Science Groups Only)</h3>
           </div>
           <p className="text-sm text-slate-700">
             <a
@@ -230,10 +317,10 @@ export function NustIbccSeoContent() {
             >
               Notification No. IBCC/EC-176/Imp-05/7-2/2026
             </a>{" "}
-            explicitly covers <strong>Science Groups (Pre-Medical, Pre-Engineering, Computer Science)</strong> using
-            only compulsory O-Level subjects plus 3 core A-Levels, effective for students completing O-Levels in{" "}
-            <strong>session 2026 and A-Levels thereafter</strong>. Applicants who completed O-Levels before 2026 keep
-            the full 8/5 O-Level + 3 A-Level formula.
+            covers <strong>Science Groups only (Pre-Medical, Pre-Engineering, Computer Science)</strong> using
+            compulsory O-Level subjects plus 3 core A-Levels, effective for students completing O-Levels in{" "}
+            <strong>session 2026 and A-Levels thereafter</strong>. For Humanities, Commerce, or other non-science groups,{" "}
+            <strong>confirm with IBCC</strong>.
           </p>
         </div>
       </section>
@@ -278,18 +365,18 @@ export function NustIbccSeoContent() {
         </div>
       </section>
 
-      {/* Official Sources & Session PDF Links */}
+      {/* Sources & Session PDF Links */}
       <section className="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 font-extrabold text-slate-900 text-sm">
             <ShieldCheck size={18} className="text-amber-600" />
-            <span>Official Sources Checked (ibcc.edu.pk &amp; nust.edu.pk)</span>
+            <span>IBCC &amp; NUST Sources Checked (ibcc.edu.pk &amp; nust.edu.pk)</span>
           </div>
           <span className="text-xs font-semibold text-slate-500">Last verified: {LAST_VERIFIED}</span>
         </div>
 
         <ul className="space-y-2 text-xs text-slate-600">
-          {IBCC_OFFICIAL_SOURCES.map((source) => (
+          {IBCC_CONVERSION_SOURCES.map((source) => (
             <li key={source.url}>
               <a
                 href={source.url}
@@ -303,20 +390,6 @@ export function NustIbccSeoContent() {
             </li>
           ))}
         </ul>
-
-        <div className="pt-2 border-t border-slate-200">
-          <div className="text-xs font-bold text-slate-800 mb-2">Annual IBCC Session PDFs (2021–2026):</div>
-          <div className="flex flex-wrap gap-2 text-xs">
-            {IBCC_SESSION_LINKS.map((item) => (
-              <span key={item.year} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200">
-                <strong className="text-slate-900">{item.year}:</strong>
-                <a href={item.oLevel} target="_blank" rel="noopener noreferrer" className="text-amber-700 hover:underline">O-Level PDF</a>
-                <span className="text-slate-300">|</span>
-                <a href={item.aLevel} target="_blank" rel="noopener noreferrer" className="text-amber-700 hover:underline">A-Level PDF</a>
-              </span>
-            ))}
-          </div>
-        </div>
 
         <p className="text-xs font-semibold text-slate-500 pt-2 border-t border-slate-200">
           Final equivalence and merit are decided by IBCC and the university.
