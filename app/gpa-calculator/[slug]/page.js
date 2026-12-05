@@ -36,28 +36,28 @@ const UNIVERSITY_CONTENT = {
   nust: {
     title: "NUST GPA Calculator & Grading Scale | SnapFreeTools",
     h1: "NUST GPA Calculator",
-    subheading: "Calculate your NUST semester and cumulative GPA using the 4.00 grade point scale (PNEC copy, 2020).",
-    description: "Calculate your NUST SGPA and CGPA with the 4.00 grading scale (PNEC copy, 2020). Includes relative grading overview, probation rules, and FAQs.",
+    subheading: "Calculate your NUST semester and cumulative GPA using the 4.00 grade point scale (Fall 2026 Handbooks).",
+    description: "Calculate your NUST SGPA and CGPA using the 4.00 grading scale from the Fall 2026 Student Handbooks. Includes school CGPA minimums, probation rules, and FAQs.",
     faqs: [
       {
         question: "What grading scale does NUST use?",
-        answer: "According to Section 4 (Academic Standards for Award of Degrees, Page 2) of the NUST Academic Rules Regarding Students (PNEC copy, 2020), course performance is graded on a 4.00 scale: A = 4.00, B+ = 3.50, B = 3.00, C+ = 2.50, C = 2.00, D+ (for UG only) = 1.50, D (for UG only) = 1.00, and F = 0.00. Always confirm current rules directly with NUST."
+        answer: "NUST grades coursework on a 4.00 scale: A = 4.00, B+ = 3.50, B = 3.00, C+ = 2.50, C = 2.00, D+ = 1.50 (UG only), D = 1.00 (UG only), and F = 0.00. Postgraduate courses require at least a C (2.00) to earn credit, while XF (0.00) is awarded for attendance below 75%."
       },
       {
         question: "Does NUST use relative or absolute grading?",
-        answer: "Under Section 5 (Academic Standards for Award of Degrees, Page 2) of the NUST Academic Rules Regarding Students (PNEC copy, 2020), Grade Point Average (GPA) is worked out by awarding relative grading on a scale of 4.00 points according to the distribution gap method on the performance of a particular class."
+        answer: "Most NUST undergraduate and postgraduate programmes use a relative grading system on a 1.00 to 4.00 scale. The exception is SADA (Industrial Design and Architecture), which uses an absolute percentage-based grading scale."
       },
       {
         question: "What CGPA is required to graduate at NUST?",
-        answer: "Under Section 7 (Academic Standards for Award of Degrees, Page 2) of the NUST Academic Rules (PNEC copy, 2020), a student must obtain a minimum CGPA of 2.00 for Bachelors, 3.00 for Masters/MPhil, and 3.50 for PhD degrees. Always confirm current rules with NUST."
+        answer: "Minimum graduation CGPA is 2.00 for general undergraduate programmes and SADA, 2.50 for NBS and S3H undergraduate programmes, 3.00 for Masters, MBA, EMBA, and MPhil programmes, and 3.50 for PhD coursework."
       },
       {
         question: "When is a NUST student placed on academic probation?",
-        answer: "One of the conditions listed in the PNEC copy (2020) under Section 5 (Probation, Award of Bachelors' Degree and Academic Deficiencies, Page 5) is a CGPA below 2.00 for a student who does not qualify for withdrawal; this clause does not apply to the first semester. Check the full rules with NUST."
+        answer: "Undergraduate students are placed on probation if their CGPA falls below 2.00 (below 2.50 for NBS and S3H), excluding the first semester. Masters students face probation when CGPA is below 3.00 (above the 2.00 or 2.50 withdrawal floor)."
       },
       {
         question: "Does NUST publish a CGPA to percentage formula?",
-        answer: "In the NUST Academic Rules Regarding Students (PNEC copy, 2020) we reviewed, we did not find a CGPA to percentage conversion formula. Contact the NUST examinations branch to confirm current equivalence policies."
+        answer: "Neither the Fall 2026 Undergraduate nor Postgraduate Student Handbook publishes a CGPA-to-percentage conversion formula. Students who need an official percentage equivalence should contact the NUST Examination Directorate."
       }
     ]
   },
@@ -131,7 +131,7 @@ const UNIVERSITY_CONTENT = {
 
 function buildMergedGraphSchema(slug, content, scale) {
   const pageUrl = `https://www.snapfreetools.com/gpa-calculator/${slug}`;
-  const dateModified = slug === "uet" ? "2026-11-27" : "2026-11-25";
+  const dateModified = slug === "nust" ? "2026-12-05" : (slug === "uet" ? "2026-11-27" : "2026-11-25");
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -306,31 +306,37 @@ function buildFastSeoContent(scale) {
 
 function buildNustSeoContent(scale) {
   const gradeEntries = Object.entries(scale.grades);
-  const nustPdfUrl = "https://pnec.nust.edu.pk/wp-content/uploads/2020/06/NUST-Academic-Rules-Regarding-Students.pdf";
+  const ugHandbookUrl = "https://nust.edu.pk/wp-content/uploads/2020/03/UG-Student-Handbook-2026-28.10.2026.pdf";
+  const pgHandbookUrl = "https://nust.edu.pk/wp-content/uploads/2020/03/PG-Student-Handbook-2026-28.10.2026.pdf";
+  const handbooksPortalUrl = "https://nust.edu.pk/downloads/student-handbooks/";
 
   return (
     <div className="space-y-8">
       {/* Quick Answer Block */}
       <GeoAnswerCard
         question="What is the NUST GPA grading scale?"
-        answer="Under Section 4 (Academic Standards for Award of Degrees, Page 2) of the NUST Academic Rules Regarding Students (PNEC copy, 2020), grades map on a 4.00 scale: A = 4.00, B+ = 3.50, B = 3.00, C+ = 2.50, C = 2.00, D+ (for UG only) = 1.50, D (for UG only) = 1.00, and F = 0.00."
+        answer="Under the NUST Fall 2026 Student Handbooks (28 Oct 2026), grades map on a 4.00 scale: A = 4.00, B+ = 3.50, B = 3.00, C+ = 2.50, C = 2.00, D+ = 1.50 (UG only), D = 1.00 (UG only), and F / XF = 0.00. Minimum graduation CGPA is 2.00 (general UG & SADA), 2.50 (NBS & S3H UG), 3.00 (Masters/MBA/EMBA/MPhil), and 3.50 (PhD)."
       />
 
       {/* Scale Table (from GRADE_SCALES.nust) */}
       <article className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5 text-slate-700 leading-relaxed text-sm md:text-base">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <h2 className="text-2xl font-bold text-slate-900">
-            NUST GPA Grading Scale (PNEC copy, 2020)
+            NUST GPA Grading Scale (Fall 2026 Handbooks)
           </h2>
           <span className="text-xs text-slate-400 font-medium">
-            Last reviewed: 25 November 2026
+            Last reviewed: 5 December 2026 (Fall 2026 entry, 28 Oct 2026)
           </span>
         </div>
         <p className="text-xs md:text-sm text-slate-600">
-          The table below is generated directly from the calculator&apos;s <span className="font-mono text-xs">GRADE_SCALES.nust</span> constant based on Section 4 (Academic Standards for Award of Degrees, Page 2) of the{" "}
-          <a href={nustPdfUrl} target="_blank" rel="noopener noreferrer" className="text-amber-600 font-semibold hover:underline inline-flex items-center gap-1">
-            NUST Academic Rules Regarding Students PDF (PNEC copy, 2020) <ExternalLink className="w-3.5 h-3.5" />
-          </a>. Confirm current grading rules directly with NUST.
+          The table below is generated from the calculator&apos;s <span className="font-mono text-xs">GRADE_SCALES.nust</span> constant based on the{" "}
+          <a href={ugHandbookUrl} target="_blank" rel="noopener noreferrer" className="text-amber-600 font-semibold hover:underline inline-flex items-center gap-1">
+            NUST UG Student Handbook (Fall 2026, 28 Oct 2026) <ExternalLink className="w-3.5 h-3.5" />
+          </a>{" "}
+          and{" "}
+          <a href={pgHandbookUrl} target="_blank" rel="noopener noreferrer" className="text-amber-600 font-semibold hover:underline inline-flex items-center gap-1">
+            NUST PG Student Handbook (Fall 2026, 28 Oct 2026) <ExternalLink className="w-3.5 h-3.5" />
+          </a>.
         </p>
 
         <div className="overflow-x-auto border border-slate-200 rounded-2xl">
@@ -357,30 +363,30 @@ function buildNustSeoContent(scale) {
         </div>
 
         <p className="text-xs text-slate-500">
-          Note: Section 4 also lists <strong>XF = 0.00</strong> (<em>&ldquo;F Grade due to shortage of attendance&rdquo;</em>).
+          Note: NUST also records <strong>XF = 0.00</strong> for shortage of attendance (below 75%), which can only be cleared by repeating the course. Non-GPA transcript grades include <strong>I</strong> (Incomplete), <strong>W</strong> (Dropped, excluded from GPA), <strong>Q</strong> (Qualified), and <strong>T</strong> (Transfer). Postgraduate programmes omit D+ and D, requiring at least a C (2.00) to earn credit.
         </p>
       </article>
 
       {/* Formula & Verified Rules */}
       <article className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-5 text-slate-700 leading-relaxed text-sm md:text-base">
         <h2 className="text-2xl font-bold text-slate-900">
-          NUST Grading Policy, Probation &amp; Repetition Rules
+          NUST Grading Policy, School CGPA Minimums &amp; Probation Rules
         </h2>
         <div className="bg-slate-50 border border-slate-200 rounded-2xl p-4 font-mono text-xs md:text-sm text-slate-800">
           GPA = &Sigma; (Course Credit Hours &times; Grade Points) / &Sigma; Total Credit Hours
         </div>
-        <p>
-          Under Section 5 (Academic Standards for Award of Degrees, Page 2) of the NUST Academic Rules (PNEC copy, 2020), <em>&ldquo;Grade Point Average GPA will be worked out by awarding relative grading on a scale of 4.00 points according to distribution gap method on the performance of a particular class by the faculty teaching the course.&rdquo;</em>
+        <p className="text-xs md:text-sm text-slate-600">
+          NUST uses a relative grading system on a 1.00 to 4.00 scale across most programmes, while SADA (B. Industrial Design and B. Architecture) uses an absolute percentage-based scale (80–100% = A down to 40–44% = D, with C+ / 2.50 required to pass Major Field Courses). The 2026 handbooks do not publish a CGPA-to-percentage conversion formula.
         </p>
         <ul className="space-y-2 list-disc list-inside text-slate-600 text-xs md:text-sm">
           <li>
-            <strong>Minimum CGPA for Degree Completion (Section 7, Academic Standards for Award of Degrees, Page 2):</strong> <em>&ldquo;To successfully complete the degree requirement, a student must obtain a minimum CGPA of 2.00 for Bachelors, 3.00 for Masters/MPhil, and 3.50 for PhD degree.&rdquo;</em>
+            <strong>Minimum CGPA for Graduation:</strong> <strong>2.00</strong> for general UG programmes and SADA (with C in FYP / C+ in SADA Major Field &amp; Thesis); <strong>2.50</strong> for <strong>NBS and S3H</strong> UG programmes (with C+ in project work); <strong>3.00</strong> for Masters, MBA, EMBA, and MPhil (with B in thesis/project); and <strong>3.50</strong> for PhD coursework.
           </li>
           <li>
-            <strong>Academic Probation (Section 5, Award of Bachelors&apos; Degree and Academic Deficiencies, Page 5):</strong> One of the conditions listed in the PNEC copy (2020) is: <em>&ldquo;(i) His CGPA is less than 2.00, and he does not qualify for withdrawal. This clause will not be applicable to the first semester.&rdquo;</em> Check the full rules with NUST.
+            <strong>Academic Probation &amp; Withdrawal:</strong> General UG and SADA students enter probation if CGPA falls below <strong>2.00</strong>; NBS and S3H UG students enter probation if CGPA falls below <strong>2.50</strong> (exempt in the first semester). Four consecutive probations trigger withdrawal (exempt in the final two semesters). Masters students enter probation when CGPA is below <strong>3.00</strong> (above the 2.00 general or 2.50 NBS/S3H withdrawal floor).
           </li>
           <li>
-            <strong>Course Repetition (Section 8, Award of Bachelors&apos; Degree and Academic Deficiencies, Page 7):</strong> <em>&ldquo;The students&rsquo; transcript shall show both the old grade and the new earned grade, but the better grade will be used in the computation of CGPA.&rdquo;</em>
+            <strong>Course Repetition &amp; Excluded Credits:</strong> Both old and new grades appear on the transcript, with the better grade used in CGPA. Students may repeat up to 5 UG courses (3 MS, 4 MBA, 5 EMBA, 3 PhD) below the qualifying grade to improve CGPA. Dropped courses (W), Minors, Additional/Language courses, and Second-Degree transfer credits do not count toward CGPA.
           </li>
         </ul>
       </article>
@@ -393,15 +399,29 @@ function buildNustSeoContent(scale) {
         </h3>
         <ul className="text-xs md:text-sm text-slate-600 space-y-2 list-disc list-inside">
           <li>
-            <strong>NUST Academic Rules Regarding Students (PNEC copy, June 2020):</strong> Academic Standards for Award of Degrees (Sections 4, 5, 7) and Award of Bachelors&apos; Degree and Academic Deficiencies (Sections 5, 8) (
-            <a href={nustPdfUrl} target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:underline">
-              NUST PNEC Rules PDF
+            <strong>NUST Undergraduate Student Handbook (Fall 2026 entry, 28 Oct 2026):</strong> Ch. 2 Para 5(f), 19–26 (pp. 11, 14–16); Ch. 3 Para 1, 4–8 (pp. 18–23); Ch. 4 Para 5–8, 21–30 (pp. 27–28, 32–37); Ch. 5 Para 1–2, 7–14 (pp. 40–47); Ch. 6 Para 2, 5, 11 (pp. 51–52, 63) (
+            <a href={ugHandbookUrl} target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:underline">
+              UG Handbook PDF
             </a>
-            ). Confirm current regulations with NUST.
+            ).
+          </li>
+          <li>
+            <strong>NUST Postgraduate Student Handbook (Fall 2026 entry, 28 Oct 2026):</strong> Ch. 2 Para 14–18 (pp. 12–13); Ch. 3 Para 1, 3, 5, 7 (pp. 16–19); Ch. 4 Para 2–3, 6, 8, 10 (pp. 22–25); Ch. 5 Para 1–3, 5 (pp. 29–33) (
+            <a href={pgHandbookUrl} target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:underline">
+              PG Handbook PDF
+            </a>
+            ).
+          </li>
+          <li>
+            <strong>Official Portal:</strong>{" "}
+            <a href={handbooksPortalUrl} target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:underline">
+              nust.edu.pk/downloads/student-handbooks/
+            </a>. Confirm current regulations directly with NUST.
           </li>
         </ul>
         <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-3 text-xs font-semibold">
           <Link href="/nust/aggregate-calculator" className="text-amber-600 hover:underline">NUST Aggregate Calculator &rarr;</Link>
+          <Link href="/nust/ibcc-equivalence-calculator" className="text-amber-600 hover:underline">NUST IBCC Equivalence Calculator &rarr;</Link>
           <Link href="/nust" className="text-amber-600 hover:underline">NUST Calculators Hub &rarr;</Link>
           <Link href="/gpa-calculator/pakistan" className="text-amber-600 hover:underline">Pakistan University Calculators &rarr;</Link>
           <Link href="/cgpa-calculator" className="text-amber-600 hover:underline">CGPA Calculator &rarr;</Link>

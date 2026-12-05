@@ -89,7 +89,7 @@ export default function Page() {
     },
     {
       question: "Do NUST and FAST publish a CGPA to percentage formula?",
-      answer: "In the regulations we reviewed for NUST (Academic Rules Regarding Students, PNEC copy, 2020) and FAST-NUCES (Academic Rules and Regulations), we did not find an official CGPA to percentage conversion formula. NUST evaluates coursework using relative grading according to the distribution gap method, while FAST computes Semester and Cumulative GPAs on a continuous 0.00 to 4.00 scale. Students who require an official percentage equivalence should contact their university's examination branch."
+      answer: "In the Fall 2026 NUST Student Handbooks and FAST-NUCES Academic Rules and Regulations we reviewed, neither university publishes an official CGPA to percentage conversion formula. NUST evaluates most coursework using relative grading on a 1.00 to 4.00 scale (with SADA using an absolute scale), while FAST computes Semester and Cumulative GPAs on a continuous 0.00 to 4.00 scale. Students who require an official percentage equivalence should contact their university's examination branch."
     },
     {
       question: "Can I accurately convert my percentage back to CGPA?",
@@ -332,18 +332,18 @@ export default function Page() {
               <h3 className="text-lg font-bold text-slate-800">University-Specific Regulations</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs md:text-sm">
                 <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-1.5">
-                  <span className="font-bold text-slate-900 block">NUST (Relative Grading – PNEC copy, 2020)</span>
+                  <span className="font-bold text-slate-900 block">NUST (Relative Grading – Fall 2026 Handbooks)</span>
                   <p className="text-slate-600">
-                    Section 5 of the NUST Academic Rules Regarding Students (PNEC copy, 2020;{" "}
+                    Chapter 2 of the NUST Undergraduate Student Handbook (Fall 2026, 28 Oct 2026;{" "}
                     <a
-                      href="https://pnec.nust.edu.pk/wp-content/uploads/2020/06/NUST-Academic-Rules-Regarding-Students.pdf"
+                      href="https://nust.edu.pk/wp-content/uploads/2020/03/UG-Student-Handbook-2026-28.10.2026.pdf"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-amber-600 font-semibold hover:underline inline-flex items-center gap-0.5"
                     >
-                      pnec.nust.edu.pk <ExternalLink className="w-3 h-3" />
+                      nust.edu.pk <ExternalLink className="w-3 h-3" />
                     </a>
-                    ) specifies that GPA is worked out by awarding relative grading on a 4.00 scale according to the distribution gap method on the performance of a class. In the regulations we reviewed, we did not find a CGPA to percentage formula.
+                    ) specifies that GPA is worked out by relative grading on a 1.00 to 4.00 scale (SADA uses an absolute scale). Neither the UG nor PG 2026 handbook publishes a CGPA to percentage formula.
                   </p>
                   <Link href="/gpa-calculator/nust" className="text-amber-600 font-bold hover:underline inline-block pt-1">
                     NUST GPA Calculator &amp; Grading Scale &rarr;
@@ -643,11 +643,11 @@ export default function Page() {
                 ). Indicative percentage formula (CGPA × 9.5) for secondary education.
               </li>
               <li>
-                <strong>NUST Academic Rules Regarding Students (PNEC copy, 2020):</strong> National University of Sciences and Technology (
-                <a href="https://pnec.nust.edu.pk/wp-content/uploads/2020/06/NUST-Academic-Rules-Regarding-Students.pdf" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:underline">
-                  NUST PNEC Rules PDF
+                <strong>NUST Student Handbooks (Fall 2026 entry, 28 Oct 2026):</strong> National University of Sciences and Technology (
+                <a href="https://nust.edu.pk/wp-content/uploads/2020/03/UG-Student-Handbook-2026-28.10.2026.pdf" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:underline">
+                  UG Handbook PDF
                 </a>
-                ). Relative grading policy (distribution gap method).
+                ). Relative grading policy (1.00–4.00 scale).
               </li>
               <li>
                 <strong>FAST-NUCES Academic Rules and Regulations:</strong> National University of Computer and Emerging Sciences (

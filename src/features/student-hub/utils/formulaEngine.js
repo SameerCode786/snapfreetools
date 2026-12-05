@@ -1,7 +1,7 @@
 /**
  * Shared mathematical engines for the Student Calculator Hub
  */
-import { GRADE_SCALES } from "../shared/constants/gradeScales";
+import { GRADE_SCALES } from "../shared/constants/gradeScales.js";
 
 // Calculate GPA/SGPA based on courses and a selected grade scale
 export function calculateGPA(courses, scale = "standard-4", customScaleObj = null) {
