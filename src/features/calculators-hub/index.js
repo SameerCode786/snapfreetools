@@ -139,7 +139,7 @@ export default function CalculatorsHubFeature({ faqs }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {[
               { name: "FAST GPA Calculator & Scale", href: "/gpa-calculator/fast", desc: "BS & BBA 4.00 grading scale and SGPA/CGPA calculator." },
-              { name: "NUST GPA Calculator & Scale", href: "/gpa-calculator/nust", desc: "4.00 grading scale (PNEC copy, 2020) and GPA calculator." },
+              { name: "NUST GPA Calculator & Scale", href: "/gpa-calculator/nust", desc: "4.00 grading scale (Fall 2026 Handbooks) and GPA calculator." },
               { name: "UET GPA Calculator & Scale", href: "/gpa-calculator/uet", desc: "UET Lahore 4.00 grading scale and SGPA/CGPA calculator." },
               { name: "COMSATS GPA Calculator", href: "/gpa-calculator/comsats", desc: "Calculate semester GPA for COMSATS on a 4.00 scale." },
               { name: "LUMS GPA Calculator", href: "/gpa-calculator/lums", desc: "Undergraduate 4.00 letter-grade GPA calculator." },

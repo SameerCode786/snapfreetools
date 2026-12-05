@@ -1033,7 +1033,7 @@ export const ALL_TOOLS = [
     group: "University GPA",
     category: "Education",
     subcategory: "University GPA",
-    description: "Calculate NUST SGPA and CGPA using the 4.00 grading scale (PNEC copy, 2020).",
+    description: "Calculate NUST SGPA and CGPA using the 4.00 grading scale (Fall 2026 Handbooks).",
     icon: "GraduationCap",
     featured: false,
     popular: false,
