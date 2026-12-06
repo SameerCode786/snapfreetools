@@ -8,28 +8,45 @@ import { US_GPA_ROUNDING_NOTE, calculateUcGpa } from "../utils/usGpaEngine";
 const UC_GRADES = ["A", "B", "C", "D", "F"];
 
 const INITIAL_UC_COURSES = [
-  { id: "1", name: "AP English Lang (Sem 1)", grade: "A", gradeLevel: "11", isHonors: true },
-  { id: "2", name: "AP Calculus AB (Sem 1)", grade: "B", gradeLevel: "11", isHonors: true },
-  { id: "3", name: "World History (Sem 1)", grade: "A", gradeLevel: "10", isHonors: false },
+  { id: "1", name: "", grade: "", gradeLevel: "10", isHonors: false },
+];
+
+const SAMPLE_UC_COURSES = [
+  ...Array.from({ length: 5 }, (_, i) => ({ id: `s10-${i}`, name: `10th Honors ${i + 1}`, grade: "A", gradeLevel: "10", isHonors: true })),
+  ...Array.from({ length: 5 }, (_, i) => ({ id: `s11-${i}`, name: `11th Regular ${i + 1}`, grade: "B", gradeLevel: "11", isHonors: false })),
 ];
 
 export default function UcGpaCalculator({ seoContent = null }) {
   const [courses, setCourses] = useState(INITIAL_UC_COURSES);
+  const [isSample, setIsSample] = useState(false);
   const result = calculateUcGpa(courses);
 
   const addCourse = () => {
+    setIsSample(false);
     setCourses((prev) => [
       ...prev,
-      { id: String(Date.now() + Math.random()), name: "", grade: "A", gradeLevel: "11", isHonors: false },
+      { id: String(Date.now() + Math.random()), name: "", grade: "", gradeLevel: "11", isHonors: false },
     ]);
   };
 
   const removeCourse = (id) => {
+    setIsSample(false);
     if (courses.length > 1) setCourses((prev) => prev.filter((c) => c.id !== id));
   };
 
   const updateCourse = (id, field, value) => {
+    setIsSample(false);
     setCourses((prev) => prev.map((c) => (c.id === id ? { ...c, [field]: value } : c)));
+  };
+
+  const loadSample = () => {
+    setCourses(SAMPLE_UC_COURSES);
+    setIsSample(true);
+  };
+
+  const resetAll = () => {
+    setCourses(INITIAL_UC_COURSES);
+    setIsSample(false);
   };
 
   return (
@@ -58,13 +75,22 @@ export default function UcGpaCalculator({ seoContent = null }) {
           <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">
             A–G Semester Courses (Summer after 9th – Summer after 11th)
           </span>
-          <button
-            type="button"
-            onClick={() => setCourses([{ id: "1", name: "", grade: "A", gradeLevel: "10", isHonors: false }])}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
-          >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={loadSample}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs rounded-xl transition-colors"
+            >
+              Load sample
+            </button>
+            <button
+              type="button"
+              onClick={resetAll}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" /> Reset
+            </button>
+          </div>
         </div>
 
         <div className="space-y-3">
@@ -86,6 +112,7 @@ export default function UcGpaCalculator({ seoContent = null }) {
                   onChange={(e) => updateCourse(c.id, "grade", e.target.value)}
                   className="w-full bg-white md:bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800"
                 >
+                  <option value="">Grade</option>
                   {UC_GRADES.map((g) => (
                     <option key={g} value={g}>{g}</option>
                   ))}
@@ -136,30 +163,43 @@ export default function UcGpaCalculator({ seoContent = null }) {
           <Plus className="w-4 h-4" /> Add Semester Course
         </button>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/70">
-            <div className="text-xs font-bold text-amber-800 uppercase">Weighted &amp; Capped</div>
-            <div className="text-3xl font-black text-slate-900 mt-1" data-testid="uc-capped">
-              {result.status === "ok" ? result.weightedCapped : "—"}
-            </div>
-            <div className="text-xs text-slate-500 mt-1">
-              {result.cappedHonorsPointsUsed} of 8 max honors pts used
+        {result.status === "ok" ? (
+          <div className="space-y-3 pt-4 border-t border-slate-100">
+            {isSample && (
+              <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                Sample result
+              </div>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/70">
+                <div className="text-xs font-bold text-amber-800 uppercase">Weighted &amp; Capped</div>
+                <div className="text-3xl font-black text-slate-900 mt-1" data-testid="uc-capped">
+                  {result.weightedCapped}
+                </div>
+                <div className="text-xs text-slate-500 mt-1">
+                  {result.cappedHonorsPointsUsed} of 8 max honors pts used
+                </div>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div className="text-xs font-bold text-slate-500 uppercase">Unweighted UC GPA</div>
+                <div className="text-3xl font-black text-slate-900 mt-1" data-testid="uc-unweighted">
+                  {result.unweighted}
+                </div>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div className="text-xs font-bold text-slate-500 uppercase">Fully Weighted</div>
+                <div className="text-3xl font-black text-slate-900 mt-1" data-testid="uc-fully-weighted">
+                  {result.fullyWeighted}
+                </div>
+              </div>
             </div>
           </div>
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <div className="text-xs font-bold text-slate-500 uppercase">Unweighted UC GPA</div>
-            <div className="text-3xl font-black text-slate-900 mt-1" data-testid="uc-unweighted">
-              {result.status === "ok" ? result.unweighted : "—"}
-            </div>
+        ) : (
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-500">
+            Enter your grades to see your UC GPA.
           </div>
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <div className="text-xs font-bold text-slate-500 uppercase">Fully Weighted</div>
-            <div className="text-3xl font-black text-slate-900 mt-1" data-testid="uc-fully-weighted">
-              {result.status === "ok" ? result.fullyWeighted : "—"}
-            </div>
-          </div>
-        </div>
-        <p className="text-xs text-slate-500">{US_GPA_ROUNDING_NOTE}</p>
+        )}
+        <p className="text-xs text-slate-500">{US_GPA_ROUNDING_NOTE} Honors checkbox follows California resident rules (non-residents: check only for AP or IB).</p>
       </section>
 
       {seoContent}

@@ -13,9 +13,13 @@ import {
 const GRADES = Object.keys(COLLEGE_BOARD_UNWEIGHTED_SCALE);
 
 const INITIAL_COURSES = [
-  { id: "1", name: "AP Calculus AB", grade: "A", level: "ap_ib", credits: "1" },
-  { id: "2", name: "Honors English", grade: "B", level: "honors", credits: "1" },
-  { id: "3", name: "US History", grade: "C", level: "regular", credits: "1" },
+  { id: "1", name: "", grade: "", level: "regular", credits: "" },
+];
+
+const SAMPLE_COURSES = [
+  { id: "s1", name: "AP Calculus AB", grade: "A", level: "ap_ib", credits: "1" },
+  { id: "s2", name: "Honors English", grade: "B", level: "honors", credits: "1" },
+  { id: "s3", name: "US History", grade: "C", level: "regular", credits: "1" },
 ];
 
 export default function HighSchoolGpaCalculator({ seoContent = null }) {
@@ -23,6 +27,7 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
   const [customHonors, setCustomHonors] = useState("0.5");
   const [customApIb, setCustomApIb] = useState("1.0");
   const [courses, setCourses] = useState(INITIAL_COURSES);
+  const [isSample, setIsSample] = useState(false);
 
   const weights =
     presetId === "custom"
@@ -32,18 +37,32 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
   const result = calculateHighSchoolGpa(courses, weights);
 
   const addCourse = () => {
+    setIsSample(false);
     setCourses((prev) => [
       ...prev,
-      { id: String(Date.now() + Math.random()), name: "", grade: "A", level: "regular", credits: "1" },
+      { id: String(Date.now() + Math.random()), name: "", grade: "", level: "regular", credits: "" },
     ]);
   };
 
   const removeCourse = (id) => {
+    setIsSample(false);
     if (courses.length > 1) setCourses((prev) => prev.filter((c) => c.id !== id));
   };
 
   const updateCourse = (id, field, value) => {
+    setIsSample(false);
     setCourses((prev) => prev.map((c) => (c.id === id ? { ...c, [field]: value } : c)));
+  };
+
+  const loadSample = () => {
+    setPresetId("standard_05_10");
+    setCourses(SAMPLE_COURSES);
+    setIsSample(true);
+  };
+
+  const resetAll = () => {
+    setCourses(INITIAL_COURSES);
+    setIsSample(false);
   };
 
   return (
@@ -122,13 +141,22 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
             </div>
           )}
 
-          <button
-            type="button"
-            onClick={() => setCourses([{ id: "1", name: "", grade: "A", level: "regular", credits: "1" }])}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors self-start sm:self-auto"
-          >
-            <RotateCcw className="w-3.5 h-3.5" /> Reset
-          </button>
+          <div className="flex items-center gap-2 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={loadSample}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-amber-50 hover:bg-amber-100 text-amber-800 font-bold text-xs rounded-xl transition-colors"
+            >
+              Load sample
+            </button>
+            <button
+              type="button"
+              onClick={resetAll}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors"
+            >
+              <RotateCcw className="w-3.5 h-3.5" /> Reset
+            </button>
+          </div>
         </div>
 
         <div className="space-y-3">
@@ -150,6 +178,7 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
                   onChange={(e) => updateCourse(c.id, "grade", e.target.value)}
                   className="w-full bg-white md:bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800"
                 >
+                  <option value="">Grade</option>
                   {GRADES.map((g) => (
                     <option key={g} value={g}>{g}</option>
                   ))}
@@ -200,26 +229,39 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
           <Plus className="w-4 h-4" /> Add Course
         </button>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
-          <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/70">
-            <div className="text-xs font-bold text-amber-800 uppercase">Weighted GPA</div>
-            <div className="text-3xl font-black text-slate-900 mt-1" data-testid="hs-weighted">
-              {result.status === "ok" ? result.weighted : "—"}
+        {result.status === "ok" ? (
+          <div className="space-y-3 pt-4 border-t border-slate-100">
+            {isSample && (
+              <div className="inline-flex items-center px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">
+                Sample result
+              </div>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/70">
+                <div className="text-xs font-bold text-amber-800 uppercase">Weighted GPA</div>
+                <div className="text-3xl font-black text-slate-900 mt-1" data-testid="hs-weighted">
+                  {result.weighted}
+                </div>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div className="text-xs font-bold text-slate-500 uppercase">Unweighted GPA (4.0)</div>
+                <div className="text-3xl font-black text-slate-900 mt-1" data-testid="hs-unweighted">
+                  {result.unweighted}
+                </div>
+              </div>
+              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                <div className="text-xs font-bold text-slate-500 uppercase">Total Credits</div>
+                <div className="text-3xl font-black text-slate-900 mt-1">
+                  {result.totalCredits}
+                </div>
+              </div>
             </div>
           </div>
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <div className="text-xs font-bold text-slate-500 uppercase">Unweighted GPA (4.0)</div>
-            <div className="text-3xl font-black text-slate-900 mt-1" data-testid="hs-unweighted">
-              {result.status === "ok" ? result.unweighted : "—"}
-            </div>
+        ) : (
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-500">
+            Enter your grades to see your GPA.
           </div>
-          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200">
-            <div className="text-xs font-bold text-slate-500 uppercase">Total Credits</div>
-            <div className="text-3xl font-black text-slate-900 mt-1">
-              {result.status === "ok" ? result.totalCredits : "0"}
-            </div>
-          </div>
-        </div>
+        )}
         <p className="text-xs text-slate-500">{US_GPA_ROUNDING_NOTE}</p>
       </section>
 
