@@ -15,7 +15,7 @@ export function HighSchoolSeoContent() {
 
       <section className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <h2 className="text-xl font-extrabold text-slate-900">Weighted vs. Unweighted 4.0 Scale</h2>
+          <h2 className="text-xl font-extrabold text-slate-900">Weighted vs. Unweighted 4.0 Scale (Common preset +0.5 / +1.0)</h2>
           <span className="text-xs text-slate-400 font-medium">Last verified: December 2026</span>
         </div>
         <p className="text-sm text-slate-600">
