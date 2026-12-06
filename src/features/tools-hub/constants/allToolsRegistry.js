@@ -1077,6 +1077,23 @@ export const ALL_TOOLS = [
     tags: ["us gpa", "uc gpa", "capped gpa"]
   },
   {
+    id: "us-cumulative-gpa-calculator",
+    name: "US Cumulative & Target GPA Calculator",
+    slug: "us-gpa/cumulative-gpa-calculator",
+    ecosystem: "search_only",
+    group: "US GPA",
+    category: "Education",
+    subcategory: "US GPA",
+    description: "Combine prior GPA and credits with new semester courses on the US 4.0 scale, or plan your target GPA.",
+    icon: "GraduationCap",
+    featured: false,
+    popular: false,
+    status: "live",
+    future: false,
+    keywords: "us cumulative gpa calculator, target gpa calculator, combine prior gpa",
+    tags: ["us gpa", "cumulative gpa", "target gpa"]
+  },
+  {
     id: "comsats-gpa-calculator",
     name: "COMSATS GPA Calculator",
     slug: "gpa-calculator/comsats",

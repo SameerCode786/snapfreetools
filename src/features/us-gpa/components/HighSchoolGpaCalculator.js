@@ -26,6 +26,10 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
   const [presetId, setPresetId] = useState("standard_05_10");
   const [customHonors, setCustomHonors] = useState("0.5");
   const [customApIb, setCustomApIb] = useState("1.0");
+  const [noCredits, setNoCredits] = useState(false);
+  const [inputMode, setInputMode] = useState("letter");
+  const [priorGpa, setPriorGpa] = useState("");
+  const [priorCredits, setPriorCredits] = useState("");
   const [courses, setCourses] = useState(INITIAL_COURSES);
   const [isSample, setIsSample] = useState(false);
 
@@ -34,7 +38,12 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
       ? { honorsBump: parseFloat(customHonors) || 0, apIbBump: parseFloat(customApIb) || 0 }
       : HIGH_SCHOOL_WEIGHTING_PRESETS[presetId];
 
-  const result = calculateHighSchoolGpa(courses, weights);
+  const result = calculateHighSchoolGpa(courses, weights, {
+    noCredits,
+    inputMode,
+    priorGpa,
+    priorCredits,
+  });
 
   const addCourse = () => {
     setIsSample(false);
@@ -56,11 +65,19 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
 
   const loadSample = () => {
     setPresetId("standard_05_10");
+    setNoCredits(false);
+    setInputMode("letter");
+    setPriorGpa("");
+    setPriorCredits("");
     setCourses(SAMPLE_COURSES);
     setIsSample(true);
   };
 
   const resetAll = () => {
+    setNoCredits(false);
+    setInputMode("letter");
+    setPriorGpa("");
+    setPriorCredits("");
     setCourses(INITIAL_COURSES);
     setIsSample(false);
   };
@@ -159,6 +176,68 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center gap-4 pt-1 border-t border-slate-100">
+          <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={noCredits}
+              onChange={(e) => { setIsSample(false); setNoCredits(e.target.checked); }}
+              className="w-4 h-4 accent-amber-500"
+            />
+            No credits (equal weight)
+          </label>
+          <div className="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-bold">
+            <button
+              type="button"
+              onClick={() => { setIsSample(false); setInputMode("letter"); }}
+              className={`px-3 py-1.5 rounded-lg transition-colors ${inputMode === "letter" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600"}`}
+            >
+              Letter Grades
+            </button>
+            <button
+              type="button"
+              onClick={() => { setIsSample(false); setInputMode("percentage"); }}
+              className={`px-3 py-1.5 rounded-lg transition-colors ${inputMode === "percentage" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600"}`}
+            >
+              Percentage (90/80/70/60)
+            </button>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-2xl">
+          <div>
+            <label htmlFor="hs-prior-gpa" className="block text-[11px] font-bold text-slate-500 uppercase">
+              Current / Prior GPA (optional)
+            </label>
+            <input
+              id="hs-prior-gpa"
+              type="number"
+              step="0.01"
+              min="0"
+              max="5"
+              placeholder="e.g. 3.40"
+              value={priorGpa}
+              onChange={(e) => { setIsSample(false); setPriorGpa(e.target.value); }}
+              className="mt-1 w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold"
+            />
+          </div>
+          <div>
+            <label htmlFor="hs-prior-credits" className="block text-[11px] font-bold text-slate-500 uppercase">
+              Prior Credits Completed (optional)
+            </label>
+            <input
+              id="hs-prior-credits"
+              type="number"
+              step="0.5"
+              min="0"
+              placeholder="e.g. 12"
+              value={priorCredits}
+              onChange={(e) => { setIsSample(false); setPriorCredits(e.target.value); }}
+              className="mt-1 w-full bg-white border border-slate-200 rounded-xl px-3 py-2 text-sm font-semibold"
+            />
+          </div>
+        </div>
+
         <div className="space-y-3">
           {courses.map((c) => (
             <div key={c.id} className="grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-slate-50 md:bg-transparent p-3.5 md:p-0 rounded-2xl">
@@ -172,17 +251,30 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
                 />
               </div>
               <div className="md:col-span-2">
-                <select
-                  aria-label="Grade"
-                  value={c.grade}
-                  onChange={(e) => updateCourse(c.id, "grade", e.target.value)}
-                  className="w-full bg-white md:bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800"
-                >
-                  <option value="">Grade</option>
-                  {GRADES.map((g) => (
-                    <option key={g} value={g}>{g}</option>
-                  ))}
-                </select>
+                {inputMode === "percentage" ? (
+                  <input
+                    aria-label="Percentage"
+                    type="number"
+                    min="0"
+                    max="100"
+                    placeholder="%"
+                    value={c.percentage ?? ""}
+                    onChange={(e) => updateCourse(c.id, "percentage", e.target.value)}
+                    className="w-full bg-white md:bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800"
+                  />
+                ) : (
+                  <select
+                    aria-label="Grade"
+                    value={c.grade}
+                    onChange={(e) => updateCourse(c.id, "grade", e.target.value)}
+                    className="w-full bg-white md:bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800"
+                  >
+                    <option value="">Grade</option>
+                    {GRADES.map((g) => (
+                      <option key={g} value={g}>{g}</option>
+                    ))}
+                  </select>
+                )}
               </div>
               <div className="md:col-span-3">
                 <select
@@ -196,17 +288,20 @@ export default function HighSchoolGpaCalculator({ seoContent = null }) {
                   <option value="ap_ib">AP / IB (+{weights.apIbBump})</option>
                 </select>
               </div>
-              <div className="md:col-span-1">
-                <input
-                  aria-label="Credits"
-                  type="number"
-                  step="0.5"
-                  min="0"
-                  value={c.credits}
-                  onChange={(e) => updateCourse(c.id, "credits", e.target.value)}
-                  className="w-full bg-white md:bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800"
-                />
-              </div>
+              {!noCredits && (
+                <div className="md:col-span-1">
+                  <input
+                    aria-label="Credits"
+                    type="number"
+                    step="0.5"
+                    min="0"
+                    placeholder="Cr"
+                    value={c.credits}
+                    onChange={(e) => updateCourse(c.id, "credits", e.target.value)}
+                    className="w-full bg-white md:bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-800"
+                  />
+                </div>
+              )}
               <div className="md:col-span-1 flex justify-end">
                 <button
                   type="button"

@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { COLLEGE_BOARD_UNWEIGHTED_SCALE } from "../utils/usGpaEngine";
+import { COLLEGE_BOARD_FIVE_GRADE_SCALE, COLLEGE_BOARD_UNWEIGHTED_SCALE } from "../utils/usGpaEngine";
 
 export function HighSchoolSeoContent() {
+  const cbRows = Object.entries(COLLEGE_BOARD_FIVE_GRADE_SCALE);
   const rows = Object.entries(COLLEGE_BOARD_UNWEIGHTED_SCALE);
 
   return (
@@ -15,11 +16,10 @@ export function HighSchoolSeoContent() {
 
       <section className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-          <h2 className="text-xl font-extrabold text-slate-900">Weighted vs. Unweighted 4.0 Scale (Common preset +0.5 / +1.0)</h2>
+          <h2 className="text-xl font-extrabold text-slate-900">College Board 5-Grade Unweighted Scale</h2>
           <span className="text-xs text-slate-400 font-medium">Last verified: December 2026</span>
         </div>
         <p className="text-sm text-slate-600">
-          The unweighted 4.0 grade-point mapping below follows{" "}
           <a
             href="https://bigfuture.collegeboard.org/plan-for-college/get-started/how-to-calculate-gpa-4.0-scale"
             target="_blank"
@@ -27,8 +27,35 @@ export function HighSchoolSeoContent() {
             className="text-amber-700 font-semibold hover:underline"
           >
             College Board BigFuture (checked 6 December 2026)
-          </a>
-          . No single weighted scale is universal across US high schools; use the preset selector above to match your school&apos;s handbook.
+          </a>{" "}
+          publishes a 5-grade unweighted scale and notes: <em>&ldquo;Some schools don&rsquo;t use pluses and minuses, and others have different grade cutoffs.&rdquo;</em>
+        </p>
+        <div className="overflow-x-auto border border-slate-200 rounded-2xl">
+          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr className="bg-slate-50 border-b border-slate-200 font-bold text-slate-600 uppercase text-[11px]">
+                <th className="p-3">Letter Grade</th>
+                <th className="p-3">Percent Range</th>
+                <th className="p-3">GPA Points (4.0)</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 font-medium">
+              {cbRows.map(([grade, info]) => (
+                <tr key={grade}>
+                  <td className="p-3 font-bold text-slate-900">{grade}</td>
+                  <td className="p-3 font-mono">{info.range}%</td>
+                  <td className="p-3 font-mono">{info.points.toFixed(1)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
+        <h2 className="text-xl font-extrabold text-slate-900">Common Plus/Minus 4.0 Scale (Common preset +0.5 / +1.0)</h2>
+        <p className="text-sm text-slate-600">
+          Many US high schools use a plus/minus 4.0 scale (a common scale; schools vary — not attributed to College Board). Use the preset selector above to match your school&apos;s handbook.
         </p>
 
         <div className="overflow-x-auto border border-slate-200 rounded-2xl">

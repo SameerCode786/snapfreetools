@@ -19,6 +19,14 @@ const US_GPA_TOOLS = [
     cta: "Open UC GPA",
   },
   {
+    title: "Cumulative & Target GPA",
+    href: "/us-gpa/cumulative-gpa-calculator",
+    badge: "US 4.0 Scale",
+    description:
+      "Combine your prior cumulative GPA and credits with new semester courses, or calculate the required GPA to reach your target GPA.",
+    cta: "Open Cumulative GPA",
+  },
+  {
     title: "General 4.0 GPA Calculator",
     href: "/gpa-calculator",
     badge: "Quick Semester GPA",

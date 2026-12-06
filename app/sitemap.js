@@ -75,6 +75,7 @@ export default async function sitemap() {
     "/us-gpa": "2026-12-06",
     "/us-gpa/high-school-gpa-calculator": "2026-12-06",
     "/us-gpa/uc-gpa-calculator": "2026-12-06",
+    "/us-gpa/cumulative-gpa-calculator": "2026-12-06",
   };
 
   const sitemapEntries = [
