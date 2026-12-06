@@ -19,6 +19,7 @@ export default async function sitemap() {
     "/contact",
     "/calculators",
     "/nust",
+    "/us-gpa",
     "/pdf-tools",
     "/blog",
     ...toolRoutes
@@ -71,6 +72,9 @@ export default async function sitemap() {
     "/nust/aggregate-calculator": "2026-12-03",
     "/nust/ibcc-equivalence-calculator": "2026-12-04",
     "/gpa-calculator/nust": "2026-12-05",
+    "/us-gpa": "2026-12-06",
+    "/us-gpa/high-school-gpa-calculator": "2026-12-06",
+    "/us-gpa/uc-gpa-calculator": "2026-12-06",
   };
 
   const sitemapEntries = [
