@@ -74,6 +74,13 @@ test("6. UC GPA no-round-up rule: 38/9 = 4.2222... displays 4.22 (and 3.999... d
   const res = calculateUcGpa(courses);
   assert.equal(res.weightedCapped, "4.22");
   assert.equal(res.fullyWeighted, "4.22");
+
+  // 27/7 = 3.857142... -> must display 3.85, not 3.86
+  const courses27 = [
+    ...Array.from({ length: 6 }, () => ({ grade: "A", gradeLevel: "10", isHonors: false })), // 24
+    { grade: "B", gradeLevel: "11", isHonors: false }, // +3 = 27 / 7 = 3.857142...
+  ];
+  assert.equal(calculateUcGpa(courses27).unweighted, "3.85");
 });
 
 test("7. High School: percentage mode (90/80/70/60) and no-credits mode", () => {
