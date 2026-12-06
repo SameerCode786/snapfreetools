@@ -52,6 +52,7 @@ export default function CalculatorLayout({
     { title: "What is a Good GPA?", href: "/what-is-a-good-gpa", desc: "Honors benchmarks, graduate admissions & cutoffs." },
     { title: "Credit Hour Calculator", href: "/credit-hour-calculator", desc: "Sum semester credits and track degree progress." },
     { title: "HEC Pakistan Scale", href: "/gpa-calculator/pakistan", desc: "Higher Education Commission standard 4.0 calculator." },
+    { title: "US GPA Calculators", href: "/us-gpa", desc: "High school weighted/unweighted & UC GPA." },
   ];
 
   const isAcademic = [

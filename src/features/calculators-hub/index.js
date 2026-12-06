@@ -144,6 +144,7 @@ export default function CalculatorsHubFeature({ faqs }) {
               { name: "COMSATS GPA Calculator", href: "/gpa-calculator/comsats", desc: "Calculate semester GPA for COMSATS on a 4.00 scale." },
               { name: "LUMS GPA Calculator", href: "/gpa-calculator/lums", desc: "Undergraduate 4.00 letter-grade GPA calculator." },
               { name: "GPA Calculator Pakistan", href: "/gpa-calculator/pakistan", desc: "HEC Pakistan 4.00 scale and university selector hub." },
+              { name: "US GPA Calculators", href: "/us-gpa", desc: "High school weighted/unweighted & UC GPA calculators." },
               { name: "CGPA to Percentage Formula", href: "/cgpa-to-percentage-formula", desc: "4.0 & 10.0 scale conversion formulas and HEC guidelines." },
               { name: "NUST Aggregate Calculator", href: "/nust/aggregate-calculator", desc: "75% NET, 15% HSSC, 10% SSC (or 25% O-Level IBCC) aggregate & target NET planner." },
               { name: "FAST Merit Calculator", href: "/merit-calculator/fast", desc: "FAST 2026 Computing & Business and Engineering aggregates." },
