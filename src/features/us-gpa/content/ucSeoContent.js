@@ -37,8 +37,8 @@ export function UcSeoContent() {
                 <td className="p-3">Max 8 semesters (+1 each) across 10th &amp; 11th; max 4 from 10th grade; D or F earns no extra point</td>
               </tr>
               <tr>
-                <td className="p-3 font-bold text-slate-900">Minimum Eligibility</td>
-                <td className="p-3">3.00 GPA for California residents; 3.40 GPA for non-residents</td>
+                <td className="p-3 font-bold text-slate-900">Minimum Eligibility &amp; Rounding</td>
+                <td className="p-3">3.00 GPA for California residents; 3.40 GPA for non-residents. UC states: &ldquo;Do not round up or down.&rdquo; (displayed to 2 decimals without rounding up).</td>
               </tr>
             </tbody>
           </table>

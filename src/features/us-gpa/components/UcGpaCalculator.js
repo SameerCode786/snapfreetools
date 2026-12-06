@@ -199,7 +199,9 @@ export default function UcGpaCalculator({ seoContent = null }) {
             Enter your grades to see your UC GPA.
           </div>
         )}
-        <p className="text-xs text-slate-500">{US_GPA_ROUNDING_NOTE} Honors checkbox follows California resident rules (non-residents: check only for AP or IB).</p>
+        <p className="text-xs text-slate-500">
+          Display rule: Shown to 2 decimal places without rounding up (per UC&apos;s &ldquo;Do not round up or down.&rdquo; rule). Honors checkbox follows California resident rules (non-residents: check only for AP or IB).
+        </p>
       </section>
 
       {seoContent}

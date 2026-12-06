@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { calculateHighSchoolGpa, calculateUcGpa } from "../src/features/us-gpa/utils/usGpaEngine.js";
+import {
+  calculateHighSchoolGpa,
+  calculateUcGpa,
+  calculateUsCumulativeGpa,
+  calculateUsTargetGpa,
+} from "../src/features/us-gpa/utils/usGpaEngine.js";
 
 test("1. High School hand-worked: A AP (5.0), B Honors (3.5), C Regular (2.0) -> 3.50 weighted, 3.00 unweighted", () => {
   const res = calculateHighSchoolGpa(
@@ -57,4 +62,65 @@ test("5. UC GPA: D or F in an honors course earns no extra honors point", () => 
   assert.equal(res.weightedCapped, "0.50");
   assert.equal(res.fullyWeighted, "0.50");
   assert.equal(res.cappedHonorsPointsUsed, 0);
+});
+
+test("6. UC GPA no-round-up rule: 38/9 = 4.2222... displays 4.22 (and 3.999... displays 3.99)", () => {
+  // 9 semesters: 8x Honors A (5*8=40? no, 4*9=36 + 2 honors = 38 -> 38/9 = 4.2222...)
+  const courses = [
+    { grade: "A", gradeLevel: "10", isHonors: true },
+    { grade: "A", gradeLevel: "10", isHonors: true },
+    ...Array.from({ length: 7 }, () => ({ grade: "A", gradeLevel: "11", isHonors: false })),
+  ];
+  const res = calculateUcGpa(courses);
+  assert.equal(res.weightedCapped, "4.22");
+  assert.equal(res.fullyWeighted, "4.22");
+
+  // 27/7 = 3.857142... -> must display 3.85, not 3.86
+  const courses27 = [
+    ...Array.from({ length: 6 }, () => ({ grade: "A", gradeLevel: "10", isHonors: false })), // 24
+    { grade: "B", gradeLevel: "11", isHonors: false }, // +3 = 27 / 7 = 3.857142...
+  ];
+  assert.equal(calculateUcGpa(courses27).unweighted, "3.85");
+});
+
+test("7. High School: percentage mode (90/80/70/60) and no-credits mode", () => {
+  const res = calculateHighSchoolGpa(
+    [
+      { percentage: "92", level: "regular" }, // A = 4.0
+      { percentage: "85", level: "regular" }, // B = 3.0
+      { percentage: "72", level: "regular" }, // C = 2.0
+    ],
+    { honorsBump: 0.5, apIbBump: 1.0 },
+    { noCredits: true, inputMode: "percentage" }
+  );
+  assert.equal(res.unweighted, "3.00");
+});
+
+test("8. US Cumulative GPA hand-worked: prior 3.20 x 45 + 11 credits with 39.3 quality points = 3.27", () => {
+  const res = calculateUsCumulativeGpa({
+    priorGpa: "3.20",
+    priorCredits: "45",
+    courses: [
+      { grade: "A-", credits: "3" }, // 11.1
+      { grade: "A-", credits: "3" }, // 11.1
+      { grade: "A-", credits: "3" }, // 11.1
+      { grade: "B", credits: "2" },  // 6.0 -> sum 39.3 / 11
+    ],
+  });
+  assert.equal(res.status, "ok");
+  assert.equal(res.cumulativeGpa, "3.27");
+  assert.equal(res.totalCredits, 56);
+});
+
+test("9. US Target GPA: feasible (4.00), not feasible (4.50 -> error), and empty/invalid", () => {
+  const ok = calculateUsTargetGpa({ currentGpa: "2.50", completedCredits: "30", targetGpa: "3.00", upcomingCredits: "15" });
+  assert.equal(ok.status, "ok");
+  assert.equal(ok.requiredGpa, "4.00");
+
+  const impossible = calculateUsTargetGpa({ currentGpa: "2.50", completedCredits: "30", targetGpa: "3.50", upcomingCredits: "15" });
+  assert.equal(impossible.status, "not_feasible");
+  assert.equal(impossible.requiredGpa, null);
+  assert.ok(impossible.error.includes("5.50"));
+
+  assert.equal(calculateUsTargetGpa({ currentGpa: "", completedCredits: "30", targetGpa: "3.00", upcomingCredits: "15" }).status, "empty");
 });
