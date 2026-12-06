@@ -57,7 +57,7 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-16 items-center w-full">
             {/* Left: Brand Logo */}
-            <div className="flex-shrink-0 md:flex-1 flex items-center justify-start">
+            <div className="flex-shrink-0 lg:flex-1 flex items-center justify-start">
               <Link
                 href="/"
                 className="flex items-center group outline-none focus-visible:ring-2 focus-visible:ring-amber-500/20 rounded-xl p-1"
@@ -67,7 +67,7 @@ export default function Header() {
             </div>
 
             {/* Center: Primary Desktop Navigation */}
-            <div className="hidden md:flex flex-none justify-center items-center gap-7 h-full">
+            <div className="hidden lg:flex flex-none justify-center items-center gap-4 xl:gap-7 h-full whitespace-nowrap">
               {navLinks.map((link) => (
                 <Link
                   key={link.path}
@@ -185,30 +185,30 @@ export default function Header() {
             </div>
 
             {/* Right: Actions Cluster (Search & Get Started) */}
-            <div className="hidden md:flex items-center justify-end md:flex-1 gap-3">
+            <div className="hidden lg:flex items-center justify-end lg:flex-1 gap-2.5 xl:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => setIsSearchOpen(true)}
                 aria-label="Search tools (Press Cmd+K or Ctrl+K)"
-                className="flex items-center gap-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 py-2 px-3.5 rounded-full text-xs font-semibold transition-all outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer"
+                className="flex items-center gap-2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-800 py-2 px-3 xl:px-3.5 rounded-full text-xs font-semibold transition-all outline-none focus-visible:ring-2 focus-visible:ring-amber-500 cursor-pointer whitespace-nowrap shrink-0"
               >
-                <Search size={15} className="text-amber-500" />
+                <Search size={15} className="text-amber-500 shrink-0" />
                 <span>Search...</span>
-                <span className="text-[9px] font-black text-slate-400 bg-white border border-slate-200 px-1.5 py-0.5 rounded-md uppercase">
+                <span className="hidden xl:inline text-[9px] font-black text-slate-400 bg-white border border-slate-200 px-1.5 py-0.5 rounded-md uppercase">
                   ⌘K
                 </span>
               </button>
 
               <Link
                 href="/tools"
-                className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-5 py-2.5 rounded-full text-xs font-extrabold transition-all shadow-md shadow-amber-500/10 outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 xl:px-5 py-2.5 rounded-full text-xs font-extrabold transition-all shadow-md shadow-amber-500/10 outline-none focus-visible:ring-2 focus-visible:ring-amber-500 whitespace-nowrap shrink-0"
               >
                 Get Started
               </Link>
             </div>
 
             {/* Mobile menu toggle button */}
-            <div className="md:hidden">
+            <div className="lg:hidden">
               <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
@@ -232,7 +232,7 @@ export default function Header() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-white border-b border-slate-100 overflow-hidden"
+              className="lg:hidden bg-white border-b border-slate-100 overflow-hidden"
             >
               <div className="px-4 pt-2 pb-6 space-y-2">
                 {/* Mobile Search Input Trigger */}
