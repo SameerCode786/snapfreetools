@@ -37,7 +37,7 @@ const UNIVERSITY_CONTENT = {
     title: "NUST GPA Calculator & Grading Scale | SnapFreeTools",
     h1: "NUST GPA Calculator",
     subheading: "Calculate your NUST semester and cumulative GPA using the 4.00 grade point scale (Fall 2026 Handbooks).",
-    description: "Calculate your NUST SGPA and CGPA using the 4.00 grading scale from the Fall 2026 Student Handbooks. Includes school CGPA minimums, probation rules, and FAQs.",
+    description: "Calculate NUST SGPA & CGPA on the 4.00 scale (Fall 2026 Handbooks). Includes 2.00/2.50/3.00/3.50 CGPA thresholds, probation rules, and FAQs.",
     faqs: [
       {
         question: "What grading scale does NUST use?",

@@ -66,10 +66,17 @@ export default async function sitemap() {
     "/accessibility"
   ];
 
+  const NUST_LAST_MODIFIED = {
+    "/nust": "2026-12-03",
+    "/nust/aggregate-calculator": "2026-12-03",
+    "/nust/ibcc-equivalence-calculator": "2026-12-04",
+    "/gpa-calculator/nust": "2026-12-05",
+  };
+
   const sitemapEntries = [
     ...coreRoutes.map(route => ({
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
+      lastModified: NUST_LAST_MODIFIED[route] ?? new Date(),
       changeFrequency: "weekly",
       priority: route === "" ? 1.0 : 0.8
     })),
@@ -81,7 +88,7 @@ export default async function sitemap() {
     })),
     ...universityCalculatorRoutes.map(route => ({
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
+      lastModified: NUST_LAST_MODIFIED[route] ?? new Date(),
       changeFrequency: "weekly",
       priority: 0.8
     })),
