@@ -6,7 +6,7 @@ import { ArrowRight, Calculator, CheckCircle2, AlertTriangle, BookOpen, External
 
 export function generateMetadata() {
   return {
-    title: "CGPA to Percentage Formula: 4.0 & 10.0 Scales Explained | SnapFreeTools",
+    title: "CGPA to Percentage Formula (4.0 & 10.0 Scales)",
     description: "Learn how to convert CGPA to percentage on 4.0 and 10.0 scales. Review proportional formulas, HEC guidelines, and university grading rules.",
     alternates: {
       canonical: "https://www.snapfreetools.com/cgpa-to-percentage-formula"

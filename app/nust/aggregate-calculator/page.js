@@ -4,7 +4,7 @@ import { NustAggregateSeoContent } from "@/features/nust/content/aggregateSeoCon
 const PAGE_URL = "https://www.snapfreetools.com/nust/aggregate-calculator";
 
 export const metadata = {
-  title: "NUST Aggregate Calculator – NET Merit Formula",
+  title: "NUST Aggregate Calculator 2026 – NET Merit Formula",
   description:
     "Calculate your NUST NET merit aggregate (75% NET, 15% HSSC, 10% SSC or 25% O-Level IBCC) and target NET score using official nust.edu.pk formulas.",
   keywords: [
