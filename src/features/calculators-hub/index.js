@@ -147,6 +147,7 @@ export default function CalculatorsHubFeature({ faqs }) {
               { name: "US GPA Calculators", href: "/us-gpa", desc: "High school weighted/unweighted & UC GPA calculators." },
               { name: "CGPA to Percentage Formula", href: "/cgpa-to-percentage-formula", desc: "4.0 & 10.0 scale conversion formulas and HEC guidelines." },
               { name: "NUST Aggregate Calculator", href: "/nust/aggregate-calculator", desc: "75% NET, 15% HSSC, 10% SSC (or 25% O-Level IBCC) aggregate & target NET planner." },
+              { name: "NUST IBCC Equivalence Calculator", href: "/nust/ibcc-equivalence-calculator", desc: "2021–2026 O & A Level IBCC equivalence percentage calculator." },
               { name: "FAST Merit Calculator", href: "/merit-calculator/fast", desc: "FAST 2026 Computing & Business and Engineering aggregates." },
               { name: "UET Merit Calculator", href: "/merit-calculator/uet", desc: "UET Spring 2027 ECAT Intermediate & O/A-Level aggregates." },
               { name: "COMSATS Merit Calculator (Estimate)", href: "/merit-calculator/comsats", desc: "Illustrative 50% NAT, 40% HSSC, 10% SSC aggregate estimate." }
