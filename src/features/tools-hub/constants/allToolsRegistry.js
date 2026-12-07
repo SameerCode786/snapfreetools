@@ -1230,6 +1230,38 @@ export const ALL_TOOLS = [
     tags: ["comsats merit", "comsats aggregate", "nts nat merit"]
   },
   {
+    id: "nust-hub",
+    name: "NUST Calculators Hub",
+    slug: "nust",
+    group: "Calculators",
+    category: "Education",
+    subcategory: "Academic & GPA",
+    description: "NUST Aggregate Calculator, IBCC Equivalence Calculator, and NUST 4.0 GPA Calculator.",
+    icon: "GraduationCap",
+    featured: false,
+    popular: true,
+    status: "live",
+    future: false,
+    keywords: "nust calculators, nust aggregate, nust ibcc equivalence, nust gpa",
+    tags: ["nust", "aggregate", "ibcc", "gpa"]
+  },
+  {
+    id: "us-gpa-hub",
+    name: "US GPA Calculators",
+    slug: "us-gpa",
+    group: "Calculators",
+    category: "Education",
+    subcategory: "Academic & GPA",
+    description: "US High School GPA (Weighted & Unweighted), UC GPA, and Cumulative & Target GPA calculators.",
+    icon: "GraduationCap",
+    featured: false,
+    popular: true,
+    status: "live",
+    future: false,
+    keywords: "us gpa calculator, high school gpa, uc gpa, cumulative gpa",
+    tags: ["us gpa", "high school", "uc gpa", "cumulative gpa"]
+  },
+  {
     id: "nust-aggregate-calculator",
     name: "NUST Aggregate Calculator",
     slug: "nust/aggregate-calculator",
