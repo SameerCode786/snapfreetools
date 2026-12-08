@@ -20,6 +20,7 @@ export default async function sitemap() {
     "/calculators",
     "/nust",
     "/us-gpa",
+    "/uk-grade",
     "/pdf-tools",
     "/blog",
     ...toolRoutes
@@ -76,6 +77,9 @@ export default async function sitemap() {
     "/us-gpa/high-school-gpa-calculator": "2026-12-06",
     "/us-gpa/uc-gpa-calculator": "2026-12-06",
     "/us-gpa/cumulative-gpa-calculator": "2026-12-06",
+    "/uk-grade": "2026-12-08",
+    "/uk-grade/ucas-points-calculator": "2026-12-08",
+    "/uk-grade/degree-classification-calculator": "2026-12-08",
   };
 
   const sitemapEntries = [
