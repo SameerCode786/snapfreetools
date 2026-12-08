@@ -121,6 +121,14 @@ export default function DegreeClassificationCalculator({ seoContent = null }) {
                 <div className="text-xl font-black text-slate-900 mt-2">{result.classification}</div>
               </div>
             </div>
+            {[70, 60, 50, 40].some((b) => {
+              const v = parseFloat(result.weightedAverage);
+              return v < b && v >= b - 1;
+            }) && (
+              <p className="text-xs font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
+                Close below a boundary: some universities may award the higher class under their borderline rules (not guaranteed — check your university&apos;s regulations).
+              </p>
+            )}
           </div>
         ) : (
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm font-medium text-slate-500">

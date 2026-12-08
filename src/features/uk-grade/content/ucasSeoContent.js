@@ -74,7 +74,7 @@ export function UcasSeoContent() {
         <p>
           <strong>Source &amp; Disclaimer (Last verified: December 2026):</strong>{" "}
           <a href="https://www.ucas.com/applying/before-you-apply/what-and-where-to-study/entry-requirements/calculate-your-ucas-tariff-points" target="_blank" rel="noopener noreferrer" className="text-amber-700 font-semibold hover:underline">
-            UCAS Tariff Points Calculator &amp; Tables (ucas.com)
+            UCAS Tariff Calculator (ucas.com)
           </a>
           . For BTEC, T-level, EPQ, or other Level 3 qualifications, use UCAS&apos;s own Tariff calculator. Totals are indicative only.
         </p>

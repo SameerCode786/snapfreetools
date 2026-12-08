@@ -56,11 +56,15 @@ export function DegreeSeoContent() {
 
       <section className="bg-slate-50 border border-slate-200 rounded-3xl p-6 space-y-3 text-xs sm:text-sm text-slate-600">
         <p>
-          <strong>Source &amp; Disclaimer (Last verified: December 2026):</strong> Sector-wide honours classification conventions are described by{" "}
-          <a href="https://www.qaa.ac.uk/" target="_blank" rel="noopener noreferrer" className="text-amber-700 font-semibold hover:underline">
-            QAA (Quality Assurance Agency for Higher Education)
-          </a>
-          . Each university&apos;s own regulations decide final degree classification.
+          <strong>Example University Rules &amp; Disclaimer (Last verified: December 2026):</strong> Each UK university sets its own degree classification rules. Examples include{" "}
+          <a href="https://www.bristol.ac.uk/academic-quality/degree-outcomes-statement/degree-classification-guide" target="_blank" rel="noopener noreferrer" className="text-amber-700 font-semibold hover:underline">
+            University of Bristol
+          </a>{" "}
+          (first year marks do not contribute; final mark reflects average attainment across subsequent years) and{" "}
+          <a href="https://warwick.ac.uk/services/aro/dar/quality/categories/examinations/conventions/ug20" target="_blank" rel="noopener noreferrer" className="text-amber-700 font-semibold hover:underline">
+            University of Warwick
+          </a>{" "}
+          (module marks combined into First, 2:1, 2:2, Third, Pass, or no degree, with departmental borderline criteria). When a result is close below a boundary (e.g., 69.69%), some universities may award the higher class under their borderline rules, though this is never guaranteed.
         </p>
         <div className="flex flex-wrap gap-4 font-semibold text-xs pt-2 border-t border-slate-200">
           <Link href="/uk-grade" className="text-amber-700 hover:underline">UK Grade Hub &rarr;</Link>
