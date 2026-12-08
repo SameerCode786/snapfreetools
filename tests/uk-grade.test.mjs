@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   calculateUcasPoints,
   calculateUkDegreeClassification,
+  isUkBorderlineMark,
 } from "../src/features/uk-grade/utils/ukGradeEngine.js";
 
 test("1. UCAS A*AA = 56 + 48 + 48 = 152", () => {
@@ -56,4 +57,11 @@ test("6. Empty and invalid inputs return empty status and no NaN", () => {
   assert.equal(calculateUcasPoints([{ subject: "X", level: "a_level", grade: "" }]).status, "empty");
   assert.equal(calculateUkDegreeClassification({ year2Mark: "", year3Mark: "72", y2Weight: 0.33, y3Weight: 0.67 }).status, "empty");
   assert.equal(calculateUkDegreeClassification({ year2Mark: "120", year3Mark: "72", y2Weight: 0.33, y3Weight: 0.67 }).status, "empty");
+});
+
+test("7. Borderline note: within 2 points below 70/60/50/40 (68.00 true, 67.99 false, 70.00 false)", () => {
+  assert.equal(isUkBorderlineMark("68.00"), true);
+  assert.equal(isUkBorderlineMark("69.69"), true);
+  assert.equal(isUkBorderlineMark("67.99"), false);
+  assert.equal(isUkBorderlineMark("70.00"), false);
 });

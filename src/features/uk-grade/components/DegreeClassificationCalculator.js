@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
-import { UK_YEAR_WEIGHT_PRESETS, calculateUkDegreeClassification } from "../utils/ukGradeEngine";
+import { UK_YEAR_WEIGHT_PRESETS, calculateUkDegreeClassification, isUkBorderlineMark } from "../utils/ukGradeEngine";
 
 export default function DegreeClassificationCalculator({ seoContent = null }) {
   const [presetId, setPresetId] = useState("w33_67");
@@ -121,10 +121,7 @@ export default function DegreeClassificationCalculator({ seoContent = null }) {
                 <div className="text-xl font-black text-slate-900 mt-2">{result.classification}</div>
               </div>
             </div>
-            {[70, 60, 50, 40].some((b) => {
-              const v = parseFloat(result.weightedAverage);
-              return v < b && v >= b - 1;
-            }) && (
+            {isUkBorderlineMark(result.weightedAverage) && (
               <p className="text-xs font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-xl p-3">
                 Close below a boundary: some universities may award the higher class under their borderline rules (not guaranteed — check your university&apos;s regulations).
               </p>

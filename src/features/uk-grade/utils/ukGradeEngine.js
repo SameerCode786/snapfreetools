@@ -73,6 +73,12 @@ export const UK_YEAR_WEIGHT_PRESETS = {
   custom: { id: "custom", label: "Custom Weighting", y2: 0.33, y3: 0.67 },
 };
 
+export function isUkBorderlineMark(weightedAverage) {
+  const v = parseFloat(weightedAverage);
+  if (isNaN(v)) return false;
+  return [70, 60, 50, 40].some((b) => v < b && v >= b - 2);
+}
+
 export function getCommonUkClassification(avg) {
   if (avg >= 70) return "First-Class Honours (1st)";
   if (avg >= 60) return "Upper Second-Class Honours (2:1)";
