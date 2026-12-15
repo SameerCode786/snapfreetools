@@ -72,9 +72,8 @@ export default function Header() {
                 <Link
                   key={link.path}
                   href={link.path}
-                  className={`text-sm font-medium transition-colors hover:text-amber-500 outline-none focus-visible:text-amber-500 rounded-md px-2 py-1 ${
-                    pathname === link.path ? "text-amber-500 font-semibold" : "text-slate-600"
-                  }`}
+                  className={`text-sm font-medium transition-colors hover:text-amber-500 outline-none focus-visible:text-amber-500 rounded-md px-2 py-1 ${pathname === link.path ? "text-amber-500 font-semibold" : "text-slate-600"
+                    }`}
                 >
                   {link.name}
                 </Link>
@@ -91,16 +90,15 @@ export default function Header() {
                   aria-expanded={activeMenu === "tools"}
                   aria-haspopup="true"
                   aria-controls="desktop-tools-mega-menu"
-                  className={`text-sm font-medium transition-colors hover:text-amber-500 flex items-center gap-1 h-full outline-none focus-visible:text-amber-500 rounded-md px-2 ${
-                    activeMenu === "tools" ||
-                    pathname === "/tools" ||
-                    pathname === "/calculators" ||
-                    pathname === "/pdf-tools" ||
-                    pathname.includes("calculator") ||
-                    pathname.includes("pdf")
+                  className={`text-sm font-medium transition-colors hover:text-amber-500 flex items-center gap-1 h-full outline-none focus-visible:text-amber-500 rounded-md px-2 ${activeMenu === "tools" ||
+                      pathname === "/tools" ||
+                      pathname === "/calculators" ||
+                      pathname === "/pdf-tools" ||
+                      pathname.includes("calculator") ||
+                      pathname.includes("pdf")
                       ? "text-amber-500 font-semibold border-b-2 border-amber-500"
                       : "text-slate-600"
-                  }`}
+                    }`}
                 >
                   Tools <ChevronDown size={14} />
                 </Link>
@@ -122,11 +120,10 @@ export default function Header() {
                   aria-expanded={activeMenu === "ai-tools"}
                   aria-haspopup="true"
                   aria-controls="desktop-ai-tools-mega-menu"
-                  className={`text-sm font-medium transition-colors hover:text-amber-500 flex items-center gap-1.5 h-full outline-none focus-visible:text-amber-500 rounded-md px-2 ${
-                    activeMenu === "ai-tools" || pathname.includes("ai-tools")
+                  className={`text-sm font-medium transition-colors hover:text-amber-500 flex items-center gap-1.5 h-full outline-none focus-visible:text-amber-500 rounded-md px-2 ${activeMenu === "ai-tools" || pathname.includes("ai-tools")
                       ? "text-amber-500 font-semibold border-b-2 border-amber-500"
                       : "text-slate-600"
-                  }`}
+                    }`}
                 >
                   <Sparkles size={13} className="text-amber-500" />
                   AI Tools <ChevronDown size={14} />
@@ -148,11 +145,10 @@ export default function Header() {
                   type="button"
                   aria-expanded={activeMenu === "resources"}
                   aria-haspopup="true"
-                  className={`text-sm font-medium transition-colors hover:text-amber-500 flex items-center gap-1 h-full outline-none focus-visible:text-amber-500 rounded-md px-2 ${
-                    activeMenu === "resources"
+                  className={`text-sm font-medium transition-colors hover:text-amber-500 flex items-center gap-1 h-full outline-none focus-visible:text-amber-500 rounded-md px-2 ${activeMenu === "resources"
                       ? "text-amber-500 font-semibold border-b-2 border-amber-500"
                       : "text-slate-600"
-                  }`}
+                    }`}
                 >
                   Resources <ChevronDown size={14} />
                 </button>
@@ -166,9 +162,8 @@ export default function Header() {
               <Link
                 key="/about"
                 href="/about"
-                className={`text-sm font-medium transition-colors hover:text-amber-500 outline-none focus-visible:text-amber-500 rounded-md px-2 py-1 ${
-                  pathname === "/about" ? "text-amber-500 font-semibold" : "text-slate-600"
-                }`}
+                className={`text-sm font-medium transition-colors hover:text-amber-500 outline-none focus-visible:text-amber-500 rounded-md px-2 py-1 ${pathname === "/about" ? "text-amber-500 font-semibold" : "text-slate-600"
+                  }`}
               >
                 About
               </Link>
@@ -176,9 +171,8 @@ export default function Header() {
               <Link
                 key="/contact"
                 href="/contact"
-                className={`text-sm font-medium transition-colors hover:text-amber-500 outline-none focus-visible:text-amber-500 rounded-md px-2 py-1 ${
-                  pathname === "/contact" ? "text-amber-500 font-semibold" : "text-slate-600"
-                }`}
+                className={`text-sm font-medium transition-colors hover:text-amber-500 outline-none focus-visible:text-amber-500 rounded-md px-2 py-1 ${pathname === "/contact" ? "text-amber-500 font-semibold" : "text-slate-600"
+                  }`}
               >
                 Contact
               </Link>
@@ -258,22 +252,20 @@ export default function Header() {
                 <Link
                   href="/about"
                   onClick={() => setIsOpen(false)}
-                  className={`block px-3 py-2 rounded-xl text-base font-medium ${
-                    pathname === "/about"
+                  className={`block px-3 py-2 rounded-xl text-base font-medium ${pathname === "/about"
                       ? "text-amber-500 font-semibold bg-slate-50"
                       : "text-slate-600 hover:text-amber-500"
-                  }`}
+                    }`}
                 >
                   About
                 </Link>
                 <Link
                   href="/contact"
                   onClick={() => setIsOpen(false)}
-                  className={`block px-3 py-2 rounded-xl text-base font-medium ${
-                    pathname === "/contact"
+                  className={`block px-3 py-2 rounded-xl text-base font-medium ${pathname === "/contact"
                       ? "text-amber-500 font-semibold bg-slate-50"
                       : "text-slate-600 hover:text-amber-500"
-                  }`}
+                    }`}
                 >
                   Contact
                 </Link>

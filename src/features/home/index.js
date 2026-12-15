@@ -136,143 +136,171 @@ export default function HomeFeature() {
       <div id="home-page" className="bg-slate-50/50 min-h-screen pb-16">
         
         {/* HERO SECTION */}
-        <section className="relative pt-16 pb-10 text-center px-4 border-b border-slate-200/50 bg-white z-20">
-          <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
-            <div className="absolute top-0 left-1/3 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 right-1/3 w-80 h-80 bg-amber-500/5 rounded-full blur-3xl" />
-          </div>
-          
-          <div className="max-w-4xl mx-auto space-y-5 relative z-10">
-            <span className="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-600 text-[10px] font-extrabold uppercase tracking-widest select-none">
-              <Icons.Zap size={10} className="fill-emerald-500 text-emerald-500" />
-              Free Online Productivity Tools
-            </span>
-            
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-[1.1]">
-              Free Online Tools for <br />
-              <span className="text-amber-500 italic font-serif">Faster, Smarter Work</span>
-            </h1>
-            
-            <p className="text-sm sm:text-base text-slate-500 max-w-xl mx-auto leading-relaxed font-semibold md:line-clamp-2">
-              Convert PDFs, calculate grades, compress images, and analyze text with fast, simple, and accessible online tools.
-            </p>
+        <section
+          className="relative pt-12 pb-14 px-4 sm:px-6 lg:px-8 border-b border-slate-200/60 bg-white bg-cover bg-center bg-no-repeat z-20"
+          style={{ backgroundImage: "url('/assets/images/home/hero%20section.png')" }}
+        >
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
+            {/* Left Column */}
+            <div className="lg:col-span-7 text-left space-y-5">
+              <span className="inline-flex items-center gap-1.5 py-1.5 px-3.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-bold tracking-wide select-none shadow-xs">
+                <Icons.Zap size={13} className="fill-emerald-500 text-emerald-500" />
+                100% Free &bull; No Signup &bull; No Limits
+              </span>
 
-            {/* CTAs */}
-            <div className="flex flex-col sm:flex-row justify-center items-center gap-3 pt-2">
-              <Link
-                href="/calculators"
-                className="w-full sm:w-auto px-6 py-3 bg-[#08111F] hover:bg-slate-900 text-white text-xs font-bold rounded-xl transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-              >
-                Browse Calculators
-                <Icons.ArrowRight size={14} />
-              </Link>
-              <Link
-                href="/pdf-to-word"
-                className="w-full sm:w-auto px-6 py-3 bg-white hover:bg-slate-50 text-slate-800 text-xs font-bold rounded-xl transition-all border border-slate-200 flex items-center justify-center gap-2 outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-              >
-                Try PDF to Word
-              </Link>
-            </div>
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.4rem] font-black text-slate-900 tracking-tight leading-[1.12]">
+                Free Online Tools for <br className="hidden sm:block" />
+                <span className="text-emerald-600">Faster,</span>{" "}
+                <span className="text-amber-500 underline decoration-amber-400/70 decoration-4 underline-offset-8">
+                  Smarter Work
+                </span>
+              </h1>
 
-            {/* Trust Indicators */}
-            <div className="flex justify-center items-center gap-5 pt-3 text-[10px] font-extrabold text-slate-400 uppercase tracking-wider select-none">
-              <div className="flex items-center gap-1.5">
-                <Icons.CheckCircle2 size={12} className="text-emerald-500" />
-                Free to use
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Icons.CheckCircle2 size={12} className="text-emerald-500" />
-                Privacy focused
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Icons.CheckCircle2 size={12} className="text-emerald-500" />
-                No signup required
-              </div>
-            </div>
+              <p className="text-sm sm:text-base text-slate-600 max-w-xl leading-relaxed font-medium">
+                A growing collection of powerful online tools to work with PDFs, images, text, calculators and more &ndash; fast, simple and free.
+              </p>
 
-            {/* SEARCH EXPERIENCES */}
-            <div ref={searchContainerRef} className="max-w-2xl mx-auto pt-6 relative z-30">
-              <div className="relative">
-                <input
-                  ref={searchInputRef}
-                  type="text"
-                  placeholder="Search tools..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  aria-label="Search SnapFreeTools Directory"
-                  className="w-full pl-12 pr-4 py-3 bg-slate-50 border border-slate-200/80 rounded-2xl text-slate-800 placeholder-slate-455 focus:outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/10 transition-all text-sm font-semibold shadow-sm"
-                />
-                <Icons.Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-                {searchQuery && (
+              {/* SEARCH BAR */}
+              <div ref={searchContainerRef} className="max-w-xl pt-2 relative z-30">
+                <div className="relative flex items-center bg-white border border-slate-200 rounded-full p-1.5 shadow-md focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/15 transition-all">
+                  <Icons.Search size={18} className="ml-3.5 text-slate-400 shrink-0" />
+                  <input
+                    ref={searchInputRef}
+                    type="text"
+                    placeholder="Search for tools... (e.g. Merge PDF, Word Counter, Calculator)"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    aria-label="Search SnapFreeTools Directory"
+                    className="w-full px-3 py-2 bg-transparent text-slate-800 placeholder-slate-400 focus:outline-none text-sm font-medium"
+                  />
+                  {searchQuery && (
+                    <button
+                      type="button"
+                      onClick={() => setSearchQuery("")}
+                      className="mr-2 text-slate-400 hover:text-slate-600 text-xs font-bold px-1.5"
+                    >
+                      ESC
+                    </button>
+                  )}
                   <button
-                    onClick={() => setSearchQuery("")}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-650 text-xs font-extrabold"
+                    type="button"
+                    onClick={() => {
+                      const firstLive = searchResults.find((t) => t.status === "live");
+                      if (firstLive) {
+                        window.location.href = `/${firstLive.slug}`;
+                      } else {
+                        searchInputRef.current?.focus();
+                      }
+                    }}
+                    className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-full transition-all flex items-center gap-1.5 shrink-0 shadow-sm cursor-pointer"
                   >
-                    ESC
+                    Search
+                    <Icons.ChevronRight size={15} />
                   </button>
-                )}
-              </div>
+                </div>
 
-              {/* Suggestions dropdown */}
-              <AnimatePresence>
-                {searchQuery.trim().length > 0 && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-250/60 shadow-2xl rounded-2xl z-50 max-h-72 overflow-y-auto text-left"
-                  >
-                    {searchResults.length > 0 ? (
-                      <div className="p-2 space-y-1">
-                        {searchResults.map((tool, idx) => {
-                          const isLive = tool.status === "live";
-                          const isFocused = idx === focusedIndex;
-                          
-                          if (isLive) {
+                {/* Suggestions dropdown */}
+                <AnimatePresence>
+                  {searchQuery.trim().length > 0 && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: 10 }}
+                      className="absolute top-full left-0 right-0 mt-2 bg-white border border-slate-200 shadow-2xl rounded-2xl z-50 max-h-72 overflow-y-auto text-left"
+                    >
+                      {searchResults.length > 0 ? (
+                        <div className="p-2 space-y-1">
+                          {searchResults.map((tool, idx) => {
+                            const isLive = tool.status === "live";
+                            const isFocused = idx === focusedIndex;
+
+                            if (isLive) {
+                              return (
+                                <Link
+                                  key={tool.id}
+                                  href={`/${tool.slug}`}
+                                  className={`flex items-center gap-3 p-2.5 rounded-xl transition-all ${isFocused ? "bg-emerald-50 text-emerald-900" : "hover:bg-slate-50 text-slate-700"}`}
+                                >
+                                  <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
+                                    {getDynamicIcon(tool.icon, 16)}
+                                  </div>
+                                  <div className="flex-1 min-w-0">
+                                    <h4 className="text-xs font-bold truncate">{tool.name}</h4>
+                                    <p className="text-[10px] text-slate-500 truncate">{tool.description}</p>
+                                  </div>
+                                  <Icons.ArrowRight size={14} className="text-slate-400" />
+                                </Link>
+                              );
+                            }
+
                             return (
-                              <Link
+                              <div
                                 key={tool.id}
-                                href={`/${tool.slug}`}
-                                className={`flex items-center gap-3 p-2.5 rounded-xl transition-all ${isFocused ? "bg-amber-50 text-amber-900" : "hover:bg-slate-50 text-slate-700"}`}
+                                className="flex items-center gap-3 p-2.5 rounded-xl cursor-not-allowed select-none opacity-60 text-slate-400"
                               >
                                 <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
                                   {getDynamicIcon(tool.icon, 16)}
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <h4 className="text-xs font-bold truncate">{tool.name}</h4>
-                                  <p className="text-[10px] text-slate-450 truncate">{tool.description}</p>
+                                  <p className="text-[10px] text-slate-400 truncate">{tool.description}</p>
                                 </div>
-                                <Icons.ArrowRight size={14} className="text-slate-350" />
-                              </Link>
+                                <span className="text-[8px] font-extrabold uppercase bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 tracking-wider">Soon</span>
+                              </div>
                             );
-                          }
+                          })}
+                        </div>
+                      ) : (
+                        <div className="p-8 text-center text-slate-400 text-xs font-bold">
+                          No matching tools found.
+                        </div>
+                      )}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
 
-                          return (
-                            <div
-                              key={tool.id}
-                              className="flex items-center gap-3 p-2.5 rounded-xl cursor-not-allowed select-none opacity-60 text-slate-400"
-                            >
-                              <div className="w-8 h-8 rounded-lg bg-slate-50 border border-slate-100 flex items-center justify-center shrink-0">
-                                {getDynamicIcon(tool.icon, 16)}
-                              </div>
-                              <div className="flex-1 min-w-0">
-                                <h4 className="text-xs font-bold truncate">{tool.name}</h4>
-                                <p className="text-[10px] text-slate-455 truncate">{tool.description}</p>
-                              </div>
-                              <span className="text-[8px] font-extrabold uppercase bg-slate-100 px-1.5 py-0.5 rounded text-slate-500 tracking-wider">Soon</span>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    ) : (
-                      <div className="p-8 text-center text-slate-450 text-xs font-bold">
-                        No matching tools found.
-                      </div>
-                    )}
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Trust / Stats Row */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4 max-w-xl">
+                <div className="flex items-center gap-2.5">
+                  <Icons.Zap size={18} className="text-emerald-600 fill-emerald-500 shrink-0" />
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">62+</div>
+                    <div className="text-[11px] text-slate-500 font-medium">Tools Available</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Icons.ShieldCheck size={18} className="text-emerald-600 shrink-0" />
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">100% Free</div>
+                    <div className="text-[11px] text-slate-500 font-medium">No Hidden Charges</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Icons.Zap size={18} className="text-emerald-600 shrink-0" />
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">No Signup</div>
+                    <div className="text-[11px] text-slate-500 font-medium">Use Instantly</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2.5">
+                  <Icons.Infinity size={18} className="text-emerald-600 shrink-0" />
+                  <div>
+                    <div className="text-xs font-extrabold text-slate-900">Works Everywhere</div>
+                    <div className="text-[11px] text-slate-500 font-medium">Desktop, Tablet &amp; Mobile</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column */}
+            <div className="lg:col-span-5 flex justify-center lg:justify-end">
+              <img
+                src="/assets/images/home/hero right img.png"
+                alt="SnapFreeTools Online Productivity Suite"
+                className="w-full max-w-md lg:max-w-lg h-auto object-contain drop-shadow-xl"
+              />
             </div>
           </div>
         </section>
