@@ -196,7 +196,7 @@ export default function HomeFeature() {
                     className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold rounded-full transition-all flex items-center gap-1.5 shrink-0 shadow-sm cursor-pointer"
                   >
                     Search
-                    <Icons.ChevronRight size={15} />
+                    <Icons.ArrowRight size={15} />
                   </button>
                 </div>
 
@@ -285,7 +285,7 @@ export default function HomeFeature() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Icons.Infinity size={18} className="text-emerald-600 shrink-0" />
+                  <Icons.CheckCircle2 size={18} className="text-emerald-600 shrink-0" />
                   <div>
                     <div className="text-xs font-extrabold text-slate-900">Works Everywhere</div>
                     <div className="text-[11px] text-slate-500 font-medium">Desktop, Tablet &amp; Mobile</div>
@@ -343,84 +343,129 @@ export default function HomeFeature() {
         </section>
 
         {/* BROWSE BY CATEGORY */}
-        <section className="bg-white border-y border-slate-200/50 py-10">
-          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-8">
-            <div className="text-center mb-8">
-              <h2 className="text-xs font-extrabold text-amber-500 uppercase tracking-widest">Ecosystem Categories</h2>
-              <h3 className="text-xl font-black text-slate-900 mt-1">Browse Tools by Workspace</h3>
+        <section className="relative bg-gradient-to-b from-slate-50/60 via-white to-emerald-50/30 border-y border-slate-200/50 py-14 overflow-hidden">
+          <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 relative z-10">
+            <div className="text-center mb-10 space-y-2.5">
+              <span className="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-700 text-xs font-bold tracking-wide select-none">
+                <Icons.LayoutGrid size={13} className="text-emerald-600" />
+                Browse by Category
+              </span>
+              <h2 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+                Browse Tools by <span className="text-emerald-600">Category</span>
+              </h2>
+              <p className="text-sm sm:text-base text-slate-500 max-w-xl mx-auto font-medium">
+                Find the right tool for your task, organized into simple categories.
+              </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              
+
               {/* PDF Category */}
               <Link
                 href="/pdf-tools"
-                className="bg-slate-50/50 hover:bg-white p-5 rounded-2xl border border-slate-100 hover:border-amber-250 shadow-sm hover:shadow transition-all group outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="relative overflow-hidden p-6 rounded-3xl border border-rose-100 hover:border-rose-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-rose-500 flex flex-col justify-between bg-white"
               >
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-250/60 flex items-center justify-center text-slate-550 group-hover:text-amber-500 shadow-sm shrink-0 mb-3.5">
-                  <Icons.FileType size={20} />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[length:100%_100%] bg-center bg-no-repeat scale-105 pointer-events-none"
+                  style={{ backgroundImage: "url('/assets/images/home/categorypdf.png')" }}
+                />
+                <div className="relative z-10">
+                  <div className="mb-4">
+                    <img
+                      src="/assets/icons/pdf.png"
+                      alt="PDF Tools"
+                      className="w-14 h-14 object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <h3 className="text-lg font-black text-slate-900">PDF Tools</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
+                    Convert, merge, split and manage PDF files with ease.
+                  </p>
                 </div>
-                <h4 className="text-sm font-black text-slate-855">PDF Tools</h4>
-                <p className="text-sm text-slate-500 mt-1 leading-relaxed font-semibold line-clamp-2">
-                  Convert, merge, split, and compress PDF documents securely.
-                </p>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-[10px] font-extrabold uppercase tracking-wider text-slate-400 group-hover:text-amber-500">
-                  <span>{pdfCount} Live Tools</span>
-                  <Icons.ArrowRight size={12} />
+                <div className="mt-6 flex items-center justify-between relative z-10">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-100/90 text-rose-700 text-xs font-bold">
+                    {pdfCount} Tools
+                    <Icons.ArrowRight size={13} />
+                  </span>
+                  <span className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-rose-600 group-hover:translate-x-0.5 transition-transform">
+                    <Icons.ArrowRight size={15} />
+                  </span>
                 </div>
               </Link>
 
               {/* Calculators Category */}
               <Link
                 href="/calculators"
-                className="bg-slate-50/50 hover:bg-white p-5 rounded-2xl border border-slate-100 hover:border-amber-250 shadow-sm hover:shadow transition-all group outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="relative overflow-hidden p-6 rounded-3xl border border-blue-100 hover:border-blue-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-blue-500 flex flex-col justify-between bg-gradient-to-br from-white via-sky-50/70 to-blue-100/80"
               >
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-250/60 flex items-center justify-center text-slate-550 group-hover:text-amber-550 shadow-sm shrink-0 mb-3.5">
-                  <Icons.Calculator size={20} />
+                <div>
+                  <div className="w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-500/30 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <Icons.Calculator size={28} />
+                  </div>
+                  <h3 className="text-lg font-black text-slate-900">Calculators</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
+                    Perform everyday and advanced calculations instantly.
+                  </p>
                 </div>
-                <h4 className="text-sm font-black text-slate-855">Calculators</h4>
-                <p className="text-sm text-slate-500 mt-1 leading-relaxed font-semibold line-clamp-2">
-                  Calculate semester GPA, cumulative scores, merit aggregates, and target grades.
-                </p>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-[10px] font-extrabold uppercase tracking-wider text-slate-400 group-hover:text-amber-500">
-                  <span>{calculatorsCount} Live Tools</span>
-                  <Icons.ArrowRight size={12} />
+                <div className="mt-6 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-100/90 text-blue-700 text-xs font-bold">
+                    {calculatorsCount} Tools
+                    <Icons.ArrowRight size={13} />
+                  </span>
+                  <span className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-blue-600 group-hover:translate-x-0.5 transition-transform">
+                    <Icons.ArrowRight size={15} />
+                  </span>
                 </div>
               </Link>
 
               {/* Text Category */}
               <Link
                 href="/word-counter"
-                className="bg-slate-50/50 hover:bg-white p-5 rounded-2xl border border-slate-100 hover:border-amber-250 shadow-sm hover:shadow transition-all group outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="relative overflow-hidden p-6 rounded-3xl border border-emerald-100 hover:border-emerald-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 flex flex-col justify-between bg-gradient-to-br from-white via-emerald-50/70 to-emerald-100/80"
               >
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-250/60 flex items-center justify-center text-slate-550 group-hover:text-amber-500 shadow-sm shrink-0 mb-3.5">
-                  <Icons.FileText size={20} />
+                <div>
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-500/30 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <Icons.FileText size={28} />
+                  </div>
+                  <h3 className="text-lg font-black text-slate-900">Text Tools</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
+                    Analyze, format, convert and transform text quickly.
+                  </p>
                 </div>
-                <h4 className="text-sm font-black text-slate-855">Text Tools</h4>
-                <p className="text-sm text-slate-500 mt-1 leading-relaxed font-semibold line-clamp-2">
-                  Analyze sentence density, characters count, reading times, and casing structures.
-                </p>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-[10px] font-extrabold uppercase tracking-wider text-slate-400 group-hover:text-amber-500">
-                  <span>{textCount} Live Tool</span>
-                  <Icons.ArrowRight size={12} />
+                <div className="mt-6 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-700 text-xs font-bold">
+                    {textCount} Tools
+                    <Icons.ArrowRight size={13} />
+                  </span>
+                  <span className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-emerald-600 group-hover:translate-x-0.5 transition-transform">
+                    <Icons.ArrowRight size={15} />
+                  </span>
                 </div>
               </Link>
 
               {/* Image Category */}
               <Link
                 href="/image-compressor"
-                className="bg-slate-50/50 hover:bg-white p-5 rounded-2xl border border-slate-100 hover:border-amber-250 shadow-sm hover:shadow transition-all group outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
+                className="relative overflow-hidden p-6 rounded-3xl border border-purple-100 hover:border-purple-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-purple-500 flex flex-col justify-between bg-gradient-to-br from-white via-purple-50/70 to-indigo-100/80"
               >
-                <div className="w-10 h-10 rounded-xl bg-white border border-slate-250/60 flex items-center justify-center text-slate-550 group-hover:text-amber-500 shadow-sm shrink-0 mb-3.5">
-                  <Icons.Image size={20} />
+                <div>
+                  <div className="w-14 h-14 rounded-2xl bg-purple-600 text-white shadow-lg shadow-purple-500/30 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
+                    <Icons.Image size={28} />
+                  </div>
+                  <h3 className="text-lg font-black text-slate-900">Image Tools</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
+                    Compress, convert, resize and edit images online.
+                  </p>
                 </div>
-                <h4 className="text-sm font-black text-slate-855">Image Tools</h4>
-                <p className="text-sm text-slate-500 mt-1 leading-relaxed font-semibold line-clamp-2">
-                  Compress sizes, convert scales, and adjust dimensions inside the browser.
-                </p>
-                <div className="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-[10px] font-extrabold uppercase tracking-wider text-slate-400 group-hover:text-amber-500">
-                  <span>{imageCount} Live Tool</span>
-                  <Icons.ArrowRight size={12} />
+                <div className="mt-6 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-100/90 text-purple-700 text-xs font-bold">
+                    {imageCount} Tools
+                    <Icons.ArrowRight size={13} />
+                  </span>
+                  <span className="w-8 h-8 rounded-full bg-white shadow-sm flex items-center justify-center text-purple-600 group-hover:translate-x-0.5 transition-transform">
+                    <Icons.ArrowRight size={15} />
+                  </span>
                 </div>
               </Link>
 
