@@ -331,6 +331,12 @@ export const METADATA_CONFIG = {
     keywords: "credit hour calculator, college credit hour calculator, university credit hour calculator, semester credit hours calculator, degree credit hour calculator, credit hours per semester, calculate credit hours, how many credit hours do i need",
     path: "/credit-hour-calculator"
   },
+  "quarter-to-semester-credit-calculator": {
+    title: "Quarter Credits to Semester Credits Calculator | SnapFreeTools",
+    description: "Convert quarter credits to semester credits or reverse the calculation. Add courses, see the formula, and review common conversions. Transfer policies vary by school.",
+    keywords: "quarter credits to semester credits calculator, quarter hours to semester hours calculator, convert quarter credits to semester credits, semester credits to quarter credits calculator, college transfer credit conversion",
+    path: "/quarter-to-semester-credit-calculator"
+  },
   "admission-calculator": {
     title: "Custom Admission Aggregate & Target Score Planner | SnapFreeTools",
     description: "Calculate your custom weighted admission aggregate, run what-if score simulations, and plan target entry test marks.",

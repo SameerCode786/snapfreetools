@@ -12,6 +12,8 @@ export default function CalculatorLayout({
   title, 
   description, 
   currentSlug = "", 
+  compact = false,
+  hideRelatedCalculators = false,
   activeResult = null,
   hideShare = false,
   hideFeedback = false,
@@ -102,10 +104,10 @@ export default function CalculatorLayout({
   };
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div className={`max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 ${compact ? "py-8 sm:py-10 lg:py-12" : "py-12"}`}>
       {!disableSchema && <JsonLd schema={customSchema || breadcrumbSchema} />}
       {/* Dynamic Breadcrumbs */}
-      <nav className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+      <nav className={`${compact ? "mb-4" : "mb-6"} flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 uppercase tracking-wider`}>
         <Link href="/" className="hover:text-amber-600 transition-colors">Home</Link>
         <span>/</span>
         <Link href="/calculators" className="hover:text-amber-600 transition-colors">Calculators</Link>
@@ -145,7 +147,7 @@ export default function CalculatorLayout({
         )}
 
         {/* Related calculators list (UX & SEO) */}
-        {relatedCalculators.length > 0 && (
+        {relatedCalculators.length > 0 && !hideRelatedCalculators && (
           <div className="border-t border-slate-100 pt-10 mt-12 space-y-6">
             <div className="flex items-center gap-2">
               <Star size={18} className="text-amber-500 fill-amber-500 animate-pulse" />

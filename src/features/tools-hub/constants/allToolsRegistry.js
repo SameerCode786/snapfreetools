@@ -157,6 +157,19 @@ export const ALL_TOOLS = [
     future: false
   },
   {
+    id: "quarter-to-semester-credit-calculator",
+    name: "Quarter Credits to Semester Credits Calculator",
+    slug: "quarter-to-semester-credit-calculator",
+    group: "Calculators",
+    category: "Academic Calculators",
+    description: "Convert quarter and semester credits in either direction with a clear transfer-credit estimate.",
+    icon: "ArrowLeftRight",
+    featured: false,
+    popular: false,
+    status: "live",
+    future: false
+  },
+  {
     id: "admission-calculator",
     name: "Admission Calculator",
     slug: "admission-calculator",

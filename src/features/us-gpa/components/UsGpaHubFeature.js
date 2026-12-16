@@ -92,6 +92,17 @@ export default function UsGpaHubFeature() {
         </div>
       </section>
 
+      <section aria-labelledby="credit-conversion-tool" className="rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-6">
+        <h2 id="credit-conversion-tool" className="text-lg font-extrabold text-slate-900">Changing between U.S. credit systems?</h2>
+        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600">
+          Estimate quarter-to-semester or semester-to-quarter credits with the{" "}
+          <Link href="/quarter-to-semester-credit-calculator" className="font-semibold text-amber-700 underline decoration-amber-300 underline-offset-2 hover:text-amber-900">
+            Quarter Credits to Semester Credits Calculator
+          </Link>
+          . Transfer credit awards and rounding are set by the receiving college.
+        </p>
+      </section>
+
       <section className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
         <h2 className="text-xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
         <div className="space-y-4 text-sm text-slate-600">
