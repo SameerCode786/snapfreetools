@@ -1,6 +1,8 @@
+import { countWords } from "./countWords.js";
+
 export function calculateTextStats(text) {
   const trimmedText = text.trim();
-  const words = trimmedText ? trimmedText.split(/\s+/).length : 0;
+  const words = countWords(text);
   const characters = text.length;
   const sentences = trimmedText ? trimmedText.split(/[.!?]+/).filter(Boolean).length : 0;
   const paragraphs = trimmedText ? trimmedText.split(/\n+/).filter(Boolean).length : 0;

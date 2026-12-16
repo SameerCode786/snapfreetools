@@ -2,6 +2,7 @@ import Link from "next/link";
 import * as Icons from "lucide-react";
 import { PDF_TOOLS } from "@/features/pdf-tools/constants/pdfToolsList";
 import { JsonLd } from "@/seo/structured-data";
+import { getToolBrandIcon } from "@/components/icons/ToolBrandIcons";
 
 export const metadata = {
   title: "Free Online PDF Tools - Convert, Merge, Compress & Organize PDFs",
@@ -98,7 +99,6 @@ export default function Page() {
   ];
 
   const renderToolCard = (tool) => {
-    const IconComponent = Icons[tool.icon] || Icons.FileText;
     const isLive = tool.status === "live";
 
     if (!isLive) {
@@ -109,8 +109,8 @@ export default function Page() {
         >
           <div className="space-y-4">
             <div className="flex justify-between items-start">
-              <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 shrink-0">
-                <IconComponent size={20} />
+              <div className="w-11 h-11 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center opacity-70 shrink-0">
+                {getToolBrandIcon(tool.id, "PDF Tools", "w-6 h-6")}
               </div>
               <span className="text-[9px] bg-slate-100 text-slate-500 border border-slate-200/60 px-2 py-0.5 rounded-md uppercase tracking-wider font-extrabold">
                 Coming Soon
@@ -138,8 +138,8 @@ export default function Page() {
       >
         <div className="space-y-4">
           <div className="flex justify-between items-start">
-            <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-100 group-hover:scale-105 flex items-center justify-center text-amber-500 transition-transform duration-300 shrink-0">
-              <IconComponent size={20} />
+            <div className="w-11 h-11 rounded-xl bg-rose-50/70 border border-rose-100 group-hover:scale-105 flex items-center justify-center transition-transform duration-300 shrink-0">
+              {getToolBrandIcon(tool.id, "PDF Tools", "w-6 h-6")}
             </div>
             <span className="text-[9px] bg-emerald-50 text-emerald-700 border border-emerald-100/50 px-2 py-0.5 rounded-md uppercase tracking-wider font-extrabold">
               Live

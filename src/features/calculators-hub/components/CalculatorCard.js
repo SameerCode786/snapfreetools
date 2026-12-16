@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { Icons } from "@/lib/lucide-icons";
 import { ChevronRight } from "lucide-react";
+import { getToolBrandIcon } from "@/components/icons/ToolBrandIcons";
 
 export default function CalculatorCard({ calc }) {
-  // Use a fallback icon if the specified one doesn't exist
-  const IconComponent = Icons[calc.icon] || Icons.Calculator;
   const isComingSoon = calc.status === "coming-soon" || calc.future;
 
   if (isComingSoon) {
@@ -12,8 +10,8 @@ export default function CalculatorCard({ calc }) {
       <div className="bg-white border border-slate-200 rounded-3xl p-6 opacity-65 cursor-not-allowed flex flex-col justify-between min-h-[200px] shadow-sm relative overflow-hidden select-none">
         <div className="space-y-3">
           <div className="flex justify-between items-start">
-            <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400">
-              <IconComponent size={24} />
+            <div className="w-12 h-12 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center opacity-70">
+              {getToolBrandIcon(calc.id, "Calculators", "w-7 h-7")}
             </div>
             <span className="text-[10px] bg-slate-100 text-slate-500 px-2 py-1 rounded-md font-bold uppercase tracking-wider">
               Coming Soon
@@ -39,8 +37,8 @@ export default function CalculatorCard({ calc }) {
     >
       <div className="space-y-3">
         <div className="flex justify-between items-start">
-          <div className="w-12 h-12 rounded-xl bg-amber-50 border border-amber-100 group-hover:scale-110 flex items-center justify-center text-amber-500 transition-transform duration-300">
-            <IconComponent size={24} />
+          <div className="w-12 h-12 rounded-xl bg-blue-50/70 border border-blue-100 group-hover:scale-110 flex items-center justify-center transition-transform duration-300">
+            {getToolBrandIcon(calc.id, "Calculators", "w-7 h-7")}
           </div>
           {calc.popular && (
             <span className="text-[10px] bg-orange-50 border border-orange-100 text-orange-600 px-2 py-1 rounded-md font-extrabold uppercase tracking-wider">
