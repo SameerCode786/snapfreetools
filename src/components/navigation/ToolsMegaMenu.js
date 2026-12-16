@@ -1,7 +1,12 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Icons } from "@/lib/lucide-icons";
+import {
+  getCategoryIcon,
+  getToolBrandIcon,
+  getFeaturedIllustration,
+} from "@/components/icons/ToolBrandIcons";
 import {
   getGroupsByEcosystem,
   getLiveToolsCountForGroup,
@@ -42,24 +47,66 @@ export default function ToolsMegaMenu({ onClose }) {
     [activeGroup]
   );
 
+  // Close on Escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        onClose?.();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  const getCategoryTheme = (group) => {
+    switch (group) {
+      case "Calculators":
+        return {
+          active: "bg-blue-50 text-blue-800 border-blue-200/80 shadow-xs",
+          badgeActive: "bg-blue-600 text-white",
+          gradient: "from-blue-500/20",
+        };
+      case "PDF Tools":
+        return {
+          active: "bg-rose-50 text-rose-800 border-rose-200/80 shadow-xs",
+          badgeActive: "bg-rose-600 text-white",
+          gradient: "from-rose-500/20",
+        };
+      case "Text Tools":
+        return {
+          active: "bg-emerald-50 text-emerald-800 border-emerald-200/80 shadow-xs",
+          badgeActive: "bg-emerald-600 text-white",
+          gradient: "from-emerald-500/20",
+        };
+      case "Image Tools":
+      default:
+        return {
+          active: "bg-purple-50 text-purple-800 border-purple-200/80 shadow-xs",
+          badgeActive: "bg-purple-600 text-white",
+          gradient: "from-purple-500/20",
+        };
+    }
+  };
+
   const renderToolItem = (tool) => {
-    const IconComponent = Icons[tool.icon] || Icons.FileText;
     const isLive = tool.status === "live" && !tool.future;
 
     if (!isLive) {
       return (
-        <div
+        <li
           key={tool.id}
           className="flex items-center justify-between gap-2 py-1.5 px-2 rounded-lg text-slate-400 cursor-not-allowed select-none text-xs"
         >
-          <div className="flex items-center gap-2 truncate">
-            <IconComponent size={14} className="opacity-60 shrink-0" />
+          <div className="flex items-center gap-2.5 truncate">
+            <span className="w-8 h-6 rounded-md bg-slate-50 flex items-center justify-center shrink-0 opacity-60">
+              {getToolBrandIcon(tool.id, activeGroup, "w-5 h-5")}
+            </span>
             <span className="font-semibold truncate">{tool.name}</span>
           </div>
-          <span className="text-[8px] bg-slate-100 text-slate-500 border border-slate-200/60 px-1 py-0.2 rounded font-extrabold uppercase shrink-0">
+          <span className="text-[8px] bg-slate-100 text-slate-500 border border-slate-200/60 px-1.5 py-0.5 rounded font-extrabold uppercase shrink-0">
             Soon
           </span>
-        </div>
+        </li>
       );
     }
 
@@ -68,12 +115,11 @@ export default function ToolsMegaMenu({ onClose }) {
         <Link
           href={`/${tool.slug}`}
           onClick={onClose}
-          className="flex items-center gap-2 py-1.5 px-2 rounded-xl text-slate-700 hover:text-amber-600 hover:bg-slate-50 transition-all font-semibold text-xs outline-none focus-visible:bg-slate-100 focus-visible:text-amber-600 group"
+          className="flex items-center gap-2.5 py-1.5 px-2 rounded-xl text-slate-700 hover:text-slate-950 hover:bg-slate-50 transition-all font-semibold text-xs outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:bg-slate-50 group"
         >
-          <IconComponent
-            size={14}
-            className="text-slate-400 group-hover:text-amber-500 transition-colors shrink-0"
-          />
+          <span className="w-8 h-6 rounded-md flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform duration-150 motion-reduce:transform-none">
+            {getToolBrandIcon(tool.id, activeGroup, "w-5 h-5")}
+          </span>
           <span className="truncate">{tool.name}</span>
         </Link>
       </li>
@@ -102,16 +148,7 @@ export default function ToolsMegaMenu({ onClose }) {
               {utilityGroups.map((group) => {
                 const isActive = activeGroup === group;
                 const count = getLiveToolsCountForGroup(group);
-                const IconComp =
-                  group === "PDF Tools"
-                    ? Icons.FileText
-                    : group === "Calculators"
-                    ? Icons.Calculator
-                    : group === "Text Tools"
-                    ? Icons.CaseSensitive
-                    : group === "Image Tools"
-                    ? Icons.Image
-                    : Icons.Sliders;
+                const theme = getCategoryTheme(group);
 
                 return (
                   <button
@@ -122,23 +159,22 @@ export default function ToolsMegaMenu({ onClose }) {
                     aria-controls={`panel-${group.toLowerCase().replace(/\s+/g, "-")}`}
                     onClick={() => setActiveGroup(group)}
                     onMouseEnter={() => setActiveGroup(group)}
-                    className={`w-full flex items-center justify-between p-3 rounded-2xl text-xs font-bold transition-all text-left outline-none ${
+                    className={`w-full flex items-center justify-between p-2.5 rounded-2xl text-xs font-bold transition-all text-left outline-none border focus-visible:ring-2 focus-visible:ring-emerald-500 ${
                       isActive
-                        ? "bg-slate-900 text-white shadow-md shadow-slate-900/10"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                        ? theme.active
+                        : "border-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                     }`}
                   >
                     <div className="flex items-center gap-2.5 truncate">
-                      <IconComp
-                        size={16}
-                        className={isActive ? "text-amber-400" : "text-slate-400"}
-                      />
+                      <span className="w-6 h-6 rounded-lg flex items-center justify-center shrink-0">
+                        {getCategoryIcon(group, "w-5 h-5")}
+                      </span>
                       <span className="truncate">{group}</span>
                     </div>
                     <span
                       className={`text-[10px] px-2 py-0.5 rounded-full font-extrabold shrink-0 ${
                         isActive
-                          ? "bg-slate-800 text-amber-400"
+                          ? theme.badgeActive
                           : "bg-slate-100 text-slate-500"
                       }`}
                     >
@@ -200,15 +236,22 @@ export default function ToolsMegaMenu({ onClose }) {
 
               {/* Featured Tool Promo Sidebar Card */}
               {featuredTool && (
-                <div className="md:col-span-1 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-5 flex flex-col justify-between shadow-lg relative overflow-hidden group">
+                <div className="md:col-span-1 bg-[#08111F] text-white rounded-3xl p-5 flex flex-col justify-between shadow-lg relative overflow-hidden group">
+                  <div
+                    aria-hidden="true"
+                    className={`absolute inset-0 bg-gradient-to-br ${getCategoryTheme(activeGroup).gradient} via-transparent to-transparent pointer-events-none`}
+                  />
                   <div className="space-y-3 relative z-10">
-                    <span className="bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[9px] font-black uppercase px-2.5 py-1 rounded-full inline-block">
-                      Featured Tool
-                    </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="bg-amber-500/20 border border-amber-400/30 text-amber-300 text-[9px] font-black uppercase px-2.5 py-1 rounded-full inline-block">
+                        Featured Tool
+                      </span>
+                      {getFeaturedIllustration(activeGroup)}
+                    </div>
                     <h5 className="font-extrabold text-sm leading-snug text-white group-hover:text-amber-300 transition-colors">
                       {featuredTool.name}
                     </h5>
-                    <p className="text-[11px] text-slate-300 font-medium leading-relaxed line-clamp-3">
+                    <p className="text-xs text-slate-300 font-medium leading-relaxed">
                       {featuredTool.description}
                     </p>
                   </div>
@@ -219,7 +262,8 @@ export default function ToolsMegaMenu({ onClose }) {
                       onClick={onClose}
                       className="w-full py-2.5 px-4 bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs rounded-xl transition-all shadow-md flex items-center justify-center gap-1.5"
                     >
-                      Open Tool &rarr;
+                      Open Tool
+                      <Icons.ArrowRight size={14} />
                     </Link>
                   </div>
                 </div>

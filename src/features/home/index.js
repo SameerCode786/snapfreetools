@@ -130,6 +130,84 @@ export default function HomeFeature() {
     }
   ];
 
+  const getFeaturedToolStyle = (toolId) => {
+    switch (toolId) {
+      case "gpa-calculator":
+        return {
+          bg: "bg-blue-50",
+          arrowBg: "bg-blue-50 text-blue-600 group-hover:bg-blue-100",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+              <rect x="6" y="12" width="24" height="20" rx="4" fill="#2563EB" />
+              <rect x="10" y="16" width="16" height="4" rx="1.5" fill="#DBEAFE" />
+              <circle cx="12" cy="24" r="1.6" fill="#FFFFFF" />
+              <circle cx="18" cy="24" r="1.6" fill="#FFFFFF" />
+              <circle cx="24" cy="24" r="1.6" fill="#FFFFFF" />
+              <circle cx="12" cy="28.5" r="1.6" fill="#FFFFFF" />
+              <circle cx="18" cy="28.5" r="1.6" fill="#FFFFFF" />
+              <rect x="22.4" y="26.9" width="3.2" height="3.2" rx="1" fill="#F59E0B" />
+              <path d="M18 3L6 8.5L18 14L30 8.5L18 3Z" fill="#1E40AF" />
+              <path d="M27 10V15" stroke="#F59E0B" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+          ),
+        };
+      case "zakat-calculator":
+        return {
+          bg: "bg-emerald-50",
+          arrowBg: "bg-emerald-50 text-emerald-600 group-hover:bg-emerald-100",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+              <rect x="5" y="6" width="20" height="24" rx="4" fill="#10B981" />
+              <path d="M11 13H19L14 18L19 23H11" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+              <circle cx="25.5" cy="24.5" r="6.5" fill="#F59E0B" stroke="#FFFFFF" strokeWidth="1.5" />
+              <path d="M25.5 21.5V27.5M23.5 23.2H27.2M23.5 25.8H27.2" stroke="#FFFFFF" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+          ),
+        };
+      case "pdf-to-word":
+        return {
+          bg: "bg-rose-50",
+          arrowBg: "bg-rose-50 text-rose-600 group-hover:bg-rose-100",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+              <rect x="4" y="6" width="16" height="20" rx="3.5" fill="#EF4444" />
+              <text x="12" y="18.5" textAnchor="middle" fontSize="7" fontWeight="bold" fill="#FFFFFF">PDF</text>
+              <rect x="16" y="10" width="16" height="20" rx="3.5" fill="#2563EB" stroke="#FFFFFF" strokeWidth="1.5" />
+              <text x="24" y="23" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#FFFFFF">W</text>
+            </svg>
+          ),
+        };
+      case "word-counter":
+        return {
+          bg: "bg-sky-50",
+          arrowBg: "bg-sky-50 text-sky-600 group-hover:bg-sky-100",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+              <rect x="6" y="5" width="22" height="26" rx="4" fill="#3B82F6" />
+              <rect x="10" y="10" width="14" height="2.4" rx="1.2" fill="#FFFFFF" />
+              <rect x="10" y="15.5" width="11" height="2.4" rx="1.2" fill="#DBEAFE" />
+              <rect x="10" y="21" width="8" height="2.4" rx="1.2" fill="#DBEAFE" />
+              <circle cx="25.5" cy="24.5" r="6" fill="#10B981" stroke="#FFFFFF" strokeWidth="1.5" />
+              <text x="25.5" y="26.8" textAnchor="middle" fontSize="6.5" fontWeight="bold" fill="#FFFFFF">123</text>
+            </svg>
+          ),
+        };
+      case "image-compressor":
+      default:
+        return {
+          bg: "bg-purple-50",
+          arrowBg: "bg-purple-50 text-purple-600 group-hover:bg-purple-100",
+          icon: (
+            <svg viewBox="0 0 36 36" className="w-8 h-8" aria-hidden="true">
+              <rect x="5" y="7" width="26" height="22" rx="4.5" fill="#8B5CF6" />
+              <circle cx="12.5" cy="14" r="2.5" fill="#FDE047" />
+              <path d="M8 25L14.5 18.5L19.5 23L23.5 19.5L28 25H8Z" fill="#EDE9FE" />
+            </svg>
+          ),
+        };
+    }
+  };
+
   return (
     <>
       <JsonLd schema={getFAQSchema(faqs)} />
@@ -297,7 +375,7 @@ export default function HomeFeature() {
             {/* Right Column */}
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <img
-                src="/assets/images/home/hero right img.png"
+                src="/assets/images/home/snapfreetools-orbit.svg"
                 alt="SnapFreeTools Online Productivity Suite"
                 className="w-full max-w-md lg:max-w-lg h-auto object-contain drop-shadow-xl"
               />
@@ -305,40 +383,52 @@ export default function HomeFeature() {
           </div>
         </section>
 
-        {/* FEATURED TOOLS GRID */}
-        <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 pt-4 pb-10">
-          <div className="text-center md:text-left mb-6 flex flex-col md:flex-row justify-between items-end gap-4">
-            <div>
-              <h2 className="text-xs font-extrabold text-amber-500 uppercase tracking-widest">Featured Tools</h2>
-              <h3 className="text-xl font-black text-slate-900 mt-1">Start with our most popular free tools.</h3>
+        {/* FEATURED TOOLS LIST */}
+        <section className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-8 pt-10 pb-12">
+          <div className="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-4">
+            <div className="space-y-2">
+              <span className="inline-flex items-center py-1 px-3 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-[11px] font-extrabold uppercase tracking-wider select-none">
+                Featured Tools
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Start with our most popular <span className="text-emerald-600">free tools.</span>
+              </h2>
             </div>
-            <Link href="/calculators" className="text-xs font-bold text-amber-500 hover:text-amber-600 flex items-center gap-1.5 outline-none focus-visible:text-amber-600">
-              Browse Calculators &arr;
+            <Link
+              href="/calculators"
+              className="text-xs sm:text-sm font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1.5 outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg px-2 py-1 transition-colors"
+            >
+              Browse Calculators
+              <Icons.ArrowRight size={15} />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {featuredTools.map((tool) => (
-              <Link
-                key={tool.id}
-                href={`/${tool.slug}`}
-                className="bg-white p-5 rounded-2xl border border-slate-200/80 hover:border-amber-200/60 shadow-sm hover:shadow transition-all group outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-              >
-                <div className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-150 flex items-center justify-center text-slate-550 group-hover:text-amber-500 group-hover:border-amber-300 group-hover:bg-white transition-all shrink-0 mb-3.5">
-                  {getDynamicIcon(tool.icon, 20)}
-                </div>
-                <div className="space-y-1">
-                  <span className="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider">{tool.group}</span>
-                  <h4 className="text-sm font-black text-slate-800 group-hover:text-amber-600 transition-colors flex items-center gap-1.5">
-                    {tool.name}
-                    <Icons.ArrowRight size={14} className="opacity-0 group-hover:opacity-100 transition-opacity translate-x-[-4px] group-hover:translate-x-0 duration-150" />
-                  </h4>
-                  <p className="text-sm text-slate-500 leading-relaxed font-semibold line-clamp-2 pt-0.5">
-                    {tool.description}
-                  </p>
-                </div>
-              </Link>
-            ))}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10">
+            {featuredTools.map((tool) => {
+              const style = getFeaturedToolStyle(tool.id);
+              return (
+                <Link
+                  key={tool.id}
+                  href={`/${tool.slug}`}
+                  className="py-5 border-b border-slate-200/80 flex items-center gap-4 group outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl px-2 -mx-2 hover:bg-slate-50/70 transition-colors"
+                >
+                  <div className={`w-14 h-14 rounded-2xl ${style.bg} flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform duration-200 motion-reduce:transform-none`}>
+                    {style.icon}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-base font-extrabold text-slate-900 group-hover:text-emerald-700 transition-colors truncate">
+                      {tool.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed font-medium line-clamp-2 mt-0.5">
+                      {tool.description}
+                    </p>
+                  </div>
+                  <div className={`w-9 h-9 rounded-full ${style.arrowBg} flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transform-none`}>
+                    <Icons.ArrowRight size={16} />
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </section>
 
@@ -371,20 +461,18 @@ export default function HomeFeature() {
                   style={{ backgroundImage: "url('/assets/images/home/categorypdf.png')" }}
                 />
                 <div className="relative z-10">
-                  <div className="mb-4">
-                    <img
-                      src="/assets/icons/pdf.png"
-                      alt="PDF Tools"
-                      className="w-14 h-14 object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <h3 className="text-lg font-black text-slate-900">PDF Tools</h3>
+                  <h3 className="sr-only">PDF Tools</h3>
+                  <img
+                    src="/assets/icons/pdf-icons-with-text-slow.svg"
+                    alt="PDF Tools"
+                    className="w-full h-auto object-contain mb-1.5"
+                  />
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
                     Convert, merge, split and manage PDF files with ease.
                   </p>
                 </div>
                 <div className="mt-6 flex items-center justify-between relative z-10">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-100/90 text-rose-700 text-xs font-bold">
+                  <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold shadow-xs">
                     {pdfCount} Tools
                     <Icons.ArrowRight size={13} />
                   </span>
@@ -397,19 +485,26 @@ export default function HomeFeature() {
               {/* Calculators Category */}
               <Link
                 href="/calculators"
-                className="relative overflow-hidden p-6 rounded-3xl border border-blue-100 hover:border-blue-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-blue-500 flex flex-col justify-between bg-gradient-to-br from-white via-sky-50/70 to-blue-100/80"
+                className="relative overflow-hidden p-6 rounded-3xl border border-blue-100 hover:border-blue-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-blue-500 flex flex-col justify-between bg-white"
               >
-                <div>
-                  <div className="w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-lg shadow-blue-500/30 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
-                    <Icons.Calculator size={28} />
-                  </div>
-                  <h3 className="text-lg font-black text-slate-900">Calculators</h3>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[length:100%_100%] bg-center bg-no-repeat scale-105 pointer-events-none"
+                  style={{ backgroundImage: "url('/assets/images/home/categorycaclutor.png')" }}
+                />
+                <div className="relative z-10">
+                  <h3 className="sr-only">Calculators</h3>
+                  <img
+                    src="/assets/icons/calculator-icons-with-text.svg"
+                    alt="Calculators"
+                    className="w-full h-auto object-contain mb-1.5"
+                  />
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
                     Perform everyday and advanced calculations instantly.
                   </p>
                 </div>
-                <div className="mt-6 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-blue-100/90 text-blue-700 text-xs font-bold">
+                <div className="mt-6 flex items-center justify-between relative z-10">
+                  <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-700 text-xs font-bold shadow-xs">
                     {calculatorsCount} Tools
                     <Icons.ArrowRight size={13} />
                   </span>
@@ -422,19 +517,26 @@ export default function HomeFeature() {
               {/* Text Category */}
               <Link
                 href="/word-counter"
-                className="relative overflow-hidden p-6 rounded-3xl border border-emerald-100 hover:border-emerald-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 flex flex-col justify-between bg-gradient-to-br from-white via-emerald-50/70 to-emerald-100/80"
+                className="relative overflow-hidden p-6 rounded-3xl border border-emerald-100 hover:border-emerald-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 flex flex-col justify-between bg-white"
               >
-                <div>
-                  <div className="w-14 h-14 rounded-2xl bg-emerald-600 text-white shadow-lg shadow-emerald-500/30 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
-                    <Icons.FileText size={28} />
-                  </div>
-                  <h3 className="text-lg font-black text-slate-900">Text Tools</h3>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[length:100%_100%] bg-center bg-no-repeat scale-105 pointer-events-none"
+                  style={{ backgroundImage: "url('/assets/images/home/categorytext.png')" }}
+                />
+                <div className="relative z-10">
+                  <h3 className="sr-only">Text Tools</h3>
+                  <img
+                    src="/assets/icons/text-tools-expanded-animated.svg"
+                    alt="Text Tools"
+                    className="w-full h-auto object-contain mb-1.5"
+                  />
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
                     Analyze, format, convert and transform text quickly.
                   </p>
                 </div>
-                <div className="mt-6 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-100/90 text-emerald-700 text-xs font-bold">
+                <div className="mt-6 flex items-center justify-between relative z-10">
+                  <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold shadow-xs">
                     {textCount} Tools
                     <Icons.ArrowRight size={13} />
                   </span>
@@ -447,19 +549,26 @@ export default function HomeFeature() {
               {/* Image Category */}
               <Link
                 href="/image-compressor"
-                className="relative overflow-hidden p-6 rounded-3xl border border-purple-100 hover:border-purple-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-purple-500 flex flex-col justify-between bg-gradient-to-br from-white via-purple-50/70 to-indigo-100/80"
+                className="relative overflow-hidden p-6 rounded-3xl border border-purple-100 hover:border-purple-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-purple-500 flex flex-col justify-between bg-white"
               >
-                <div>
-                  <div className="w-14 h-14 rounded-2xl bg-purple-600 text-white shadow-lg shadow-purple-500/30 flex items-center justify-center mb-4 group-hover:scale-105 transition-transform duration-300">
-                    <Icons.Image size={28} />
-                  </div>
-                  <h3 className="text-lg font-black text-slate-900">Image Tools</h3>
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[length:100%_100%] bg-center bg-no-repeat scale-105 pointer-events-none"
+                  style={{ backgroundImage: "url('/assets/images/home/categoryimg.png')" }}
+                />
+                <div className="relative z-10">
+                  <h3 className="sr-only">Image Tools</h3>
+                  <img
+                    src="/assets/icons/image-tools-expanded-animated.svg"
+                    alt="Image Tools"
+                    className="w-full h-auto object-contain mb-1.5"
+                  />
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
                     Compress, convert, resize and edit images online.
                   </p>
                 </div>
-                <div className="mt-6 flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-purple-100/90 text-purple-700 text-xs font-bold">
+                <div className="mt-6 flex items-center justify-between relative z-10">
+                  <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-700 text-xs font-bold shadow-xs">
                     {imageCount} Tools
                     <Icons.ArrowRight size={13} />
                   </span>
