@@ -121,6 +121,25 @@ export default function UsGpaHubFeature() {
         </div>
       </section>
 
+      <section className="bg-white p-6 md:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+        <h2 className="text-lg font-extrabold text-slate-900">Related Academic Tools &amp; Guides</h2>
+        <p className="text-sm text-slate-600 leading-relaxed">
+          Need to check your current course standing before computing semester GPA? Use our{" "}
+          <Link href="/grade-calculator" className="text-amber-700 font-semibold hover:underline">
+            Grade Calculator
+          </Link>{" "}
+          or explore funding estimates with the{" "}
+          <Link href="/scholarship-calculator" className="text-amber-700 font-semibold hover:underline">
+            Scholarship Calculator
+          </Link>
+          . You can also browse our{" "}
+          <Link href="/blog/top-student-calculators-for-college" className="text-amber-700 font-semibold hover:underline">
+            top student calculators for college
+          </Link>{" "}
+          guide.
+        </p>
+      </section>
+
       <section className="bg-slate-50 border border-slate-200 rounded-3xl p-6 space-y-3 text-xs sm:text-sm text-slate-600">
         <div className="flex items-center gap-2 font-bold text-slate-800">
           <ShieldCheck className="w-4 h-4 text-amber-600" />

@@ -169,6 +169,22 @@ export function EDUCATIONAL_CONTENT() {
               </p>
             </div>
           </Link>
+          <Link
+            href="/rotate-pdf"
+            className="flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-3xl shadow-sm hover:border-amber-300 hover:shadow-md transition-all group"
+          >
+            <div className="w-10 h-10 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0">
+              <FileText size={18} />
+            </div>
+            <div className="space-y-1 py-0.5 min-w-0 flex-1">
+              <h4 className="font-bold text-slate-800 text-sm group-hover:text-amber-600 transition-colors truncate">
+                Rotate PDF
+              </h4>
+              <p className="text-xs text-slate-500 font-medium leading-relaxed truncate">
+                Fix sideways or upside-down PDF pages permanently.
+              </p>
+            </div>
+          </Link>
         </div>
       </section>
 

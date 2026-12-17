@@ -55,7 +55,10 @@ export default async function sitemap() {
     "/comparisons"
   ];
 
-  const blogArticleRoutes = BLOG_ARTICLES.map(article => `/blog/${article.slug}`);
+  const blogArticleRoutes = BLOG_ARTICLES.map(article => ({
+    route: `/blog/${article.slug}`,
+    lastModified: article.updatedAt || article.publishedAt || null
+  }));
   const blogCategoryRoutes = BLOG_CATEGORIES.map(category => `/blog/category/${category.slug}`);
 
   const legalRoutes = [
@@ -85,47 +88,53 @@ export default async function sitemap() {
   const sitemapEntries = [
     ...coreRoutes.map(route => ({
       url: `${baseUrl}${route}`,
-      lastModified: NUST_LAST_MODIFIED[route] ?? new Date(),
+      ...(NUST_LAST_MODIFIED[route] ? { lastModified: NUST_LAST_MODIFIED[route] } : {}),
       changeFrequency: "weekly",
       priority: route === "" ? 1.0 : 0.8
     })),
     ...academicGuideRoutes.map(route => ({
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.8
     })),
     ...universityCalculatorRoutes.map(route => ({
       url: `${baseUrl}${route}`,
-      lastModified: NUST_LAST_MODIFIED[route] ?? new Date(),
+      ...(NUST_LAST_MODIFIED[route] ? { lastModified: NUST_LAST_MODIFIED[route] } : {}),
       changeFrequency: "weekly",
       priority: 0.8
     })),
     ...resourceHubRoutes.map(route => ({
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.7
     })),
-    ...blogArticleRoutes.map(route => ({
+    ...blogArticleRoutes.map(({ route, lastModified }) => ({
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
+      ...(lastModified ? { lastModified } : {}),
       changeFrequency: "monthly",
       priority: 0.7
     })),
     ...blogCategoryRoutes.map(route => ({
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.6
     })),
     ...legalRoutes.map(route => ({
       url: `${baseUrl}${route}`,
-      lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.5
     }))
   ];
 
-  return sitemapEntries;
+  const uniqueEntries = new Map();
+  for (const entry of sitemapEntries) {
+    const existing = uniqueEntries.get(entry.url);
+    if (!existing) {
+      uniqueEntries.set(entry.url, entry);
+    } else if (!existing.lastModified && entry.lastModified) {
+      uniqueEntries.set(entry.url, { ...existing, lastModified: entry.lastModified });
+    }
+  }
+
+  return Array.from(uniqueEntries.values());
 }

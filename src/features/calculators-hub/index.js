@@ -185,7 +185,7 @@ export default function CalculatorsHubFeature({ faqs }) {
 
             <h3 className="text-xl font-bold text-slate-800 pt-4">Academic Calculators</h3>
             <p>
-              Students and educators can leverage our academic tools to compute GPAs, estimate cumulative CGPAs, and translate confusing percentage scales. These tools are indispensable for tracking graduation requirements or evaluating scholarship eligibility without doing the math by hand.
+              Students and educators can leverage our academic tools to compute GPAs, estimate cumulative CGPAs, and translate confusing percentage scales. These tools are indispensable for tracking graduation requirements or using our <Link href="/scholarship-calculator" className="text-indigo-600 hover:underline font-semibold">Scholarship Calculator</Link> to plan funding options. For a broader overview, read our guide on <Link href="/blog/top-student-calculators-for-college" className="text-indigo-600 hover:underline font-semibold">top student calculators for college</Link>.
             </p>
             
             <div className="bg-amber-50/50 border border-amber-100 rounded-2xl p-6 mt-6">
