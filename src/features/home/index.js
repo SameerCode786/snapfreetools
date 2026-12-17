@@ -378,6 +378,9 @@ export default function HomeFeature() {
               <img
                 src="/assets/images/home/snapfreetools-orbit.svg"
                 alt="SnapFreeTools Online Productivity Suite"
+                width={640}
+                height={450}
+                fetchPriority="high"
                 className="w-full max-w-md lg:max-w-lg h-auto object-contain drop-shadow-xl"
               />
             </div>
@@ -466,6 +469,8 @@ export default function HomeFeature() {
                   <img
                     src="/assets/icons/pdf-icons-with-text-slow.svg"
                     alt="PDF Tools"
+                    width={280}
+                    height={126}
                     className="w-full h-auto object-contain mb-1.5"
                   />
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
@@ -498,6 +503,8 @@ export default function HomeFeature() {
                   <img
                     src="/assets/icons/calculator-icons-with-text.svg"
                     alt="Calculators"
+                    width={280}
+                    height={126}
                     className="w-full h-auto object-contain mb-1.5"
                   />
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
@@ -530,6 +537,8 @@ export default function HomeFeature() {
                   <img
                     src="/assets/icons/text-tools-expanded-animated.svg"
                     alt="Text Tools"
+                    width={280}
+                    height={126}
                     className="w-full h-auto object-contain mb-1.5"
                   />
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
@@ -562,6 +571,8 @@ export default function HomeFeature() {
                   <img
                     src="/assets/icons/image-tools-expanded-animated.svg"
                     alt="Image Tools"
+                    width={280}
+                    height={126}
                     className="w-full h-auto object-contain mb-1.5"
                   />
                   <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed font-medium line-clamp-2">
@@ -892,6 +903,9 @@ export default function HomeFeature() {
               <img
                 src="/assets/images/home/pdf-to-word-ocr-animated.svg"
                 alt="Free PDF to Word Converter with Built-in OCR"
+                width={640}
+                height={390}
+                loading="lazy"
                 className="w-full max-w-lg h-auto object-contain"
               />
             </div>
@@ -1053,6 +1067,9 @@ export default function HomeFeature() {
               <img
                 src="/assets/images/home/faq-animated.svg"
                 alt="SnapFreeTools Support FAQ"
+                width={640}
+                height={460}
+                loading="lazy"
                 className="w-full max-w-md h-auto object-contain"
               />
             </div>
