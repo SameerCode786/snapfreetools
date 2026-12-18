@@ -229,7 +229,7 @@ export default function WordCounter({ faqs = [] }) {
             Premium Web Tool
           </span>
           <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-            Free Word Counter Tool – Count Words, Characters & Reading Time
+            Free Online Word Counter
           </h1>
           <p className="text-slate-600 text-sm leading-relaxed max-w-2xl mx-auto">
             Instantly count words, characters, sentences, paragraphs, reading time, and keyword density. Browser-side text analysis — your text stays in your browser with no server uploads.

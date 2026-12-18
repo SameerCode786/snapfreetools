@@ -152,8 +152,8 @@ export const METADATA_CONFIG = {
     path: "/merit-calculator"
   },
   "word-counter": {
-    title: "Free Word Counter Tool – Count Words, Characters & Reading Time",
-    description: "Count words, characters, sentences, paragraphs, reading time, and keyword density instantly. Free online word counter tool with advanced text analysis.",
+    title: "Word Counter – Free Online Word & Character Counter",
+    description: "Count words, characters, sentences and paragraphs instantly. Check your essay, paragraph or text length with our free online word counter.",
     keywords: "word counter, free word counter, online word counter, word count tool, character counter, sentence counter, paragraph counter, reading time calculator, keyword density checker, text analyzer, word counter with character count, free online word counter, word counter for essays, word counter for students, word counter for blogs, SEO word counter, word count checker, online text analyzer",
     path: "/word-counter"
   },
