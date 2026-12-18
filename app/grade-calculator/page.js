@@ -25,6 +25,14 @@ export default function Page() {
     <>
       <JsonLd schema={appSchema} />
       <JsonLd schema={faqSchema} />
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-2">
+        <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+          Grade Calculator
+        </h1>
+        <p className="mt-2 text-base text-slate-600 font-medium">
+          Calculate your current class grade, weighted average, and required final score.
+        </p>
+      </div>
       <GradeCalculatorFeature faqs={GRADE_CALCULATOR_FAQS} />
       
       {/* Educational SEO Content */}
