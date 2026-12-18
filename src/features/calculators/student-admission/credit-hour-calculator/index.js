@@ -92,6 +92,8 @@ export default function CreditHourCalculatorFeature({ faqs, lastReviewed }) {
             <Link href="/cgpa-calculator" className="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-all">CGPA Calculator</Link>
             <Link href="/sgpa-calculator" className="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-all">SGPA Calculator</Link>
             <Link href="/how-to-calculate-gpa" className="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-all">How to Calculate GPA</Link>
+            <Link href="/us-gpa" className="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-all">US GPA Calculators</Link>
+            <Link href="/quarter-to-semester-credit-calculator" className="px-3 py-1.5 bg-slate-100 hover:bg-indigo-50 border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-all">Quarter to Semester Credits</Link>
           </div>
 
           <EducationalContent />
