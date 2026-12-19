@@ -5,9 +5,9 @@ import Link from "next/link";
 const LAST_REVIEWED = "2026-12-02";
 
 export const metadata = {
-  title: "PDF to Grayscale Online Free – Grayscale PDF Converter",
+  title: "PDF to Grayscale – Convert PDF to Black and White Free",
   description:
-    "Convert color PDF pages to grayscale online free in your browser. Choose 150 or 300 DPI and JPEG quality with no uploads — your PDF stays in your browser.",
+    "Convert color PDFs to black and white online for free. Process your PDF directly in your browser without uploading files to a server.",
   alternates: {
     canonical: "https://www.snapfreetools.com/pdf-to-grayscale",
   },
