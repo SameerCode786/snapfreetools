@@ -737,7 +737,7 @@ export default function PDFToWord({ faqs = [] }) {
         {/* Hero Section */}
         <div className="text-center space-y-4">
           <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight sm:text-5xl">
-            Scanned PDF to Word Converter with OCR Free
+            Free PDF to Word Converter with OCR
           </h1>
           <p className="text-base sm:text-lg text-slate-500 max-w-2xl mx-auto font-medium">
             Convert native or scanned PDF files into editable Word documents (.docx) inside your browser. Your PDF never leaves your browser—free, no signup, and no watermarks.

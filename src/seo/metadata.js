@@ -164,8 +164,8 @@ export const METADATA_CONFIG = {
     path: "/case-converter"
   },
   "pdf-to-word": {
-    title: "Scanned PDF to Word Converter with OCR Free | SnapFreeTools",
-    description: "Convert native or scanned PDFs to editable Word (DOCX) online free. In-browser OCR keeps files on your device. Scanned PDFs up to 10 pages.",
+    title: "PDF to Word Converter – Free PDF to DOCX with OCR",
+    description: "Convert PDFs to editable Word documents for free. Convert text-based PDFs or use OCR to extract text from scanned PDF files.",
     keywords: "scanned pdf to word converter with ocr free, pdf to word, pdf to word converter, convert scanned pdf to word, pdf to docx, pdf to word online free, browser ocr pdf to word, pdf to editable word, pdf to word no signup, pdf to word no watermark",
     path: "/pdf-to-word"
   },
