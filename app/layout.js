@@ -27,6 +27,9 @@ export const metadata = {
     icon: "/brand/icon.svg",
     shortcut: "/brand/icon.svg",
     apple: "/brand/icon.svg"
+  },
+  other: {
+    "google-adsense-account": "ca-pub-1741448458767690"
   }
 };
 
