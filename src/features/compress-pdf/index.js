@@ -106,7 +106,7 @@ export default function CompressPDFFeature({ faqs = COMPRESS_PDF_FAQS }) {
         {/* Header Hero */}
         <div className="text-center space-y-4">
           <h1 className="text-4xl font-extrabold text-slate-900 tracking-tight sm:text-5xl">
-            Compress PDF Online
+            Compress PDF Files
           </h1>
           <p className="text-lg text-slate-500 max-w-2xl mx-auto font-medium">
             Reduce PDF document file size while preserving text, vectors, and document layout. Fast, private, and 100% browser-based.

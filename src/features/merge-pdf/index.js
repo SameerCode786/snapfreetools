@@ -212,7 +212,7 @@ export default function MergePDFFeature({ faqs = MERGE_PDF_FAQS }) {
           </div>
           <div className="space-y-2">
             <h1 className="text-3xl font-black text-slate-900 tracking-tight sm:text-4xl">
-              Merge PDF Online
+              Merge PDF Files
             </h1>
             <p className="text-sm text-slate-500 font-medium leading-relaxed">
               Combine multiple PDF documents into one. Preserve original page sizes, orientations, and native vector quality.

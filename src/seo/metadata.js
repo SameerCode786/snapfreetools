@@ -188,20 +188,20 @@ export const METADATA_CONFIG = {
     path: "/pdf-to-text"
   },
   "merge-pdf": {
-    title: "Merge PDF Online – Combine PDF Files Free | SnapFreeTools",
-    description: "Merge PDF files online free. Combine multiple PDF documents into a single PDF file quickly and securely inside your browser. No signups, no uploads.",
+    title: "Merge PDF – Combine PDF Files Online for Free",
+    description: "Combine multiple PDF files into one document for free. Arrange your PDFs, merge them and download your combined PDF.",
     keywords: "merge pdf, merge pdf files, combine pdf, combine pdf files, pdf merger, merge pdfs online, free pdf merger, combine multiple pdfs",
     path: "/merge-pdf"
   },
   "split-pdf": {
-    title: "Split PDF Online Free – Separate & Extract PDF Pages",
-    description: "Split PDF files online free. Separate PDF pages, extract page ranges, or split into individual single-page PDFs fast and securely inside your browser. No server uploads.",
+    title: "Split PDF – Separate PDF Pages Online for Free",
+    description: "Split PDF files into separate documents or extract selected pages. Choose the pages you need and download your new PDFs for free.",
     keywords: "split pdf, split pdf online, free pdf splitter, separate pdf pages, extract pdf pages, split pdf into multiple files, divide pdf, pdf page separator",
     path: "/split-pdf"
   },
   "compress-pdf": {
-    title: "Compress PDF Online - Reduce PDF File Size Free | SnapFreeTools",
-    description: "Compress PDF files online free. Reduce PDF document file size while preserving selectable text, vector graphics, and original document layout inside your browser.",
+    title: "Compress PDF – Reduce PDF File Size Online for Free",
+    description: "Reduce PDF file size with our free online PDF compressor. Create smaller PDF files for easier sharing, uploading and storage.",
     keywords: "compress pdf, compress pdf online, free pdf compressor, reduce pdf size, make pdf smaller, reduce pdf file size, optimize pdf, pdf compressor online",
     path: "/compress-pdf"
   },
