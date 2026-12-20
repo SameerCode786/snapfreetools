@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Suspense } from "react";
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
@@ -87,6 +88,19 @@ export default function Page() {
       }>
         <OrganizePDFFeature />
       </Suspense>
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm text-slate-600">
+        <p className="leading-relaxed">
+          Need to fix page orientation or join multiple documents first? Use{" "}
+          <Link href="/rotate-pdf" className="text-amber-700 font-semibold hover:underline">
+            Rotate PDF pages
+          </Link>{" "}
+          or{" "}
+          <Link href="/merge-pdf" className="text-amber-700 font-semibold hover:underline">
+            Combine PDF files
+          </Link>{" "}
+          before arranging your final page order.
+        </p>
+      </section>
     </>
   );
 }

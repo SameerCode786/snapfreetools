@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { generatePageMetadata } from "@/seo/metadata";
 import { getSoftwareApplicationSchema, getFAQSchema, getBreadcrumbSchema } from "@/features/student-hub/utils/schemaMappers";
 import { JsonLd } from "@/seo/structured-data";
@@ -31,6 +32,19 @@ export default function Page() {
       {faqSchema && <JsonLd schema={faqSchema} />}
       {breadcrumbSchema && <JsonLd schema={breadcrumbSchema} />}
       <PDFToJPGFeature faqs={PDF_TO_JPG_FAQS} />
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm text-slate-600">
+        <p className="leading-relaxed">
+          Need lossless transparency or only the original embedded photos? Try{" "}
+          <Link href="/pdf-to-png" className="text-amber-700 font-semibold hover:underline">
+            Convert PDF to PNG
+          </Link>{" "}
+          for full-page PNGs, or{" "}
+          <Link href="/extract-pdf-images" className="text-amber-700 font-semibold hover:underline">
+            Extract embedded images from PDF
+          </Link>{" "}
+          to pull original photos without converting entire pages.
+        </p>
+      </section>
     </>
   );
 }
