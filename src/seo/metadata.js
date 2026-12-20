@@ -80,8 +80,8 @@ export const METADATA_CONFIG = {
     path: "/accessibility"
   },
   "image-compressor": {
-    title: "Compress Image to 20KB, 50KB, 100KB, 200KB Online Free",
-    description: "Compress JPG, PNG, WebP, and AVIF images to target sizes like 20KB, 50KB, 100KB, or 200KB free. Private in-browser compression with no file uploads.",
+    title: "Image Compressor – Reduce Image File Size Online Free",
+    description: "Compress images online for free to reduce file size for websites, uploads and sharing. Choose your compression settings and download your images.",
     keywords: "compress image to 50kb, compress image to 100kb, compress image to 20kb, compress image to 200kb, reduce image size in kb online free, image compressor, compress image online, convert png to jpg, jpg to webp",
     path: "/image-compressor"
   },
@@ -158,8 +158,8 @@ export const METADATA_CONFIG = {
     path: "/word-counter"
   },
   "case-converter": {
-    title: "Case Converter Online - Convert Text to Uppercase, Lowercase & More",
-    description: "Convert text to uppercase, lowercase, title case, sentence case, camelCase, snake_case, kebab-case and more. Free online case converter with advanced text tools. 100% client-side and private.",
+    title: "Case Converter – Change Text Case Online for Free",
+    description: "Convert text to uppercase, lowercase, title case and sentence case instantly with our free online case converter.",
     keywords: "case converter, online case converter, text case converter, uppercase converter, lowercase converter, title case converter, sentence case converter, camelcase converter, snake case converter, kebab case converter, slug converter, text transformer, private case converter, free case converter",
     path: "/case-converter"
   },
@@ -176,8 +176,8 @@ export const METADATA_CONFIG = {
     path: "/word-to-pdf"
   },
   "pdf-to-jpg": {
-    title: "PDF to JPG Converter – Convert PDF to Images Online Free",
-    description: "Convert PDF to JPG online free. Extract pages from your PDF documents into high-quality JPG or JPEG images securely inside your browser. No signups, no uploads.",
+    title: "PDF to JPG – Convert PDF to JPG Online for Free",
+    description: "Convert PDF pages into JPG images online for free. Download your converted images for easy sharing and use.",
     keywords: "pdf to jpg, pdf to jpeg, convert pdf to jpg, pdf pages to images, free pdf to jpg converter, online pdf to jpg, pdf image extractor",
     path: "/pdf-to-jpg"
   },
@@ -344,8 +344,8 @@ export const METADATA_CONFIG = {
     path: "/admission-calculator"
   },
   "loan-calculator": {
-    title: "Loan Calculator & Amortization Schedule with Extra Payments | SnapFreeTools",
-    description: "Calculate loan payments, view a yearly or monthly amortization schedule, and model extra monthly, yearly, or one-time payments with interest and time saved.",
+    title: "Loan Calculator – Calculate Monthly Loan Payments",
+    description: "Estimate monthly loan payments, total interest and repayment costs using your loan amount, interest rate and repayment term.",
     keywords: "loan calculator, loan amortization schedule, extra payments, loan payoff calculator, monthly payment, amortization table",
     path: "/loan-calculator"
   },
