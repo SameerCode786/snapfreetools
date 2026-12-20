@@ -254,8 +254,8 @@ export const METADATA_CONFIG = {
     path: "/pdf-to-excel"
   },
   "pdf-to-powerpoint": {
-    title: "PDF to PowerPoint Converter Free – Convert PDF to PPTX",
-    description: "Convert PDF to PowerPoint online for free. Turn PDF pages into editable or high-fidelity PPTX slides in your browser with private client-side processing.",
+    title: "PDF to PowerPoint – Free PDF to PPTX Converter",
+    description: "Convert PDF files to PowerPoint presentations online for free. Turn PDF pages into PPTX slides and download your presentation.",
     keywords: "pdf to powerpoint, pdf to ppt, pdf to pptx, convert pdf to powerpoint, convert pdf to ppt, pdf to powerpoint converter, pdf to powerpoint online, convert PDF into editable PowerPoint, PDF presentation converter, PDF to PPTX converter, free pdf to powerpoint, private pdf to powerpoint, client side pdf to pptx",
     path: "/pdf-to-powerpoint"
   },

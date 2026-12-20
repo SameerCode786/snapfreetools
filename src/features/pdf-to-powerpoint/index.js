@@ -218,7 +218,7 @@ export default function PDFToPowerPointFeature({ faqs = FAQS_DATA }) {
         {/* Hero Section */}
         <div className="text-center space-y-4">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-            PDF to PowerPoint Converter — Convert PDF to PPTX Online
+            PDF to PowerPoint Converter
           </h1>
           <p className="text-sm sm:text-base text-slate-500 max-w-2xl mx-auto font-medium">
             Convert PDF pages into downloadable Microsoft PowerPoint presentation files (.pptx) directly in your browser. Free, private, and client-side.
