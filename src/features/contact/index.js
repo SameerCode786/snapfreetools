@@ -183,18 +183,38 @@ export default function ContactFeature() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 pb-24">
-      <section className="pt-20 pb-12 px-4 text-center max-w-4xl mx-auto">
-        <span className="text-xs font-bold tracking-widest text-emerald-600 uppercase mb-4 block">CONTACT SNAPFREETOOLS</span>
-        <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6">How can we help?</h1>
-        <p className="text-lg text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
-          Have a question, found a bug, or want to suggest a new tool? Send us a message and we’ll review it as soon as possible.
-        </p>
-        <div className="flex flex-wrap justify-center gap-6 text-sm font-medium text-slate-700">
-          <span className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> Clear communication</span>
-          <span className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> Privacy-conscious handling</span>
-          <span className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> Helpful feedback welcome</span>
+      <section
+        className="relative pt-12 pb-16 px-4 bg-cover bg-center bg-no-repeat mb-8"
+        style={{ backgroundImage: "url('/assets/images/contact/hero-background.png')" }}
+      >
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 text-left">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 border border-slate-200 text-xs font-semibold text-slate-600 mb-5 shadow-sm">
+              <Link href="/" className="hover:text-emerald-600 transition-colors">Home</Link>
+              <span>&gt;</span>
+              <span className="text-slate-900">Contact</span>
+            </div>
+            <span className="text-xs font-bold tracking-widest text-emerald-600 uppercase mb-3 block">CONTACT SNAPFREETOOLS</span>
+            <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
+              How can we <span className="text-amber-500">help?</span>
+            </h1>
+            <p className="text-base md:text-lg text-slate-600 mb-6 max-w-xl leading-relaxed">
+              Have a question, found a bug, or want to suggest a new tool? Send us a message and we’ll review it as soon as possible.
+            </p>
+            <div className="flex flex-wrap gap-5 text-sm font-medium text-slate-700">
+              <span className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> Clear communication</span>
+              <span className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> Privacy-conscious handling</span>
+              <span className="flex items-center gap-2"><CheckCircle size={16} className="text-emerald-500" /> Helpful &amp; timely response</span>
+            </div>
+          </div>
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <img
+              src="/assets/images/contact/contact-badge-green-orange.svg"
+              alt="Contact SnapFreeTools Support"
+              className="w-full max-w-sm h-auto object-contain drop-shadow-md"
+            />
+          </div>
         </div>
-        <p className="text-sm text-slate-500 mt-6">We usually review messages within a reasonable timeframe.</p>
       </section>
 
       <div className="max-w-6xl mx-auto px-4 mb-20">

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" role="img" aria-labelledby="title">
+<title id="title">Get in touch</title>
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#064e3b"/><stop offset="1" stop-color="#047857"/></linearGradient><path id="ring" d="M160 46 a114 114 0 1 1 0 228 a114 114 0 1 1 0 -228"/></defs>
+<style>.spin{transform-origin:160px 160px;animation:rotate 12s linear infinite}@keyframes rotate{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}</style>
+<circle cx="160" cy="160" r="151" fill="url(#bg)"/><circle cx="160" cy="160" r="143" fill="none" stroke="#fbbf24" stroke-opacity=".24"/><circle cx="160" cy="160" r="80" fill="none" stroke="#fbbf24" stroke-opacity=".35"/>
+<g class="spin"><text fill="#fbbf24" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3" textLength="716" lengthAdjust="spacing"><textPath href="#ring">GET IN TOUCH &#8226; GET IN TOUCH &#8226; GET IN TOUCH &#8226; </textPath></text></g>
+<path d="M137 183 L183 137 M143 137 H183 V177" fill="none" stroke="#fbbf24" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
