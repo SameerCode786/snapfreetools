@@ -272,8 +272,8 @@ export const METADATA_CONFIG = {
     path: "/sign-pdf"
   },
   "extract-pdf-images": {
-    title: "Extract Images from PDF Free – Save PDF Photos Online",
-    description: "Pull embedded photos, logos, and graphics from any PDF file in your browser. Download individual images or save all as a ZIP with no uploads.",
+    title: "Extract Images from PDF – Free PDF Image Extractor",
+    description: "Extract images from PDF files online for free. Save embedded photos and pictures without converting entire PDF pages into images.",
     keywords: "extract images from pdf, extract images from pdf online, extract images from pdf free, pdf image extractor, extract pdf images, extract embedded images from pdf, save images from pdf, extract photos from pdf, extract pictures from pdf, extract jpg from pdf, extract png from pdf, download images from pdf, how to extract images from a pdf, how to save pictures from a pdf",
     path: "/extract-pdf-images"
   },
