@@ -98,8 +98,8 @@ export const METADATA_CONFIG = {
     path: "/calculators"
   },
   "gpa-calculator": {
-    title: "GPA Calculator - Calculate GPA Online Free",
-    description: "Calculate GPA instantly using our free GPA Calculator. Supports semester GPA, cumulative GPA, grade points and credit hours.",
+    title: "GPA Calculator – Calculate Your Grade Point Average",
+    description: "Calculate your GPA using course grades and credit hours. Plan your semester and understand your academic performance with our free GPA calculator.",
     keywords: "gpa calculator, calculate gpa, semester gpa, high school gpa, college gpa, free gpa tool",
     path: "/gpa-calculator"
   },
@@ -122,8 +122,8 @@ export const METADATA_CONFIG = {
     path: "/gpa-to-percentage"
   },
   "percentage-to-gpa": {
-    title: "Percentage to GPA Calculator",
-    description: "Convert academic percentage scores to a 4.0 scale GPA. Ideal for international admission conversions.",
+    title: "Percentage to GPA Calculator – Convert Percentage to GPA",
+    description: "Convert percentage grades to GPA using supported grading scales. Understand your estimated grade point average for academic planning.",
     keywords: "percentage to gpa, convert percent to gpa, percentage to 4.0 scale, cgpa converter",
     path: "/percentage-to-gpa"
   },
