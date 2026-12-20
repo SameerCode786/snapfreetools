@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
 import CGPACalculatorFeature from "@/features/student-hub/calculators/cgpa";
@@ -93,6 +94,15 @@ export default function Page() {
     <>
       <JsonLd schema={schema} />
       <CGPACalculatorFeature faqs={faqs} />
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm text-slate-600">
+        <p className="leading-relaxed">
+          Looking for a US 4.0-scale cumulative average? Try our{" "}
+          <Link href="/us-gpa/cumulative-gpa-calculator" className="text-amber-700 font-semibold hover:underline">
+            Cumulative GPA calculator
+          </Link>{" "}
+          designed for US college and university grading policies.
+        </p>
+      </section>
     </>
   );
 }

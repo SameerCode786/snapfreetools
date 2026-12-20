@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
 import GPACalculatorFeature from "@/features/student-hub/calculators/gpa";
@@ -93,6 +94,19 @@ export default function Page() {
     <>
       <JsonLd schema={schema} />
       <GPACalculatorFeature faqs={faqs} disableSchema={true} />
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm text-slate-600">
+        <p className="leading-relaxed">
+          Have percentage grades instead of letter grades? Use our{" "}
+          <Link href="/percentage-to-gpa" className="text-amber-700 font-semibold hover:underline">
+            Convert percentage to GPA
+          </Link>{" "}
+          tool, or explore{" "}
+          <Link href="/us-gpa" className="text-amber-700 font-semibold hover:underline">
+            US GPA calculators
+          </Link>{" "}
+          for high school, cumulative, and UC-specific grading scales.
+        </p>
+      </section>
     </>
   );
 }
