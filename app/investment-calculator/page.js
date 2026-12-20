@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
 import { INVESTMENT_FAQS } from "@/features/calculators/financial/investment-calculator/content/faqs";
@@ -73,6 +74,15 @@ export default function InvestmentCalculatorPage() {
     <>
       <JsonLd schema={graphSchema} />
       <InvestmentCalculatorSuite disableSchema={true} />
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm text-slate-600">
+        <p className="leading-relaxed">
+          Want to understand the math behind long-term investment growth? Read{" "}
+          <Link href="/blog/how-to-calculate-compound-interest" className="text-amber-700 font-semibold hover:underline">
+            How to calculate compound interest
+          </Link>{" "}
+          for formulas and examples.
+        </p>
+      </section>
     </>
   );
 }

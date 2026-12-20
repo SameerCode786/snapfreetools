@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
 import ImageCompressorFeature from "@/features/image-compressor";
@@ -73,6 +74,15 @@ export default function Page() {
     <>
       <JsonLd schema={schema} />
       <ImageCompressorFeature />
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm text-slate-600">
+        <p className="leading-relaxed">
+          Compression reduces file size by adjusting quality and encoding, while resizing changes pixel dimensions. Need to change width and height first? Use{" "}
+          <Link href="/image-resizer" className="text-amber-700 font-semibold hover:underline">
+            Resize images
+          </Link>{" "}
+          before or after compressing.
+        </p>
+      </section>
     </>
   );
 }

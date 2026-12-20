@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
 import { LOAN_CALCULATOR_FAQS } from "@/features/calculators/financial/loan-calculator/content/faqs";
@@ -73,6 +74,19 @@ export default function Page() {
     <>
       <JsonLd schema={graphSchema} />
       <LoanCalculatorFeature faqs={LOAN_CALCULATOR_FAQS} disableSchema={true} />
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm text-slate-600">
+        <p className="leading-relaxed">
+          Want to compare standard installment schedules or review step-by-step inputs? Try our{" "}
+          <Link href="/emi-calculator" className="text-amber-700 font-semibold hover:underline">
+            EMI calculator
+          </Link>{" "}
+          or read{" "}
+          <Link href="/blog/how-to-use-a-loan-calculator" className="text-amber-700 font-semibold hover:underline">
+            How to use a loan calculator
+          </Link>{" "}
+          for repayment planning tips.
+        </p>
+      </section>
     </>
   );
 }

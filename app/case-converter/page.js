@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
 
@@ -108,6 +109,15 @@ export default function Page() {
     <>
       <JsonLd schema={schema} />
       <CaseConverterFeature faqs={FAQS_DATA} />
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-12 text-sm text-slate-600">
+        <p className="leading-relaxed">
+          Preparing an essay, article, or social post after formatting text? Use our{" "}
+          <Link href="/word-counter" className="text-amber-700 font-semibold hover:underline">
+            Count words and characters
+          </Link>{" "}
+          tool to check length and reading time.
+        </p>
+      </section>
     </>
   );
 }
