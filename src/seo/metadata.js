@@ -140,8 +140,8 @@ export const METADATA_CONFIG = {
     path: "/required-gpa-calculator"
   },
   "final-grade-calculator": {
-    title: "Final Grade Calculator - Find Required Exam Score",
-    description: "Calculate the exact grade you need on your final exam to pass your class or earn an A. Quick, customizable grading weights.",
+    title: "Final Grade Calculator – What Do I Need on My Final?",
+    description: "Calculate what grade you need on your final exam to reach your target course grade. Enter your current grade, desired grade and final exam weight.",
     keywords: "final grade calculator, what do i need on my final, final exam grade calculator, class grade calculator",
     path: "/final-grade-calculator"
   },

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { generatePageMetadata } from "@/seo/metadata";
 import { JsonLd } from "@/seo/structured-data";
 import FinalGradeCalculatorFeature from "@/features/student-hub/calculators/final-grade";
@@ -93,6 +94,34 @@ export default function Page() {
     <>
       <JsonLd schema={schema} />
       <FinalGradeCalculatorFeature faqs={faqs} />
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-6 text-slate-600">
+        <h2 className="text-2xl font-bold text-slate-900">How to Calculate What Grade You Need on Your Final</h2>
+        <p className="leading-relaxed">
+          To find the exact score required on your final exam, use the standard weighted final grade formula:{" "}
+          <strong>Required Final Score = [Target Grade − Current Grade × (1 − Final Weight)] ÷ Final Weight</strong>{" "}
+          (with the final exam weight expressed as a decimal, such as 0.40 for 40%).
+        </p>
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-5 space-y-2 text-sm">
+          <h3 className="font-bold text-slate-900">Worked Examples</h3>
+          <p>
+            <strong>Example 1:</strong> Current grade <strong>80%</strong>, desired course grade <strong>85%</strong>, final exam weight <strong>40%</strong> →{" "}
+            <code>[85 − 80 × (1 − 0.40)] ÷ 0.40 = 92.5%</code> needed on the final.
+          </p>
+          <p>
+            <strong>Example 2:</strong> Current grade <strong>90%</strong>, desired course grade <strong>90%</strong>, final exam weight <strong>30%</strong> →{" "}
+            <code>[90 − 90 × (1 − 0.30)] ÷ 0.30 = 90%</code> needed on the final.
+          </p>
+        </div>
+        <h3 className="text-xl font-bold text-slate-900">Scores Above 100% or Below 0%</h3>
+        <p className="leading-relaxed">
+          If the required score exceeds <strong>100%</strong>, your target course grade cannot be reached without extra credit or a curve. If the result is <strong>0% or negative</strong>, you have already secured your target grade regardless of your final exam score.
+        </p>
+        <p className="text-sm leading-relaxed">
+          Need to compute your current weighted coursework first? Use our{" "}
+          <Link href="/grade-calculator" className="text-amber-700 font-semibold hover:underline">Grade Calculator</Link>, or plan your overall semester average with the{" "}
+          <Link href="/gpa-calculator" className="text-amber-700 font-semibold hover:underline">GPA Calculator</Link>.
+        </p>
+      </section>
     </>
   );
 }
