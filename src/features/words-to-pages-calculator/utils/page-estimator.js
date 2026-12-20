@@ -4,6 +4,7 @@ export const PAPER_SIZES = Object.freeze({
 });
 
 export const DEFAULT_FORMATTING = Object.freeze({
+  font: "Times New Roman",
   fontSize: 12,
   lineSpacing: 2,
   paperSize: "letter",
@@ -46,6 +47,15 @@ export function parsePageCountInput(input) {
   }
 
   return { status: "valid", value: pages };
+}
+
+export function parseMarginInput(input) {
+  const parsed = parsePageCountInput(input);
+  if (parsed.status !== "valid" || parsed.value > 3.5) {
+    return { status: "invalid" };
+  }
+
+  return parsed;
 }
 
 export function calculateWordsPerPage(formatting = {}) {

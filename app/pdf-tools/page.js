@@ -13,7 +13,7 @@ export const metadata = {
 };
 
 export default function Page() {
-  const liveTools = PDF_TOOLS.filter((t) => t.status === "live");
+  const liveTools = PDF_TOOLS.filter((t) => t.status === "live" && !t.future);
 
   // Structured Data schema (indexing only Live functional tools)
   const schema = {
@@ -99,7 +99,7 @@ export default function Page() {
   ];
 
   const renderToolCard = (tool) => {
-    const isLive = tool.status === "live";
+    const isLive = tool.status === "live" && !tool.future;
 
     if (!isLive) {
       return (
@@ -188,7 +188,7 @@ export default function Page() {
                     <p className="text-xs text-slate-500 font-medium">{cat.description}</p>
                   </div>
                   <span className="text-xs font-bold text-slate-400 bg-slate-100 px-2.5 py-1 rounded-full shrink-0">
-                    {cat.tools.filter(t => t.status === "live").length} Live • {cat.tools.filter(t => t.status !== "live").length} Soon
+                    {cat.tools.filter(t => t.status === "live" && !t.future).length} Live • {cat.tools.filter(t => t.status !== "live" || t.future).length} Soon
                   </span>
                 </div>
 

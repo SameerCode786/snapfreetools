@@ -38,6 +38,16 @@ export const FONT_OPTIONS = [
 ];
 
 const FONT_SAMPLE = "The quick brown fox jumps over the lazy dog 0123456789";
+const FONT_WIDTH_TOLERANCE = 0.01;
+const ESTIMATE_CHANGE_TOLERANCE = 0.000001;
+
+export function fontFallbackAffectsEstimate({ widthRatio, substituted }) {
+  return (
+    substituted === true &&
+    Number.isFinite(widthRatio) &&
+    Math.abs(widthRatio - 1) > ESTIMATE_CHANGE_TOLERANCE
+  );
+}
 
 export function measureFontMetrics(fontFamily) {
   if (typeof document === "undefined") {
@@ -71,6 +81,6 @@ export function measureFontMetrics(fontFamily) {
 
   return {
     widthRatio: selectedWidth / referenceWidth,
-    substituted: Math.abs(selectedWidth - fallbackWidth) < 0.01,
+    substituted: Math.abs(selectedWidth - fallbackWidth) < FONT_WIDTH_TOLERANCE,
   };
 }

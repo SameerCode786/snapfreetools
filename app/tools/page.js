@@ -1,11 +1,11 @@
 import Link from "next/link";
 import * as Icons from "lucide-react";
-import { getLiveTools, getGroupsByEcosystem } from "@/components/navigation/navigationIndex";
+import { getLiveTools, getLiveToolsCount, getGroupsByEcosystem } from "@/components/navigation/navigationIndex";
 import { JsonLd } from "@/seo/structured-data";
 
 export const metadata = {
   title: "Online Tools Directory - Free PDF, Calculators, Images & Text Tools | SnapFreeTools",
-  description: "Browse 40+ free online tools for PDF conversion, GPA calculators, image compression, word counting, and productivity.",
+  description: `Browse ${getLiveToolsCount()} free online tools for PDF conversion, GPA calculators, image compression, word counting, and productivity.`,
   alternates: {
     canonical: "https://www.snapfreetools.com/tools",
   },
@@ -56,7 +56,7 @@ export default function Page() {
         {/* Hero Banner */}
         <div className="text-center space-y-4 max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-1.5 py-1 px-3.5 rounded-full bg-slate-100 border border-slate-200 text-slate-800 text-[10px] font-black uppercase tracking-widest">
-            ALL TOOLS DIRECTORY
+            ALL TOOLS DIRECTORY - {liveTools.length} LIVE TOOLS
           </span>
           <h1 className="text-3xl font-black text-slate-900 tracking-tight sm:text-4xl">
             Free Online Productivity Tools
@@ -71,9 +71,10 @@ export default function Page() {
           {groups.map((group) => {
             const groupTools = liveTools.filter((t) => t.group === group);
             if (groupTools.length === 0) return null;
+            const groupId = group.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
             return (
-              <section key={group} className="space-y-4 text-left">
+              <section id={groupId} key={group} className="space-y-4 text-left">
                 <div className="border-b border-slate-200 pb-3 flex items-center justify-between">
                   <div>
                     <h2 className="text-lg font-black text-slate-900 tracking-tight">{group}</h2>

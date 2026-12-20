@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "motion/react";
 import { Search, X, ArrowRight, CornerDownLeft, Sparkles, Sliders } from "lucide-react";
 import { Icons } from "@/lib/lucide-icons";
-import { searchToolsIndex } from "./navigationIndex";
+import { getLiveToolsCount, searchToolsIndex } from "./navigationIndex";
 
 export default function SearchModal({ isOpen, onClose }) {
   const [query, setQuery] = useState("");
@@ -84,7 +84,7 @@ export default function SearchModal({ isOpen, onClose }) {
                 setQuery(e.target.value);
                 setSelectedIndex(0);
               }}
-              placeholder="Search 40+ tools (e.g. compress pdf, gpa, word count)..."
+              placeholder={`Search ${getLiveToolsCount()} tools (e.g. compress pdf, gpa, word count)...`}
               className="w-full bg-transparent text-sm font-extrabold text-slate-800 placeholder-slate-400 focus:outline-none"
             />
             {query && (

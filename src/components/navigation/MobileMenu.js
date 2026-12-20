@@ -29,8 +29,10 @@ export default function MobileMenu({ onClose }) {
   const getGroupHubPath = (group) => {
     if (group === "PDF Tools") return "/pdf-tools";
     if (group === "Calculators") return "/calculators";
+    if (group === "Text Tools") return "/tools#text-tools";
+    if (group === "Image Tools") return "/tools#image-tools";
     if (group.includes("AI")) return "/ai-tools";
-    return "/calculators";
+    return "/tools";
   };
 
   return (

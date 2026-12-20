@@ -772,6 +772,42 @@ export default function WordCounter({ faqs = [] }) {
                 Convert PDF <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
               </div>
             </Link>
+
+            <Link
+              href="/words-to-pages-calculator"
+              className="bg-white p-6 rounded-xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50/40 transition-all space-y-3 group block"
+            >
+              <div className="w-10 h-10 bg-amber-50 text-amber-700 rounded-lg flex items-center justify-center border border-amber-100">
+                <FileText size={20} />
+              </div>
+              <h3 className="font-bold text-slate-900 text-sm group-hover:text-amber-800 transition-colors">
+                Words to Pages Calculator
+              </h3>
+              <p className="text-slate-500 text-xs leading-relaxed">
+                Estimate page count from a word total and formatting choices.
+              </p>
+              <div className="text-amber-800 text-xs font-bold flex items-center gap-1 transition-all">
+                Estimate pages <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+
+            <Link
+              href="/reading-time-calculator"
+              className="bg-white p-6 rounded-xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50/40 transition-all space-y-3 group block"
+            >
+              <div className="w-10 h-10 bg-amber-50 text-amber-700 rounded-lg flex items-center justify-center border border-amber-100">
+                <Clock size={20} />
+              </div>
+              <h3 className="font-bold text-slate-900 text-sm group-hover:text-amber-800 transition-colors">
+                Reading Time Calculator
+              </h3>
+              <p className="text-slate-500 text-xs leading-relaxed">
+                Choose research-based or custom speeds. The Word Counter keeps its separate fixed 275 WPM estimate.
+              </p>
+              <div className="text-amber-800 text-xs font-bold flex items-center gap-1 transition-all">
+                Estimate reading time <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
           </div>
         </section>
 

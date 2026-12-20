@@ -14,7 +14,7 @@ export default function PDFToolsMegaMenu({ onClose }) {
 
   const renderToolLink = (tool) => {
     const IconComponent = Icons[tool.icon] || Icons.FileText;
-    const isLive = tool.status === "live";
+    const isLive = tool.status === "live" && !tool.future;
 
     if (!isLive) {
       return (
@@ -112,7 +112,7 @@ export default function PDFToolsMegaMenu({ onClose }) {
         {/* Column 2: Manage PDFs */}
         <div className="space-y-3 h-full">
           <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2">
-            Manage PDFs ({manageTools.filter(t => t.status === "live").length} Live)
+            Manage PDFs ({manageTools.filter(t => t.status === "live" && !t.future).length} Live)
           </h3>
           <ul className="space-y-1.5">
             {manageTools.map(renderToolLink)}
@@ -122,7 +122,7 @@ export default function PDFToolsMegaMenu({ onClose }) {
         {/* Column 3: Convert PDFs */}
         <div className="space-y-3 h-full">
           <h3 className="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest border-b border-slate-100 pb-2">
-            Convert PDFs ({convertTools.filter(t => t.status === "live").length} Live)
+            Convert PDFs ({convertTools.filter(t => t.status === "live" && !t.future).length} Live)
           </h3>
           <ul className="space-y-1.5">
             {convertTools.map(renderToolLink)}
@@ -146,7 +146,7 @@ export default function PDFToolsMegaMenu({ onClose }) {
               onClick={onClose}
               className="text-xs font-bold text-amber-500 hover:text-amber-600 flex items-center gap-1.5 justify-center py-2 bg-amber-50/40 hover:bg-amber-50 rounded-xl transition-all w-full text-center"
             >
-              <Icons.ArrowLeft size={12} className="rotate-180" /> View All 19 PDF Tools
+              <Icons.ArrowLeft size={12} className="rotate-180" /> View All {PDF_TOOLS.filter(t => t.status === "live" && !t.future).length} PDF Tools
             </Link>
           </div>
         </div>

@@ -7,6 +7,7 @@ import { Icons } from "@/lib/lucide-icons";
 import { ALL_TOOLS } from "@/features/tools-hub/constants/allToolsRegistry";
 import { getFAQSchema, JsonLd } from "@/seo/structured-data";
 import { getToolBrandIcon } from "@/components/icons/ToolBrandIcons";
+import { getLiveToolsCount, getLiveToolsCountForGroup, searchToolsIndex } from "@/components/navigation/navigationIndex";
 
 export default function HomeFeature() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -17,18 +18,18 @@ export default function HomeFeature() {
   const searchContainerRef = useRef(null);
 
   // Dynamic counts from registry
-  const pdfCount = ALL_TOOLS.filter(t => t.group === "PDF Tools" && t.status === "live").length;
-  const calculatorsCount = ALL_TOOLS.filter(t => t.group === "Calculators" && t.status === "live").length;
-  const textCount = ALL_TOOLS.filter(t => t.group === "Text Tools" && t.status === "live").length;
-  const imageCount = ALL_TOOLS.filter(t => t.group === "Image Tools" && t.status === "live").length;
+  const pdfCount = getLiveToolsCountForGroup("PDF Tools");
+  const calculatorsCount = getLiveToolsCountForGroup("Calculators");
+  const textCount = getLiveToolsCountForGroup("Text Tools");
+  const imageCount = getLiveToolsCountForGroup("Image Tools");
 
   // Filter tools by popular/featured
   const featuredTools = ALL_TOOLS.filter(t => 
-    t.status === "live" && ["pdf-to-word", "gpa-calculator", "word-counter", "image-compressor", "zakat-calculator"].includes(t.id)
+    t.status === "live" && !t.future && ["pdf-to-word", "gpa-calculator", "word-counter", "image-compressor", "zakat-calculator"].includes(t.id)
   );
 
   const popularCalculators = ALL_TOOLS.filter(t => 
-    t.group === "Calculators" && t.status === "live" && ["gpa-calculator", "cgpa-calculator", "sgpa-calculator", "merit-calculator", "required-gpa-calculator"].includes(t.id)
+    t.group === "Calculators" && t.status === "live" && !t.future && ["gpa-calculator", "cgpa-calculator", "sgpa-calculator", "merit-calculator", "required-gpa-calculator"].includes(t.id)
   );
 
   // Search filter effect
@@ -39,25 +40,7 @@ export default function HomeFeature() {
       return;
     }
 
-    const query = searchQuery.toLowerCase();
-    const matches = ALL_TOOLS.filter(tool => {
-      const nameMatch = tool.name.toLowerCase().includes(query);
-      const descMatch = (tool.description || "").toLowerCase().includes(query);
-      const groupMatch = tool.group.toLowerCase().includes(query);
-      const catMatch = (tool.category || "").toLowerCase().includes(query);
-      const kwMatch = (tool.keywords || "").toLowerCase().includes(query);
-      
-      return nameMatch || descMatch || groupMatch || catMatch || kwMatch;
-    });
-
-    // Sort live tools first
-    const sortedMatches = matches.sort((a, b) => {
-      if (a.status === "live" && b.status !== "live") return -1;
-      if (a.status !== "live" && b.status === "live") return 1;
-      return 0;
-    });
-
-    setSearchResults(sortedMatches);
+    setSearchResults(searchToolsIndex(searchQuery, 8));
     setFocusedIndex(-1);
   }, [searchQuery]);
 
@@ -345,7 +328,7 @@ export default function HomeFeature() {
                 <div className="flex items-center gap-2.5">
                   <Icons.Zap size={18} className="text-emerald-600 fill-emerald-500 shrink-0" />
                   <div>
-                    <div className="text-xs font-extrabold text-slate-900">62+</div>
+                    <div className="text-xs font-extrabold text-slate-900">{getLiveToolsCount()}</div>
                     <div className="text-[11px] text-slate-500 font-medium">Tools Available</div>
                   </div>
                 </div>
@@ -524,7 +507,7 @@ export default function HomeFeature() {
 
               {/* Text Category */}
               <Link
-                href="/word-counter"
+                href="/tools#text-tools"
                 className="relative overflow-hidden p-6 rounded-3xl border border-emerald-100 hover:border-emerald-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 flex flex-col justify-between bg-white"
               >
                 <div
@@ -558,7 +541,7 @@ export default function HomeFeature() {
 
               {/* Image Category */}
               <Link
-                href="/image-compressor"
+                href="/tools#image-tools"
                 className="relative overflow-hidden p-6 rounded-3xl border border-purple-100 hover:border-purple-200 shadow-sm hover:shadow-xl transition-all duration-300 group outline-none focus-visible:ring-2 focus-visible:ring-purple-500 flex flex-col justify-between bg-white"
               >
                 <div

@@ -157,6 +157,18 @@ export const METADATA_CONFIG = {
     keywords: "word counter, free word counter, online word counter, word count tool, character counter, sentence counter, paragraph counter, reading time calculator, keyword density checker, text analyzer, word counter with character count, free online word counter, word counter for essays, word counter for students, word counter for blogs, SEO word counter, word count checker, online text analyzer",
     path: "/word-counter"
   },
+  "words-to-pages-calculator": {
+    title: "Words to Pages Calculator – Single & Double Spaced | SnapFreeTools",
+    description: "Estimate pages from a word count or words from a page target. Adjust font, size, spacing, paper, and margins for a transparent formatting estimate.",
+    keywords: "words to pages calculator, how many pages is 500 words, how many pages is 1000 words double spaced, 1500 words to pages, word count to pages calculator, pages to words calculator, words to pages Times New Roman 12, single-spaced words to pages",
+    path: "/words-to-pages-calculator"
+  },
+  "reading-time-calculator": {
+    title: "Reading Time Calculator – Words to Minutes | SnapFreeTools",
+    description: "Estimate reading time from a word count or pasted text, or calculate how many words fit your available reading time at a selected speed.",
+    keywords: "reading time calculator, reading time calculator by word count, words to minutes calculator, how long to read 1000 words, how many words in 5 minutes, estimate reading time from text, custom reading speed calculator",
+    path: "/reading-time-calculator"
+  },
   "case-converter": {
     title: "Case Converter – Change Text Case Online for Free",
     description: "Convert text to uppercase, lowercase, title case and sentence case instantly with our free online case converter.",
@@ -414,6 +426,12 @@ export const METADATA_CONFIG = {
     description: "Convert public website URLs, raw HTML code, or uploaded .html files into clean PDF documents using our secure Chromium rendering engine.",
     keywords: "html to pdf, convert html to pdf, webpage to pdf, url to pdf, website to pdf converter, save webpage as pdf, online html to pdf",
     path: "/html-to-pdf"
+  },
+  "image-to-text": {
+    title: "Image to Text Converter – Free Online OCR | SnapFreeTools",
+    description: "Extract editable text from JPG, PNG, WebP images, and screenshots with browser-based OCR. Process images on your device; non-English language data may download.",
+    keywords: "image to text converter, extract text from image online, screenshot to text converter, jpg to text converter, png to editable text, OCR online without signup, copy text from screenshot, batch image to text converter, image to text without uploading",
+    path: "/image-to-text"
   }
 };
 

@@ -17,7 +17,7 @@ export default function CalculatorsHubPage() {
   const faqSchema = getFAQSchema(CALCULATORS_FAQS);
   
   // Extract live calculators for the ItemList schema
-  const calculators = getCalculatorsList().filter(c => c.status === "live");
+  const calculators = getCalculatorsList().filter(c => c.status === "live" && !c.future);
 
   const schema = {
     "@context": "https://schema.org",

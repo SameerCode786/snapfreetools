@@ -28,6 +28,9 @@ export default function CalculatorsHubFeature({ faqs }) {
     () => filterCalculators(allCalculators, searchQuery, selectedCategory),
     [allCalculators, searchQuery, selectedCategory]
   );
+  const liveFilteredCalculators = filteredCalculators.filter(
+    (calculator) => calculator.status === "live" && !calculator.future
+  );
 
   // Extract featured and popular ones (only from live, visible tools)
   const featuredCalculators = useMemo(() => 
@@ -97,7 +100,7 @@ export default function CalculatorsHubFeature({ faqs }) {
             <h2 className="text-xl font-bold text-slate-900">
               {searchQuery !== "" ? "Search Results" : "All Calculators"}
               <span className="ml-2 text-sm font-semibold text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-                {filteredCalculators.length}
+                {liveFilteredCalculators.length} Live
               </span>
             </h2>
             <SharePageButton />

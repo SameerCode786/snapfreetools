@@ -4,15 +4,15 @@ import React from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Icons } from "@/lib/lucide-icons";
-import { ALL_TOOLS } from "@/features/tools-hub/constants/allToolsRegistry";
 import { getAboutSchema, getAboutBreadcrumbSchema, JsonLd } from "@/seo/structured-data";
+import { getLiveToolsCountForGroup } from "@/components/navigation/navigationIndex";
 
 export default function AboutFeature() {
   // Dynamic counts from registry
-  const pdfCount = ALL_TOOLS.filter(t => t.group === "PDF Tools" && t.status === "live").length;
-  const calculatorsCount = ALL_TOOLS.filter(t => t.group === "Calculators" && t.status === "live").length;
-  const textCount = ALL_TOOLS.filter(t => t.group === "Text Tools" && t.status === "live").length;
-  const imageCount = ALL_TOOLS.filter(t => t.group === "Image Tools" && t.status === "live").length;
+  const pdfCount = getLiveToolsCountForGroup("PDF Tools");
+  const calculatorsCount = getLiveToolsCountForGroup("Calculators");
+  const textCount = getLiveToolsCountForGroup("Text Tools");
+  const imageCount = getLiveToolsCountForGroup("Image Tools");
 
   return (
     <>

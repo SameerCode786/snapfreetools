@@ -10,6 +10,7 @@ import MobileMenu from "@/components/navigation/MobileMenu";
 import ToolsMegaMenu from "@/components/navigation/ToolsMegaMenu";
 import AIToolsMegaMenu from "@/components/navigation/AIToolsMegaMenu";
 import ResourcesDropdown from "@/components/navigation/ResourcesDropdown";
+import { getLiveToolsCount } from "@/components/navigation/navigationIndex";
 
 const SearchModal = dynamic(() => import("@/components/navigation/SearchModal"));
 
@@ -239,7 +240,7 @@ export default function Header() {
                   className="w-full flex items-center justify-between bg-slate-50 border border-slate-200 p-3 rounded-2xl text-xs font-bold text-slate-500"
                 >
                   <span className="flex items-center gap-2">
-                    <Search size={16} className="text-amber-500" /> Search 40+ Tools...
+                    <Search size={16} className="text-amber-500" /> Search {getLiveToolsCount()} Tools...
                   </span>
                   <span className="text-[9px] bg-white border border-slate-200 px-1.5 py-0.5 rounded font-black text-slate-400">
                     ⌘K

@@ -1,6 +1,6 @@
 /**
  * Navigation Index Data Layer
- * Provides lightweight navigation selectors and fast pre-indexed query operations for 3,000+ tools.
+ * Provides lightweight navigation selectors and indexed queries for the tool registry.
  * Single source of truth is derived directly from ALL_TOOLS in allToolsRegistry.js.
  */
 
@@ -19,9 +19,11 @@ export const NAVIGATION_ITEMS = ALL_TOOLS.map((tool) => ({
   icon: tool.icon || "FileText",
   featured: Boolean(tool.featured),
   popular: Boolean(tool.popular),
+  navigationPriority: Boolean(tool.navigationPriority),
   status: tool.status || "live",
   future: Boolean(tool.future),
   tags: Array.isArray(tool.tags) ? tool.tags : [],
+  keywords: typeof tool.keywords === "string" ? tool.keywords : "",
 }));
 
 /**
@@ -33,12 +35,19 @@ const LIVE_TOOL_COUNTS_BY_GROUP = NAVIGATION_ITEMS.reduce((acc, item) => {
   }
   return acc;
 }, {});
+const LIVE_TOOL_COUNT = NAVIGATION_ITEMS.filter(
+  (item) => item.status === "live" && !item.future
+).length;
 
 /**
  * Fast O(1) selector for live tools count for a given group.
  */
 export function getLiveToolsCountForGroup(group) {
   return LIVE_TOOL_COUNTS_BY_GROUP[group] || 0;
+}
+
+export function getLiveToolsCount() {
+  return LIVE_TOOL_COUNT;
 }
 
 /**
@@ -76,15 +85,16 @@ export function getSubcategoriesByGroup(group) {
 
 /**
  * Returns a curated list of live tools for a group (capped at limit, default 16).
- * Prioritizes popular and featured tools first.
+ * Prioritizes navigation-specific, popular, and featured tools.
  */
 export function getCuratedToolsForGroup(group, limit = 16) {
   const tools = NAVIGATION_ITEMS.filter(
     (item) => item.group === group && item.status === "live" && !item.future
   );
 
-  // Sort by popular/featured first
   const sorted = [...tools].sort((a, b) => {
+    if (a.navigationPriority && !b.navigationPriority) return -1;
+    if (!a.navigationPriority && b.navigationPriority) return 1;
     if (a.popular && !b.popular) return -1;
     if (!a.popular && b.popular) return 1;
     if (a.featured && !b.featured) return -1;
@@ -108,6 +118,8 @@ export function getCuratedToolsForSubcategory(group, subcategory, limit = 6) {
   );
 
   const sorted = [...tools].sort((a, b) => {
+    if (a.navigationPriority && !b.navigationPriority) return -1;
+    if (!a.navigationPriority && b.navigationPriority) return 1;
     if (a.popular && !b.popular) return -1;
     if (!a.popular && b.popular) return 1;
     return a.name.localeCompare(b.name);
@@ -121,15 +133,15 @@ export function getCuratedToolsForSubcategory(group, subcategory, limit = 6) {
  */
 export function getFeaturedToolForGroup(group) {
   return (
-    NAVIGATION_ITEMS.find((t) => t.group === group && t.featured && t.status === "live") ||
-    NAVIGATION_ITEMS.find((t) => t.group === group && t.status === "live") ||
+    NAVIGATION_ITEMS.find((t) => t.group === group && t.featured && t.status === "live" && !t.future) ||
+    NAVIGATION_ITEMS.find((t) => t.group === group && t.status === "live" && !t.future) ||
     null
   );
 }
 
 /**
  * Instant indexed search query method.
- * Searches name, slug, group, category, subcategory, description, and tags.
+ * Searches names, categories, descriptions, tags, and SEO keywords.
  * Returns up to limit (default 8) matching live tool entries.
  */
 export function searchToolsIndex(query = "", limit = 8) {
@@ -148,8 +160,9 @@ export function searchToolsIndex(query = "", limit = 8) {
     const subcatMatch = item.subcategory.toLowerCase().includes(q);
     const descMatch = item.description.toLowerCase().includes(q);
     const tagMatch = item.tags.some((tag) => tag.toLowerCase().includes(q));
+    const keywordMatch = item.keywords.toLowerCase().includes(q);
 
-    return nameMatch || slugMatch || groupMatch || catMatch || subcatMatch || descMatch || tagMatch;
+    return nameMatch || slugMatch || groupMatch || catMatch || subcatMatch || descMatch || tagMatch || keywordMatch;
   });
 
   return matched.slice(0, limit);
@@ -158,6 +171,7 @@ export function searchToolsIndex(query = "", limit = 8) {
 export default {
   NAVIGATION_ITEMS,
   getLiveTools,
+  getLiveToolsCount,
   getLiveToolsCountForGroup,
   getToolsByEcosystem,
   getGroupsByEcosystem,

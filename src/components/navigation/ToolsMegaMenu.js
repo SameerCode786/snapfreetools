@@ -26,7 +26,10 @@ export default function ToolsMegaMenu({ onClose }) {
   const getGroupHubPath = (group) => {
     if (group === "PDF Tools") return "/pdf-tools";
     if (group === "Calculators") return "/calculators";
-    return "/calculators";
+    if (group === "Text Tools") return "/tools#text-tools";
+    if (group === "Image Tools") return "/tools#image-tools";
+    if (group.includes("AI")) return "/ai-tools";
+    return "/tools";
   };
 
   // Subcategories for active group

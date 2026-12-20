@@ -166,8 +166,18 @@ export const ALL_TOOLS = [
     icon: "ArrowLeftRight",
     featured: false,
     popular: false,
+    navigationPriority: true,
     status: "live",
-    future: false
+    future: false,
+    tags: [
+      "quarter credits to semester credits calculator",
+      "quarter hours to semester hours calculator",
+      "convert quarter credits to semester credits",
+      "semester credits to quarter credits",
+      "college transfer credit conversion",
+      "90 quarter credits to semester credits",
+      "180 quarter credits to semester credits"
+    ]
   },
   {
     id: "admission-calculator",
@@ -943,6 +953,47 @@ export const ALL_TOOLS = [
     status: "live",
     future: false
   },
+  {
+    id: "words-to-pages-calculator",
+    name: "Words to Pages Calculator",
+    slug: "words-to-pages-calculator",
+    group: "Text Tools",
+    category: "Text Tools",
+    description: "Estimate pages from a word count or words from a page target using common document formatting.",
+    icon: "FileText",
+    featured: false,
+    popular: false,
+    status: "live",
+    future: false,
+    tags: [
+      "words to pages calculator",
+      "word count to pages",
+      "pages to words calculator",
+      "essay page count",
+      "estimate pages from words"
+    ]
+  },
+  {
+    id: "reading-time-calculator",
+    name: "Reading Time Calculator",
+    slug: "reading-time-calculator",
+    group: "Text Tools",
+    category: "Text Tools",
+    description: "Estimate reading time by word count or calculate how many words fit your available time at a selected speed.",
+    icon: "Clock",
+    featured: false,
+    popular: false,
+    status: "live",
+    future: false,
+    tags: [
+      "reading time calculator by word count",
+      "how long does it take to read 1000 words",
+      "words to minutes calculator",
+      "how many words can I read in 5 minutes",
+      "calculate reading time at 200 WPM",
+      "estimate reading time from text"
+    ]
+  },
 
   // --- IMAGE TOOLS ---
   {
@@ -970,6 +1021,28 @@ export const ALL_TOOLS = [
     popular: true,
     status: "live",
     future: false
+  },
+  {
+    id: "image-to-text",
+    name: "Image to Text Converter",
+    slug: "image-to-text",
+    group: "Image Tools",
+    category: "Image Tools",
+    description: "Extract editable text from JPG, PNG, and WebP images with browser-based OCR.",
+    icon: "Image",
+    featured: false,
+    popular: false,
+    status: "live",
+    future: false,
+    tags: [
+      "extract text from image online",
+      "screenshot to text converter",
+      "JPG to text converter",
+      "PNG to editable text",
+      "OCR online without signup",
+      "copy text from screenshot",
+      "batch image to text converter"
+    ]
   },
 
   // --- AI TOOLS ---
