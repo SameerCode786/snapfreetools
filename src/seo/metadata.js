@@ -427,6 +427,12 @@ export const METADATA_CONFIG = {
     keywords: "html to pdf, convert html to pdf, webpage to pdf, url to pdf, website to pdf converter, save webpage as pdf, online html to pdf",
     path: "/html-to-pdf"
   },
+  "hours-calculator": {
+    title: "Hours Calculator – Calculate Time Between Two Times",
+    description: "Calculate hours and minutes between two times with our free Hours Calculator. Deduct breaks, calculate work hours and convert time to decimal hours.",
+    keywords: "hours calculator, time between two times, work hours calculator, calculate hours worked, decimal hours calculator, overnight hours calculator",
+    path: "/hours-calculator"
+  },
   "image-to-text": {
     title: "Image to Text Converter – Free Online OCR | SnapFreeTools",
     description: "Extract editable text from JPG, PNG, WebP images, and screenshots with browser-based OCR. Process images on your device; non-English language data may download.",
