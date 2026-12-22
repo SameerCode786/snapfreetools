@@ -1430,7 +1430,18 @@ export const ALL_TOOLS = [
     future: false,
     keywords: "nust ibcc equivalence calculator, ibcc equivalence calculator, o level equivalence, a level equivalence, ibcc 2026",
     tags: ["nust ibcc equivalence", "o level equivalence", "a level equivalence", "ibcc 2026"]
-  }
+  },
+  {
+    id: "hours-calculator",
+    name: "Hours Calculator",
+    slug: "hours-calculator",
+    group: "Calculators",
+    category: "Time & Utility",
+    status: "live",
+    icon: "Clock",
+    description: "Calculate hours and minutes between two times, deduct unpaid breaks, and convert to decimal hours.",
+    keywords: "hours calculator, time duration, work hours, decimal hours",
+  },
 ];
 
 // Helper selectors
