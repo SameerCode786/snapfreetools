@@ -1442,6 +1442,17 @@ export const ALL_TOOLS = [
     description: "Calculate hours and minutes between two times, deduct unpaid breaks, and convert to decimal hours.",
     keywords: "hours calculator, time duration, work hours, decimal hours",
   },
+  {
+    id: "time-card-calculator",
+    name: "Time Card Calculator",
+    slug: "time-card-calculator",
+    group: "Calculators",
+    category: "Time & Utility",
+    status: "live",
+    icon: "Calendar",
+    description: "Calculate weekly or biweekly work hours, deduct unpaid breaks, track overtime thresholds, and export CSV timesheets.",
+    keywords: "time card calculator, weekly timesheet, biweekly time card, overtime calculator",
+  },
 ];
 
 // Helper selectors

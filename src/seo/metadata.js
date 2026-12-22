@@ -427,6 +427,12 @@ export const METADATA_CONFIG = {
     keywords: "html to pdf, convert html to pdf, webpage to pdf, url to pdf, website to pdf converter, save webpage as pdf, online html to pdf",
     path: "/html-to-pdf"
   },
+  "time-card-calculator": {
+    title: "Time Card Calculator – Free Weekly Timesheet Calculator",
+    description: "Calculate weekly or biweekly work hours with our free Time Card Calculator. Deduct breaks, track daily hours and export your timesheet.",
+    keywords: "time card calculator, free time card calculator, weekly time card calculator, biweekly time card calculator, timesheet calculator, time clock calculator",
+    path: "/time-card-calculator"
+  },
   "hours-calculator": {
     title: "Hours Calculator – Calculate Time Between Two Times",
     description: "Calculate hours and minutes between two times with our free Hours Calculator. Deduct breaks, calculate work hours and convert time to decimal hours.",
