@@ -1453,6 +1453,17 @@ export const ALL_TOOLS = [
     description: "Calculate weekly or biweekly work hours, deduct unpaid breaks, track overtime thresholds, and export CSV timesheets.",
     keywords: "time card calculator, weekly timesheet, biweekly time card, overtime calculator",
   },
+  {
+    id: "paycheck-calculator",
+    name: "US Paycheck Calculator",
+    slug: "paycheck-calculator",
+    group: "Calculators",
+    category: "Financial",
+    status: "live",
+    icon: "DollarSign",
+    description: "Estimate 2026 & 2027 US federal withholding (IRS Pub 15-T), Social Security, Medicare, and take-home pay.",
+    keywords: "paycheck calculator, take home pay, federal withholding, W-4 calculator",
+  },
 ];
 
 // Helper selectors

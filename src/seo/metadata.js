@@ -421,11 +421,11 @@ export const METADATA_CONFIG = {
     keywords: "png to pdf, png to pdf converter, convert png to pdf, convert png to pdf online, png images to pdf, png to pdf online, combine png images into pdf, convert multiple png to pdf, png to one pdf, png to pdf free",
     path: "/png-to-pdf"
   },
-  "html-to-pdf": {
-    title: "HTML to PDF Converter Free – Convert Webpages to PDF Online | SnapFreeTools",
-    description: "Convert public website URLs, raw HTML code, or uploaded .html files into clean PDF documents using our secure Chromium rendering engine.",
-    keywords: "html to pdf, convert html to pdf, webpage to pdf, url to pdf, website to pdf converter, save webpage as pdf, online html to pdf",
-    path: "/html-to-pdf"
+  "paycheck-calculator": {
+    title: "US Paycheck Calculator – 2026 & 2027 Take-Home Pay",
+    description: "Estimate your 2026 or 2027 US paycheck with IRS Publication 15-T federal withholding, Social Security, Medicare, W-4 adjustments, and pre-tax deductions.",
+    keywords: "paycheck calculator, us paycheck calculator, take home pay calculator, salary paycheck calculator, hourly paycheck calculator, biweekly paycheck calculator",
+    path: "/paycheck-calculator"
   },
   "time-card-calculator": {
     title: "Time Card Calculator – Free Weekly Timesheet Calculator",
@@ -438,6 +438,12 @@ export const METADATA_CONFIG = {
     description: "Calculate hours and minutes between two times with our free Hours Calculator. Deduct breaks, calculate work hours and convert time to decimal hours.",
     keywords: "hours calculator, time between two times, work hours calculator, calculate hours worked, decimal hours calculator, overnight hours calculator",
     path: "/hours-calculator"
+  },
+  "html-to-pdf": {
+    title: "HTML to PDF Converter Free – Convert Webpages to PDF Online | SnapFreeTools",
+    description: "Convert public website URLs, raw HTML code, or uploaded .html files into clean PDF documents using our secure Chromium rendering engine.",
+    keywords: "html to pdf, convert html to pdf, webpage to pdf, url to pdf, website to pdf converter, save webpage as pdf, online html to pdf",
+    path: "/html-to-pdf"
   },
   "image-to-text": {
     title: "Image to Text Converter – Free Online OCR | SnapFreeTools",
