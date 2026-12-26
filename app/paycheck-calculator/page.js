@@ -85,7 +85,10 @@ export default function PaycheckCalculatorPage() {
           US Paycheck Calculator
         </h1>
         <p className="text-base text-slate-600 max-w-2xl leading-relaxed">
-          Estimate your 2026 or 2027 federal income tax withholding (IRS Publication 15-T Worksheet 1A), Social Security, Medicare, and estimated remaining pay directly in your browser.
+          Estimate your 2026 or 2027 federal income tax withholding (IRS Publication 15-T Worksheet 1A), Social Security, Medicare, and estimated remaining pay directly in your browser.{" "}
+          <Link href="/paycheck-calculator/texas" className="text-emerald-700 font-semibold hover:underline">
+            Texas Paycheck Calculator ($0 State Tax) →
+          </Link>
         </p>
       </header>
 

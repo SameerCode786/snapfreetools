@@ -9,7 +9,7 @@ const fmt = (n) =>
     ? n.toLocaleString("en-US", { style: "currency", currency: "USD" })
     : "—";
 
-export default function PaycheckCalculatorFeature() {
+export default function PaycheckCalculatorFeature({ stateConfig = null } = {}) {
   const [taxYear, setTaxYear] = useState(2026);
   const [payType, setPayType] = useState("salary"); // "salary" | "hourly" | "gross"
   const [annualSalary, setAnnualSalary] = useState("62400");
@@ -33,8 +33,8 @@ export default function PaycheckCalculatorFeature() {
   const [postTaxDeductions, setPostTaxDeductions] = useState("0");
   const [ytdSs, setYtdSs] = useState("0");
   const [ytdMed, setYtdMed] = useState("0");
-  const [manualStateTax, setManualStateTax] = useState("");
-  const [manualLocalTax, setManualLocalTax] = useState("");
+  const [manualStateTax, setManualStateTax] = useState(stateConfig?.defaultStateTax ?? "");
+  const [manualLocalTax, setManualLocalTax] = useState(stateConfig?.defaultLocalTax ?? "");
 
   const [copied, setCopied] = useState(false);
 

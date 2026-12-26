@@ -1464,6 +1464,17 @@ export const ALL_TOOLS = [
     description: "Estimate 2026 & 2027 US federal withholding (IRS Pub 15-T), Social Security, Medicare, and take-home pay.",
     keywords: "paycheck calculator, take home pay, federal withholding, W-4 calculator",
   },
+  {
+    id: "paycheck-calculator-texas",
+    name: "Texas Paycheck Calculator",
+    slug: "paycheck-calculator/texas",
+    group: "Calculators",
+    category: "Financial",
+    status: "live",
+    icon: "DollarSign",
+    description: "Estimate 2026 & 2027 Texas take-home pay with $0 state income tax, IRS Pub 15-T federal withholding, and FICA.",
+    keywords: "texas paycheck calculator, tx take home pay, texas salary calculator",
+  },
 ];
 
 // Helper selectors

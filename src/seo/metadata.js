@@ -427,6 +427,12 @@ export const METADATA_CONFIG = {
     keywords: "paycheck calculator, us paycheck calculator, take home pay calculator, salary paycheck calculator, hourly paycheck calculator, biweekly paycheck calculator",
     path: "/paycheck-calculator"
   },
+  "paycheck-calculator-texas": {
+    title: "Texas Paycheck Calculator – 2026 & 2027 Take-Home Pay",
+    description: "Calculate your 2026 or 2027 Texas paycheck with $0 state income tax, IRS Publication 15-T federal withholding, Social Security, Medicare, and pre-tax deductions.",
+    keywords: "texas paycheck calculator, tx paycheck calculator, texas take home pay calculator, texas salary paycheck calculator, texas hourly paycheck calculator",
+    path: "/paycheck-calculator/texas"
+  },
   "time-card-calculator": {
     title: "Time Card Calculator – Free Weekly Timesheet Calculator",
     description: "Calculate weekly or biweekly work hours with our free Time Card Calculator. Deduct breaks, track daily hours and export your timesheet.",
