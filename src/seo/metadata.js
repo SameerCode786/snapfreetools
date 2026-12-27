@@ -439,6 +439,12 @@ export const METADATA_CONFIG = {
     keywords: "california paycheck calculator, ca paycheck calculator, california take home pay calculator, california salary calculator after taxes, california sdi tax",
     path: "/paycheck-calculator/california"
   },
+  "paycheck-calculator-florida": {
+    title: "Florida Paycheck Calculator – 2026 & 2027 Take-Home Pay",
+    description: "Calculate your 2026 or 2027 Florida take-home pay with $0 state income tax, IRS Publication 15-T federal withholding, Social Security, Medicare, and pre-tax deductions.",
+    keywords: "florida paycheck calculator, fl paycheck calculator, florida take home pay calculator, florida salary paycheck calculator, florida hourly paycheck calculator, florida paycheck calculator 2027",
+    path: "/paycheck-calculator/florida"
+  },
   "time-card-calculator": {
     title: "Time Card Calculator – Free Weekly Timesheet Calculator",
     description: "Calculate weekly or biweekly work hours with our free Time Card Calculator. Deduct breaks, track daily hours and export your timesheet.",

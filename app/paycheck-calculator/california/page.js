@@ -22,7 +22,7 @@ const CALIFORNIA_FAQS = [
   {
     question: "Does California tax HSA contributions?",
     answer:
-      "Yes. California does not conform to federal Health Savings Account (HSA) rules. Pre-tax Section 125 HSA contributions reduce federal income tax, FICA, and California SDI wages (per EDD DE 231TP), but they do not reduce California PIT taxable wages.",
+      "Yes. California does not conform to federal Health Savings Account (HSA) rules. Pre-tax Section 125 HSA contributions reduce federal income tax and FICA wages, but remain subject to California PIT and California SDI (per EDD DE 231TP).",
   },
   {
     question: "Do Traditional 401(k) contributions reduce California state income tax?",
@@ -149,8 +149,8 @@ export default function CaliforniaPaycheckCalculatorPage() {
             California paychecks deduct federal income tax (IRS Pub 15-T), FICA (6.2% Social Security up to $184,500 in
             2026 / $192,300 in 2027, plus 1.45% Medicare), California Personal Income Tax (EDD Method B via Form DE 4),
             and California State Disability Insurance (1.3% in 2026, 1.4% in 2027, with no wage cap). Unlike federal
-            rules, California does not conform to HSA tax-free treatment: Section 125 HSA contributions reduce Federal,
-            FICA, and SDI wages, but remain taxable for California PIT.
+            rules, California does not conform to HSA tax-free treatment: Section 125 HSA contributions reduce Federal
+            and FICA wages, but remain taxable for California PIT and California SDI (per EDD DE 231TP).
           </p>
           <div className="pt-3 border-t border-slate-100 flex flex-wrap gap-4 text-sm">
             <Link href="/paycheck-calculator" className="text-emerald-700 font-semibold hover:underline">

@@ -92,6 +92,10 @@ export default function PaycheckCalculatorPage() {
           •{" "}
           <Link href="/paycheck-calculator/california" className="text-emerald-700 font-semibold hover:underline">
             California Paycheck Calculator (EDD Method B + SDI) →
+          </Link>{" "}
+          •{" "}
+          <Link href="/paycheck-calculator/florida" className="text-emerald-700 font-semibold hover:underline">
+            Florida Paycheck Calculator ($0 State Tax) →
           </Link>
         </p>
       </header>

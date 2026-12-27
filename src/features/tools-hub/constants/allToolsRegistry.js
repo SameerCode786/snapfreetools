@@ -1486,6 +1486,17 @@ export const ALL_TOOLS = [
     description: "Estimate 2026 & 2027 California take-home pay with EDD Method B PIT, SDI (1.3%/1.4%), IRS Pub 15-T federal withholding, and FICA.",
     keywords: "california paycheck calculator, ca take home pay, california sdi, california salary calculator",
   },
+  {
+    id: "paycheck-calculator-florida",
+    name: "Florida Paycheck Calculator",
+    slug: "paycheck-calculator/florida",
+    group: "Calculators",
+    category: "Financial",
+    status: "live",
+    icon: "DollarSign",
+    description: "Estimate 2026 & 2027 Florida take-home pay with $0 state income tax, IRS Pub 15-T federal withholding, and FICA.",
+    keywords: "florida paycheck calculator, fl take home pay, florida salary calculator, florida hourly paycheck",
+  },
 ];
 
 // Helper selectors
