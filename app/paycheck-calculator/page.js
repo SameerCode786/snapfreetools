@@ -88,6 +88,10 @@ export default function PaycheckCalculatorPage() {
           Estimate your 2026 or 2027 federal income tax withholding (IRS Publication 15-T Worksheet 1A), Social Security, Medicare, and estimated remaining pay directly in your browser.{" "}
           <Link href="/paycheck-calculator/texas" className="text-emerald-700 font-semibold hover:underline">
             Texas Paycheck Calculator ($0 State Tax) →
+          </Link>{" "}
+          •{" "}
+          <Link href="/paycheck-calculator/california" className="text-emerald-700 font-semibold hover:underline">
+            California Paycheck Calculator (EDD Method B + SDI) →
           </Link>
         </p>
       </header>

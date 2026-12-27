@@ -16,6 +16,18 @@ export const STATE_PAYROLL_CONFIGS = {
     scopeNote:
       "Texas levies no state personal income tax and no local employee income tax. Employer-only Texas Workforce Commission (TWC) unemployment tax is not deducted from employee pay. If you live or physically work in another state, that state's withholding rules may apply.",
   },
+  california: {
+    code: "CA",
+    name: "California",
+    slug: "california",
+    hasStateIncomeTax: true,
+    hasLocalIncomeTax: false,
+    hasSdi: true,
+    badgeText: "California • EDD Method B + SDI",
+    coverageLabel: "California Ordinary W-2 Estimate (Federal + FICA + CA PIT + CA SDI)",
+    scopeNote:
+      "California applies EDD Method B Personal Income Tax withholding and State Disability Insurance (1.3% in 2026, 1.4% in 2027, no wage cap). Employer-only UI and ETT are not deducted. California does not conform to federal HSA pre-tax rules.",
+  },
 };
 
 export function getStatePayrollConfig(stateSlug) {

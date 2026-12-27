@@ -433,6 +433,12 @@ export const METADATA_CONFIG = {
     keywords: "texas paycheck calculator, tx paycheck calculator, texas take home pay calculator, texas salary paycheck calculator, texas hourly paycheck calculator",
     path: "/paycheck-calculator/texas"
   },
+  "paycheck-calculator-california": {
+    title: "California Paycheck Calculator – 2026 & 2027 Take-Home Pay",
+    description: "Calculate your 2026 or 2027 California take-home pay with EDD Method B Personal Income Tax, State Disability Insurance (SDI), IRS Pub 15-T federal withholding, and FICA.",
+    keywords: "california paycheck calculator, ca paycheck calculator, california take home pay calculator, california salary calculator after taxes, california sdi tax",
+    path: "/paycheck-calculator/california"
+  },
   "time-card-calculator": {
     title: "Time Card Calculator – Free Weekly Timesheet Calculator",
     description: "Calculate weekly or biweekly work hours with our free Time Card Calculator. Deduct breaks, track daily hours and export your timesheet.",

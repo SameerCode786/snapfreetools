@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import { DollarSign, Copy, Check, RotateCcw, Printer, ChevronDown, ChevronUp, AlertCircle, Info } from "lucide-react";
 import { calculatePaycheck } from "./utils/paycheckMath";
+import { calculateCaliforniaPaycheck } from "./utils/californiaPaycheckMath";
 
 const fmt = (n) =>
   typeof n === "number" && Number.isFinite(n)
@@ -45,12 +46,18 @@ export default function PaycheckCalculatorFeature({ stateConfig = null } = {}) {
   const [bStatus, setBStatus] = useState("single");
   const [bStep2, setBStep2] = useState(false);
 
-  const hasStateTax = manualStateTax !== "";
+  const isCalifornia = stateConfig?.slug === "california";
+  const [de4FilingStatus, setDe4FilingStatus] = useState("single");
+  const [de4RegularAllowances, setDe4RegularAllowances] = useState("1");
+  const [de4EstimatedDeductions, setDe4EstimatedDeductions] = useState("0");
+  const [de4ExtraWithholding, setDe4ExtraWithholding] = useState("0");
+
+  const hasStateTax = isCalifornia || manualStateTax !== "";
   const hasLocalTax = manualLocalTax !== "";
 
   const result = useMemo(() => {
     const num = (v) => (v === "" ? 0 : Number(v));
-    return calculatePaycheck({
+    const baseInput = {
       taxYear: Number(taxYear),
       payType,
       annualSalary: num(annualSalary),
@@ -74,8 +81,19 @@ export default function PaycheckCalculatorFeature({ stateConfig = null } = {}) {
       ytdMedicareWages: num(ytdMed),
       manualStateTax: hasStateTax ? Number(manualStateTax) : 0,
       manualLocalTax: hasLocalTax ? Number(manualLocalTax) : 0,
-    });
+    };
+    if (isCalifornia) {
+      return calculateCaliforniaPaycheck({
+        ...baseInput,
+        de4FilingStatus,
+        de4RegularAllowances: de4RegularAllowances === "" ? 0 : Number(de4RegularAllowances),
+        de4EstimatedDeductions: de4EstimatedDeductions === "" ? 0 : Number(de4EstimatedDeductions),
+        de4ExtraWithholding: de4ExtraWithholding === "" ? 0 : Number(de4ExtraWithholding),
+      });
+    }
+    return calculatePaycheck(baseInput);
   }, [
+    isCalifornia, de4FilingStatus, de4RegularAllowances, de4EstimatedDeductions, de4ExtraWithholding,
     taxYear, payType, annualSalary, hourlyRate, regularHours, overtimeHours,
     directGrossPay, payFrequency, filingStatus, multipleJobs, annualCredits,
     otherIncome, extraDeductions, extraWithholding, traditional401k, roth401k,
@@ -328,6 +346,72 @@ export default function PaycheckCalculatorFeature({ stateConfig = null } = {}) {
         </label>
       </div>
 
+      {/* California Form DE 4 Settings */}
+      {isCalifornia && (
+        <div className="border border-emerald-200 bg-emerald-50/50 rounded-2xl p-4 space-y-3 print:hidden">
+          <div className="text-sm font-bold text-emerald-950">California Form DE 4 Settings</div>
+          <div className="grid sm:grid-cols-4 gap-3">
+            <div>
+              <label htmlFor="ca-de4-status" className="block text-xs font-semibold text-slate-700 mb-1">
+                DE 4 Filing Status
+              </label>
+              <select
+                id="ca-de4-status"
+                value={de4FilingStatus}
+                onChange={(e) => setDe4FilingStatus(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm font-medium"
+              >
+                <option value="single">Single / Dual Income</option>
+                <option value="married">Married</option>
+                <option value="hoh">Head of Household</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="ca-de4-reg" className="block text-xs font-semibold text-slate-700 mb-1">
+                Regular Allowances (Line 1)
+              </label>
+              <input
+                id="ca-de4-reg"
+                type="number"
+                min="0"
+                step="1"
+                value={de4RegularAllowances}
+                onChange={(e) => setDe4RegularAllowances(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
+              />
+            </div>
+            <div>
+              <label htmlFor="ca-de4-est" className="block text-xs font-semibold text-slate-700 mb-1">
+                Estimated Deductions (Line 2)
+              </label>
+              <input
+                id="ca-de4-est"
+                type="number"
+                min="0"
+                step="1"
+                value={de4EstimatedDeductions}
+                onChange={(e) => setDe4EstimatedDeductions(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
+              />
+            </div>
+            <div>
+              <label htmlFor="ca-de4-extra" className="block text-xs font-semibold text-slate-700 mb-1">
+                Extra CA Withholding ($)
+              </label>
+              <input
+                id="ca-de4-extra"
+                type="number"
+                min="0"
+                step="0.01"
+                value={de4ExtraWithholding}
+                onChange={(e) => setDe4ExtraWithholding(e.target.value)}
+                className="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-sm"
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Collapsible Advanced W-4 & Deductions */}
       <div className="border border-slate-200 rounded-2xl p-4 print:hidden">
         <button
@@ -452,12 +536,25 @@ export default function PaycheckCalculatorFeature({ stateConfig = null } = {}) {
               <div className="text-emerald-100 text-xs">Medicare (1.45%)</div>
               <div className="font-bold text-base">{fmt(result.medicare + result.additionalMedicare)}</div>
             </div>
-            <div>
-              <div className="text-emerald-100 text-xs">State / Local</div>
-              <div className="font-bold text-base text-amber-300">
-                {hasStateTax || hasLocalTax ? fmt(result.stateTax + result.localTax) : "Not included"}
+            {isCalifornia ? (
+              <>
+                <div>
+                  <div className="text-emerald-100 text-xs">California PIT</div>
+                  <div className="font-bold text-base text-amber-300">{fmt(result.californiaPit)}</div>
+                </div>
+                <div>
+                  <div className="text-emerald-100 text-xs">California SDI ({taxYear === 2027 ? "1.4%" : "1.3%"})</div>
+                  <div className="font-bold text-base text-amber-300">{fmt(result.californiaSdi)}</div>
+                </div>
+              </>
+            ) : (
+              <div>
+                <div className="text-emerald-100 text-xs">State / Local</div>
+                <div className="font-bold text-base text-amber-300">
+                  {hasStateTax || hasLocalTax ? fmt(result.stateTax + result.localTax) : "Not included"}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {!hasStateTax && (
