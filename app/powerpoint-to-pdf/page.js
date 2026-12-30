@@ -75,6 +75,21 @@ export default function Page() {
     <>
       <JsonLd schema={schema} />
       <PowerPointToPDFFeature faqs={FAQS_DATA} />
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 space-y-8">
+        <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
+          <h2 className="text-2xl font-bold text-slate-900">How PowerPoint to PDF Conversion Works</h2>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+            Upload a <code>.pptx</code> or <code>.ppt</code> presentation to export each slide as a fixed-layout PDF
+            page. Converting slides to PDF preserves layout for printing, email sharing, and LMS submissions.
+          </p>
+          <h3 className="text-lg font-bold text-slate-900 pt-2">Formatting, Fonts &amp; Multimedia Limitations</h3>
+          <ul className="list-disc pl-5 text-sm text-slate-600 space-y-1.5">
+            <li><strong>Static Output:</strong> Slide animations, transitions, embedded audio, and video do not play in standard PDF files.</li>
+            <li><strong>Fonts &amp; Charts:</strong> Custom or proprietary fonts not available in the rendering environment may fall back to standard system fonts.</li>
+            <li><strong>Reverse Conversion:</strong> Need to turn a PDF back into slides? Use our <a href="/pdf-to-powerpoint" className="text-emerald-700 font-semibold hover:underline">PDF to PowerPoint Converter →</a></li>
+          </ul>
+        </div>
+      </section>
     </>
   );
 }
