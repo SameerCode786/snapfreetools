@@ -9,6 +9,10 @@ export const metadata = {
   alternates: {
     canonical: "https://www.snapfreetools.com/ai-tools",
   },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 export default function Page() {

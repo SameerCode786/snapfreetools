@@ -14,7 +14,7 @@ export default async function sitemap() {
   const coreRoutes = Array.from(new Set([
     "",
     "/tools",
-    "/ai-tools",
+    // "/ai-tools" excluded while placeholder/coming-soon
     "/about",
     "/contact",
     "/calculators",
@@ -59,7 +59,7 @@ export default async function sitemap() {
     route: `/blog/${article.slug}`,
     lastModified: article.updatedAt || article.publishedAt || null
   }));
-  const blogCategoryRoutes = BLOG_CATEGORIES.map(category => `/blog/category/${category.slug}`);
+  const blogCategoryRoutes = []; // Excluded empty/single-post category archives from sitemap
 
   const legalRoutes = [
     "/privacy-policy",

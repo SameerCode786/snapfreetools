@@ -27,6 +27,10 @@ export async function generateMetadata({ params }) {
     alternates: {
       canonical: `https://www.snapfreetools.com/blog/category/${category.slug}`,
     },
+    robots: {
+      index: false,
+      follow: true,
+    },
   };
 }
 
