@@ -10,29 +10,24 @@ export function generateMetadata() {
 
 const TEXAS_FAQS = [
   {
-    question: "Does Texas have a state personal income tax on paychecks?",
+    question: "Why does a Texas pay stub show zero state income tax?",
     answer:
-      "No. Texas does not levy a state personal income tax, so employers do not withhold Texas state income tax from employee paychecks.",
+      "Texas prohibits a personal state income tax under its state constitution, so Texas employers do not withhold state or local personal income tax from W-2 wages.",
   },
   {
-    question: "Are there any local or city income taxes in Texas?",
+    question: "Is Texas Workforce Commission (TWC) unemployment tax deducted from employee pay?",
     answer:
-      "No. Texas has no local, city, or county employee income tax withholding on wages.",
+      "No. Texas State Unemployment Tax (SUTA), administered by the Texas Workforce Commission on the first $9,000 of each employee's annual wages, is an employer-paid tax and is never withheld from employee paychecks.",
   },
   {
-    question: "Is Texas unemployment tax (SUTA) deducted from my paycheck?",
+    question: "How do Traditional 401(k) contributions affect a Texas paycheck?",
     answer:
-      "No. Texas Workforce Commission (TWC) unemployment tax is an employer-paid tax on the first $9,000 of each employee's annual wages and is never deducted from employee pay.",
+      "Traditional 401(k) deferrals reduce your federal income tax withholding wages, but they do not reduce Social Security or Medicare (FICA) taxable wages.",
   },
   {
-    question: "What taxes are still withheld from a Texas paycheck?",
+    question: "What if I work remotely in Texas for an out-of-state employer?",
     answer:
-      "Texas W-2 employees are still subject to federal income tax withholding (IRS Publication 15-T) and FICA taxes: 6.2% Social Security (up to $184,500 in 2026 and $192,300 in 2027) and 1.45% Medicare (plus 0.9% Additional Medicare Tax over $200,000).",
-  },
-  {
-    question: "What if I live in Texas but work in another state, or vice versa?",
-    answer:
-      "Interstate or multi-state employment can trigger income tax withholding rules in the state where you physically perform work or reside. This calculator covers ordinary Texas W-2 employment only.",
+      "If you physically perform all work in Texas, Texas imposes no state income tax. However, some states apply convenience-of-the-employer or multi-state nexus rules if you travel or split work across state lines. This calculator covers ordinary Texas W-2 employment only.",
   },
 ];
 
@@ -52,7 +47,7 @@ export default function TexasPaycheckCalculatorPage() {
       },
       {
         "@type": "SoftwareApplication",
-        name: "SnapFree Texas Paycheck Calculator",
+        name: "SnapFreeTools Texas Paycheck Calculator",
         applicationCategory: "FinanceApplication",
         operatingSystem: "All",
         offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -82,7 +77,6 @@ export default function TexasPaycheckCalculatorPage() {
     <main className="min-h-screen bg-slate-50 py-10 px-4 sm:px-6 lg:px-8">
       <JsonLd data={schema} />
       <div className="max-w-5xl mx-auto space-y-10">
-        {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="text-sm text-slate-600 flex flex-wrap items-center gap-2">
           <Link href="/" className="hover:text-emerald-700 font-medium">Home</Link>
           <span>/</span>
@@ -93,7 +87,6 @@ export default function TexasPaycheckCalculatorPage() {
           <span className="text-slate-900 font-semibold">Texas</span>
         </nav>
 
-        {/* Hero */}
         <header className="space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider">
             Texas • $0 State Income Tax • 2026 &amp; 2027 IRS Pub 15-T
@@ -102,63 +95,83 @@ export default function TexasPaycheckCalculatorPage() {
             Texas Paycheck Calculator
           </h1>
           <p className="text-base sm:text-lg text-slate-600 max-w-3xl">
-            Estimate your 2026 or 2027 Texas take-home pay. Texas has no state personal income tax and no local
-            employee income tax, so ordinary W-2 paychecks only deduct federal income tax, Social Security, Medicare,
-            and your elected pre-tax or post-tax deductions.
+            Calculate your 2026 or 2027 Texas W-2 take-home pay, overtime earnings, and pre-tax 401(k) impact. Because
+            Texas levies zero state or local personal income tax, your paycheck deductions come from federal
+            withholding, FICA, and any voluntary benefit or retirement elections.
           </p>
         </header>
 
-        {/* Calculator */}
         <PaycheckCalculatorFeature stateConfig={texasConfig} />
 
-        {/* Texas Scope & Disclosure */}
         <section className="bg-amber-50 border border-amber-200 rounded-2xl p-6 space-y-2">
           <h2 className="text-lg font-bold text-amber-950">Texas Payroll Scope &amp; Limitations</h2>
           <p className="text-sm text-amber-900 leading-relaxed">
-            {texasConfig.scopeNote}
+            {texasConfig.scopeNote} Estimates represent paycheck withholding for ordinary Texas W-2 employment, not
+            final annual federal tax liability. Other employer-specific deductions (such as garnishments or union dues)
+            are not automatically modeled unless entered as post-tax deductions.
           </p>
         </section>
 
-        {/* Worked Example */}
-        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
+        <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-6">
           <h2 className="text-2xl font-bold text-slate-900">
-            2027 Texas Biweekly Paycheck Example ($62,400 Salary)
+            Worked Texas Paycheck Examples (Salaried &amp; Hourly Overtime)
           </h2>
-          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            For a Single Texas W-2 employee earning <strong>$62,400/year</strong> paid biweekly (26 pay periods,
-            <strong> $2,400.00</strong> gross per paycheck) with W-4 Step 2 unchecked and no extra deductions:
-          </p>
-          <ul className="grid sm:grid-cols-2 gap-3 text-sm text-slate-700">
-            <li className="p-3 rounded-xl bg-slate-50 border border-slate-200">Federal Income Tax (IRS Pub 15-T): <strong>$201.54</strong></li>
-            <li className="p-3 rounded-xl bg-slate-50 border border-slate-200">Texas State &amp; Local Income Tax: <strong>$0.00</strong></li>
-            <li className="p-3 rounded-xl bg-slate-50 border border-slate-200">Social Security (6.2%): <strong>$148.80</strong></li>
-            <li className="p-3 rounded-xl bg-slate-50 border border-slate-200">Medicare (1.45%): <strong>$34.80</strong></li>
-          </ul>
-          <p className="text-sm font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl p-3">
-            Estimated Texas Take-Home Pay: $2,014.86 per biweekly paycheck
+          <div className="grid md:grid-cols-2 gap-6 text-sm">
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div className="font-bold text-slate-900">2027 Salaried Example: $78,000/yr (Biweekly, Single)</div>
+              <p className="text-slate-600">Gross: <strong>$3,000.00</strong> • Traditional 401(k): <strong>$150.00</strong></p>
+              <ul className="space-y-1 text-slate-700">
+                <li>Federal Income Tax (IRS Pub 15-T): <strong>$276.60</strong></li>
+                <li>Social Security (6.2%): <strong>$186.00</strong> • Medicare (1.45%): <strong>$43.50</strong></li>
+                <li>Texas State &amp; Local Tax: <strong>$0.00</strong></li>
+              </ul>
+              <p className="font-bold text-emerald-800 pt-1">Estimated Remaining Pay: $2,343.90</p>
+            </div>
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+              <div className="font-bold text-slate-900">2026 Hourly + OT Example: $28/hr (Biweekly, Married Filing Jointly)</div>
+              <p className="text-slate-600">80 reg + 10 OT hrs (1.5×) = <strong>$2,660.00</strong> gross • $0 deductions</p>
+              <ul className="space-y-1 text-slate-700">
+                <li>Federal Income Tax (IRS Pub 15-T): <strong>$151.51</strong></li>
+                <li>Social Security (6.2%): <strong>$164.92</strong> • Medicare (1.45%): <strong>$38.57</strong></li>
+                <li>Texas State &amp; Local Tax: <strong>$0.00</strong></li>
+              </ul>
+              <p className="font-bold text-emerald-800 pt-1">Estimated Remaining Pay: $2,305.00</p>
+            </div>
+          </div>
+          <p className="text-xs text-slate-500">
+            <strong>Assumptions:</strong> W-4 Step 2 unchecked, Step 3/4 = $0. Prior YTD Social Security and Medicare
+            wages are assumed to be $0; the Social Security wage base has not been reached, and Additional Medicare
+            withholding does not apply in these examples. Overtime multiplier = 1.5×, Texas state &amp; local
+            withholding = $0.00. Actual annual totals may differ slightly due to per-paycheck rounding.
           </p>
         </section>
 
-        {/* Educational Content & Authoritative References */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-4">
-          <h2 className="text-2xl font-bold text-slate-900">How Texas Paycheck Taxes Work</h2>
+          <h2 className="text-2xl font-bold text-slate-900">Why Federal Taxable Wages Differ from FICA Wages</h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Because Texas prohibits a personal state income tax, your gross-to-net paycheck calculation depends on
-            federal IRS Publication 15-T withholding tables, FICA payroll taxes, and any 401(k), HSA, or Section 125
-            cafeteria plan deductions. Employers pay Texas Workforce Commission (TWC) unemployment tax separately on
-            the first $9,000 of wages—it is never withheld from your paycheck.
+            In the 2027 salaried example above, gross pay is <strong>$3,000.00</strong>. Because Traditional 401(k)
+            deferrals (<strong>$150.00</strong>) are excluded from federal income tax withholding, federal taxable
+            wages drop to <strong>$2,850.00</strong> (resulting in <strong>$276.60</strong> federal withholding). However,
+            401(k) deferrals remain subject to FICA, so Social Security (<strong>$186.00</strong>) and Medicare
+            (<strong>$43.50</strong>) are still calculated on the full <strong>$3,000.00</strong>.
+          </p>
+          <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+            Employers separately pay Texas Workforce Commission (TWC) unemployment tax on the first $9,000 of each
+            employee&apos;s annual wages—this is an employer obligation and never appears as an employee deduction.
           </p>
           <div className="pt-2 border-t border-slate-100 flex flex-wrap gap-4 text-sm">
             <Link href="/paycheck-calculator" className="text-emerald-700 font-semibold hover:underline">
-              ← Back to US Paycheck Calculator (All States)
+              ← US Paycheck Calculator
             </Link>
             <Link href="/time-card-calculator" className="text-emerald-700 font-semibold hover:underline">
-              Calculate Weekly Hours with Time Card Calculator →
+              Time Card Calculator →
+            </Link>
+            <Link href="/hours-calculator" className="text-emerald-700 font-semibold hover:underline">
+              Hours Calculator →
             </Link>
           </div>
         </section>
 
-        {/* FAQs */}
         <section className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 space-y-5">
           <h2 className="text-2xl font-bold text-slate-900">Texas Paycheck Calculator FAQs</h2>
           <div className="space-y-4">
@@ -171,14 +184,15 @@ export default function TexasPaycheckCalculatorPage() {
           </div>
         </section>
 
-        {/* Official Sources */}
-        <section className="text-xs text-slate-500 space-y-1">
+        <section className="text-xs text-slate-500 space-y-1.5">
           <p className="font-semibold text-slate-700">Official Sources:</p>
-          <p>
-            Texas.gov Taxes (texas.gov/business-taxes/taxes) • Texas Comptroller (comptroller.texas.gov) •
-            Texas Workforce Commission (twc.texas.gov) • IRS Publication 15-T (irs.gov/publications/p15t) •
-            SSA Wage Base (ssa.gov/oact/COLA/cbb.html)
-          </p>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1">
+            <li><a href="https://www.irs.gov/publications/p15t" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline">IRS Publication 15-T</a></li>
+            <li><a href="https://www.irs.gov/publications/p15" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline">IRS Publication 15</a></li>
+            <li><a href="https://www.irs.gov/publications/p15b" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline">IRS Publication 15-B</a></li>
+            <li><a href="https://www.ssa.gov/oact/COLA/cbb.html" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline">SSA Contribution &amp; Benefit Base</a></li>
+            <li><a href="https://www.twc.texas.gov/programs/unemployment-tax/unemployment-tax-program" target="_blank" rel="noopener noreferrer" className="text-emerald-700 hover:underline">Texas Workforce Commission Unemployment Tax</a></li>
+          </ul>
         </section>
       </div>
     </main>
