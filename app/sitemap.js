@@ -51,6 +51,7 @@ export default async function sitemap() {
   // Key educational and comparative resource hubs
   const resourceHubRoutes = [
     "/guides",
+    "/guides/how-to-find-college-credits",
     "/faqs",
     "/comparisons"
   ];

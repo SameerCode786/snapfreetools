@@ -65,6 +65,7 @@ export default function Page() {
             <h3 className="font-bold text-slate-900">Student &amp; GPA Guides</h3>
             <p className="text-xs text-slate-600">Understand semester GPA, cumulative CGPA, and weighted final grades.</p>
             <ul className="space-y-1.5 text-sm">
+              <li><a href="/guides/how-to-find-college-credits" className="text-emerald-700 hover:underline font-medium">How to Find Your College Credits →</a></li>
               <li><a href="/how-to-calculate-gpa" className="text-emerald-700 hover:underline font-medium">How to Calculate GPA →</a></li>
               <li><a href="/gpa-vs-cgpa" className="text-emerald-700 hover:underline font-medium">GPA vs CGPA Explained →</a></li>
               <li><a href="/what-is-a-good-gpa" className="text-emerald-700 hover:underline font-medium">What Is a Good GPA? →</a></li>
